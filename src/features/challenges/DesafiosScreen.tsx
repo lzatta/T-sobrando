@@ -25,6 +25,7 @@ export function DesafiosScreen() {
     historicoConcluidos,
     historicoConsolidados,
     temParesDisponiveis,
+    gastoHojeNaCategoria,
     isLoading,
     isGerando,
     isRegistrandoCheckin,
@@ -34,6 +35,8 @@ export function DesafiosScreen() {
     registrarCheckinAcao,
     confirmarConsolidacao,
   } = useDesafios()
+
+  const ehDesafioFinanceiro = desafioAtivo?.origem === 'financeira'
 
   const [descricaoCheckin, setDescricaoCheckin] = useState('')
 
@@ -99,7 +102,19 @@ export function DesafiosScreen() {
               </View>
             </View>
 
-            {jaCheckedInHoje ? (
+            {ehDesafioFinanceiro ? (
+              <View className="gap-4">
+                <Text className="text-text-secondary dark:text-text-secondary-dark">
+                  {gastoHojeNaCategoria
+                    ? 'Teve um gasto nessa categoria hoje — tranquilo, o desafio continua amanhã.'
+                    : 'Nenhum gasto nessa categoria hoje — segue assim.'}
+                </Text>
+                <Text className="text-text-secondary dark:text-text-secondary-dark">
+                  Esse desafio é acompanhado sozinho, a partir dos seus lançamentos nessa categoria — não precisa
+                  registrar nada aqui.
+                </Text>
+              </View>
+            ) : jaCheckedInHoje ? (
               <Text className="text-text-secondary dark:text-text-secondary-dark">
                 Você já registrou o check-in de hoje — volte amanhã.
               </Text>

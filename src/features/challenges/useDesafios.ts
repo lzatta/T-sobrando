@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react'
 import { getHabitoPares } from '../habitos/habitosService'
 import { useSession } from '../../stores/AuthContext'
 import {
+  calcularCheckinsFinanceiros,
   calcularConsistenciaHistorica,
   calcularProximoMarco,
   calcularStreakAtual,
@@ -13,7 +14,9 @@ import {
   atualizarMarcoPerguntado,
   descartarDesafio,
   gerarDesafio,
+  getCategoriaIdDoParHabito,
   getCheckins,
+  getDatasComGastoNaCategoria,
   getDesafioAtivo,
   getHabitosConsolidados,
   getHistoricoConcluidos,
@@ -29,6 +32,7 @@ export function useDesafios() {
   const [historicoConcluidos, setHistoricoConcluidos] = useState<Desafio[]>([])
   const [historicoConsolidados, setHistoricoConsolidados] = useState<Desafio[]>([])
   const [temParesDisponiveis, setTemParesDisponiveis] = useState(false)
+  const [gastoHojeNaCategoria, setGastoHojeNaCategoria] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [isGerando, setIsGerando] = useState(false)
   const [isRegistrandoCheckin, setIsRegistrandoCheckin] = useState(false)
@@ -45,10 +49,22 @@ export function useDesafios() {
         getHabitoPares(session.user.id),
       ])
       setDesafioAtivo(ativo)
-      setCheckins(ativo ? await getCheckins(ativo.id) : [])
       setHistoricoConcluidos(concluidos)
       setHistoricoConsolidados(consolidados)
       setTemParesDisponiveis(pares.length > 0)
+
+      if (ativo?.origem === 'financeira' && ativo.habito_par_id) {
+        const categoriaId = await getCategoriaIdDoParHabito(ativo.habito_par_id)
+        const datas = categoriaId ? await getDatasComGastoNaCategoria(session.user.id, categoriaId, ativo.gerado_em) : []
+        const hoje = new Date()
+        const hojeISO = hoje.toISOString().slice(0, 10)
+        setCheckins(calcularCheckinsFinanceiros(ativo.id, datas, ativo.gerado_em, hoje))
+        setGastoHojeNaCategoria(datas.includes(hojeISO))
+      } else {
+        setCheckins(ativo ? await getCheckins(ativo.id) : [])
+        setGastoHojeNaCategoria(false)
+      }
+
       setError(null)
     } catch (err) {
       console.error('[useDesafios] falha ao carregar desafios:', err)
@@ -72,6 +88,7 @@ export function useDesafios() {
       const desafio = await gerarDesafio(session.user.id)
       setDesafioAtivo(desafio)
       setCheckins([])
+      setGastoHojeNaCategoria(false)
     } catch (err) {
       console.error('[useDesafios] falha ao gerar desafio:', err)
       setError('Não foi possível gerar um desafio agora.')
@@ -129,6 +146,7 @@ export function useDesafios() {
     historicoConcluidos,
     historicoConsolidados,
     temParesDisponiveis,
+    gastoHojeNaCategoria,
     isLoading,
     isGerando,
     isRegistrandoCheckin,

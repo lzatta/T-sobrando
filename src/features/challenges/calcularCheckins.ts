@@ -50,3 +50,31 @@ export function jaFezCheckinHoje(checkins: Checkin[], hoje: Date = new Date()): 
   const hojeISO = hoje.toISOString().slice(0, 10)
   return checkins.some((checkin) => checkin.data === hojeISO)
 }
+
+// desafio financeiro não tem check-in manual: o dia "falha" sozinho se houver
+// gasto de despesa na categoria do hábito naquele dia, "cumpre" sozinho se não
+// houver. Hoje fica de fora até o dia fechar — ainda pode acontecer um gasto.
+export function calcularCheckinsFinanceiros(
+  challengeId: string,
+  datasComGasto: string[],
+  geradoEm: string,
+  hoje: Date = new Date()
+): Checkin[] {
+  const inicio = new Date(geradoEm)
+  const inicioSemHora = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate())
+  const hojeSemHora = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())
+  const gastos = new Set(datasComGasto)
+
+  const checkins: Checkin[] = []
+  for (const dia = new Date(inicioSemHora); dia < hojeSemHora; dia.setDate(dia.getDate() + 1)) {
+    const dataISO = dia.toISOString().slice(0, 10)
+    checkins.push({
+      id: dataISO,
+      challenge_id: challengeId,
+      data: dataISO,
+      tipo: gastos.has(dataISO) ? 'falhou' : 'cumprido',
+      descricao: null,
+    })
+  }
+  return checkins
+}

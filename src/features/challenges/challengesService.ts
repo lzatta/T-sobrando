@@ -1,5 +1,5 @@
 import { supabase } from '../../services/supabase'
-import type { Checkin, Desafio, TipoCheckin } from './types'
+import type { Checkin, Desafio, OrigemDesafio, TipoCheckin } from './types'
 
 const CAMPOS_DESAFIO = 'id, titulo, descricao, status, origem, habito_par_id, ultimo_marco_perguntado, gerado_em, concluido_em'
 const CAMPOS_CHECKIN = 'id, challenge_id, data, tipo, descricao'
@@ -39,11 +39,14 @@ export async function getHabitosConsolidados(userId: string) {
 
 // não chama IA: o desafio é derivado do habit_pair de maior prioridade (o
 // mesmo que já aparece no topo da lista em Hábitos) — titulo/descricao
-// montados por template a partir de campos que a IA já gerou lá
+// montados por template a partir de campos que a IA já gerou lá.
+// origem é decidida automaticamente: par com categoria_id vira desafio
+// financeiro (check-in automático por transação), sem categoria vira
+// comportamental (check-in manual, como sempre foi)
 export async function gerarDesafio(userId: string) {
   const { data: par, error: erroPar } = await supabase
     .from('habit_pairs')
-    .select('id, habito_ruim, habito_substituto')
+    .select('id, habito_ruim, habito_substituto, categoria_id')
     .eq('user_id', userId)
     .order('prioridade', { ascending: true })
     .limit(1)
@@ -53,6 +56,7 @@ export async function gerarDesafio(userId: string) {
 
   const habitoRuim = par.habito_ruim as { nome: string }
   const habitoSubstituto = par.habito_substituto as { nome: string; beneficio_vida: string }
+  const origem: OrigemDesafio = par.categoria_id ? 'financeira' : 'comportamental'
 
   const { data: desafio, error: erroInsert } = await supabase
     .from('challenges')
@@ -61,11 +65,32 @@ export async function gerarDesafio(userId: string) {
       habito_par_id: par.id,
       titulo: `Troque: ${habitoRuim.nome} → ${habitoSubstituto.nome}`,
       descricao: habitoSubstituto.beneficio_vida,
+      origem,
     })
     .select(CAMPOS_DESAFIO)
     .single()
   if (erroInsert) throw erroInsert
   return desafio as Desafio
+}
+
+export async function getCategoriaIdDoParHabito(habitoParId: string) {
+  const { data, error } = await supabase.from('habit_pairs').select('categoria_id').eq('id', habitoParId).maybeSingle()
+  if (error) throw error
+  return (data?.categoria_id as string | null) ?? null
+}
+
+// datas (só a data, sem hora) com pelo menos um gasto de despesa na categoria
+// desde a geração do desafio — usado pra montar o check-in automático
+export async function getDatasComGastoNaCategoria(userId: string, categoriaId: string, geradoEm: string) {
+  const { data, error } = await supabase
+    .from('transactions')
+    .select('data')
+    .eq('user_id', userId)
+    .eq('category_id', categoriaId)
+    .eq('tipo', 'despesa')
+    .gte('data', geradoEm.slice(0, 10))
+  if (error) throw error
+  return [...new Set((data ?? []).map((linha) => linha.data as string))]
 }
 
 export async function descartarDesafio(id: string) {
