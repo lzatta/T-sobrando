@@ -118,6 +118,12 @@ Dados derivados devem ser tratados de forma diferente dependendo do custo de rec
 
 ---
 
+# Tom do texto gerado
+
+Sempre que for escrever ou revisar qualquer texto que o usuário final vai ler dentro do app (telas, mensagens, textos de prompt que viram conteúdo exibido), usar o skill `humanizer` antes de finalizar — para evitar "sotaque de IA" (clichês, frases de efeito vazias, estrutura "não é só X, é Y") e soar mais humano, consistente com o tom já definido no PRODUCT.md.
+
+---
+
 # Interface
 
 Toda interface deve seguir estes princípios:
