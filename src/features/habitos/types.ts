@@ -10,6 +10,7 @@ export type HabitoRuim = {
   tipo: string
   gatilho: string
   recompensa: string
+  categoria_nome?: string
 }
 
 export type HabitoSubstituto = {
@@ -25,4 +26,5 @@ export type ParHabito = {
   habito_ruim: HabitoRuim
   habito_substituto: HabitoSubstituto
   prioridade: number
+  categoria_id: string | null
 }

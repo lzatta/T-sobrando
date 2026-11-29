@@ -18,7 +18,7 @@ export async function getPerfilCalculado(userId: string) {
 export async function getHabitoPares(userId: string) {
   const { data, error } = await supabase
     .from('habit_pairs')
-    .select('id, habito_ruim, habito_substituto, prioridade')
+    .select('id, habito_ruim, habito_substituto, prioridade, categoria_id')
     .eq('user_id', userId)
     .order('prioridade', { ascending: true })
   if (error) throw error

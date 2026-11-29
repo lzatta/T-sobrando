@@ -92,6 +92,105 @@ function rotularLista(valores: string[], labels: Record<string, string>, outro?:
   return valores.map((valor) => (valor === 'outro' && outro ? outro : (labels[valor] ?? valor))).join(', ')
 }
 
+type Categoria = { id: string; nome: string }
+
+function montarFerramentaPerfilEHabitos(nomesCategorias: string[]) {
+  const camposHabitoRuim: Record<string, unknown> = {
+    nome: { type: 'string', description: 'Nome curto do hábito ruim identificado.' },
+    tipo: { type: 'string', description: 'Frase curta descrevendo a natureza desse hábito.' },
+    gatilho: { type: 'string', description: 'A deixa que dispara esse hábito.' },
+    recompensa: {
+      type: 'string',
+      description: 'O que a pessoa ganha psicologicamente hoje ao ceder a esse hábito.',
+    },
+  }
+  const obrigatoriosHabitoRuim = ['nome', 'tipo', 'gatilho', 'recompensa']
+
+  // só pede categoria quando o usuário tem ao menos uma de despesa cadastrada
+  // — nunca inventar uma categoria nova, só escolher entre as reais
+  if (nomesCategorias.length > 0) {
+    camposHabitoRuim.categoria_nome = {
+      type: 'string',
+      enum: nomesCategorias,
+      description: 'A categoria de despesa real do usuário que melhor representa esse hábito ruim.',
+    }
+    obrigatoriosHabitoRuim.push('categoria_nome')
+  }
+
+  return {
+    name: 'registrar_perfil_e_habitos',
+    description: 'Registra o diagnóstico do perfil comportamental financeiro do usuário e os pares de hábito ruim/substituto sugeridos.',
+    input_schema: {
+      type: 'object',
+      properties: {
+        perfil: {
+          type: 'object',
+          properties: {
+            resumo: {
+              type: 'string',
+              description: 'Resumo curto (2-3 frases) do padrão de comportamento financeiro do usuário.',
+            },
+            pontos_fortes: {
+              type: 'array',
+              items: { type: 'string' },
+              description: '1 a 3 pontos fortes identificados nas respostas.',
+            },
+            pontos_atencao: {
+              type: 'array',
+              items: { type: 'string' },
+              description: '1 a 3 pontos de atenção, sempre no tom de ganho.',
+            },
+            recomendacao_geral: {
+              type: 'string',
+              description: 'Uma recomendação geral e prática, no tom de ganho.',
+            },
+          },
+          required: ['resumo', 'pontos_fortes', 'pontos_atencao', 'recomendacao_geral'],
+        },
+        pares_habito: {
+          type: 'array',
+          minItems: 1,
+          maxItems: 4,
+          description: 'Ordenado da maior prioridade sugerida para a menor. Nunca pode vir vazio.',
+          items: {
+            type: 'object',
+            properties: {
+              habito_ruim: {
+                type: 'object',
+                properties: camposHabitoRuim,
+                required: obrigatoriosHabitoRuim,
+              },
+              habito_substituto: {
+                type: 'object',
+                properties: {
+                  nome: { type: 'string', description: 'Nome curto do hábito substituto sugerido.' },
+                  tipo: { type: 'string', description: 'Frase curta descrevendo a natureza desse hábito.' },
+                  gatilho: {
+                    type: 'string',
+                    description: 'Idealmente o mesmo gatilho do hábito ruim correspondente.',
+                  },
+                  recompensa: {
+                    type: 'string',
+                    description: 'A recompensa psicologicamente equivalente que esse hábito entrega.',
+                  },
+                  beneficio_vida: {
+                    type: 'string',
+                    description:
+                      'O que esse hábito ajuda a alcançar na vida da pessoa — conexão com uma meta ou benefício de vida maior, não só financeiro.',
+                  },
+                },
+                required: ['nome', 'tipo', 'gatilho', 'recompensa', 'beneficio_vida'],
+              },
+            },
+            required: ['habito_ruim', 'habito_substituto'],
+          },
+        },
+      },
+      required: ['perfil', 'pares_habito'],
+    },
+  }
+}
+
 function montarPrompt(respostas: Respostas) {
   const linhas = [
     `Relação com dinheiro: ${LABELS.perfil_gasto[respostas.perfil_gasto]}`,
@@ -110,93 +209,12 @@ function montarPrompt(respostas: Respostas) {
   ].join('\n')
 }
 
-const FERRAMENTA_PERFIL_E_HABITOS = {
-  name: 'registrar_perfil_e_habitos',
-  description: 'Registra o diagnóstico do perfil comportamental financeiro do usuário e os pares de hábito ruim/substituto sugeridos.',
-  input_schema: {
-    type: 'object',
-    properties: {
-      perfil: {
-        type: 'object',
-        properties: {
-          resumo: {
-            type: 'string',
-            description: 'Resumo curto (2-3 frases) do padrão de comportamento financeiro do usuário.',
-          },
-          pontos_fortes: {
-            type: 'array',
-            items: { type: 'string' },
-            description: '1 a 3 pontos fortes identificados nas respostas.',
-          },
-          pontos_atencao: {
-            type: 'array',
-            items: { type: 'string' },
-            description: '1 a 3 pontos de atenção, sempre no tom de ganho.',
-          },
-          recomendacao_geral: {
-            type: 'string',
-            description: 'Uma recomendação geral e prática, no tom de ganho.',
-          },
-        },
-        required: ['resumo', 'pontos_fortes', 'pontos_atencao', 'recomendacao_geral'],
-      },
-      pares_habito: {
-        type: 'array',
-        minItems: 1,
-        maxItems: 4,
-        description: 'Ordenado da maior prioridade sugerida para a menor. Nunca pode vir vazio.',
-        items: {
-          type: 'object',
-          properties: {
-            habito_ruim: {
-              type: 'object',
-              properties: {
-                nome: { type: 'string', description: 'Nome curto do hábito ruim identificado.' },
-                tipo: { type: 'string', description: 'Frase curta descrevendo a natureza desse hábito.' },
-                gatilho: { type: 'string', description: 'A deixa que dispara esse hábito.' },
-                recompensa: {
-                  type: 'string',
-                  description: 'O que a pessoa ganha psicologicamente hoje ao ceder a esse hábito.',
-                },
-              },
-              required: ['nome', 'tipo', 'gatilho', 'recompensa'],
-            },
-            habito_substituto: {
-              type: 'object',
-              properties: {
-                nome: { type: 'string', description: 'Nome curto do hábito substituto sugerido.' },
-                tipo: { type: 'string', description: 'Frase curta descrevendo a natureza desse hábito.' },
-                gatilho: {
-                  type: 'string',
-                  description: 'Idealmente o mesmo gatilho do hábito ruim correspondente.',
-                },
-                recompensa: {
-                  type: 'string',
-                  description: 'A recompensa psicologicamente equivalente que esse hábito entrega.',
-                },
-                beneficio_vida: {
-                  type: 'string',
-                  description:
-                    'O que esse hábito ajuda a alcançar na vida da pessoa — conexão com uma meta ou benefício de vida maior, não só financeiro.',
-                },
-              },
-              required: ['nome', 'tipo', 'gatilho', 'recompensa', 'beneficio_vida'],
-            },
-          },
-          required: ['habito_ruim', 'habito_substituto'],
-        },
-      },
-    },
-    required: ['perfil', 'pares_habito'],
-  },
-}
-
 // isolado numa função própria pra poder tentar de novo (MAX_TENTATIVAS_IA) sem
 // duplicar a montagem da chamada — a IA às vezes devolve pares_habito vazio
 // mesmo com minItems: 1 no schema (a Anthropic não garante isso com rigor,
 // só required de chaves em objeto), então precisa ser validado aqui, não só
 // confiado ao schema
-async function chamarAnthropicParaPerfilEHabitos(apiKey: string, prompt: string) {
+async function chamarAnthropicParaPerfilEHabitos(apiKey: string, prompt: string, nomesCategorias: string[]) {
   const resposta = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {
@@ -209,7 +227,7 @@ async function chamarAnthropicParaPerfilEHabitos(apiKey: string, prompt: string)
       max_tokens: 2048,
       system: [TOM_RECOMENDACOES, AJUSTES_DE_FORMATO, BASE_COMPORTAMENTAL].join('\n\n'),
       tool_choice: { type: 'tool', name: 'registrar_perfil_e_habitos' },
-      tools: [FERRAMENTA_PERFIL_E_HABITOS],
+      tools: [montarFerramentaPerfilEHabitos(nomesCategorias)],
       messages: [{ role: 'user', content: prompt }],
     }),
   })
@@ -277,6 +295,16 @@ Deno.serve(async (req) => {
     const apiKey = Deno.env.get('ANTHROPIC_API_KEY')
     if (!apiKey) throw new Error('ANTHROPIC_API_KEY não configurada.')
 
+    const { data: categoriasDespesa, error: erroCategorias } = await supabase
+      .from('categories')
+      .select('id, nome')
+      .eq('user_id', user.id)
+      .eq('tipo', 'despesa')
+    if (erroCategorias) throw erroCategorias
+
+    const categorias = (categoriasDespesa ?? []) as Categoria[]
+    const nomesCategorias = categorias.map((categoria) => categoria.nome)
+
     const prompt = montarPrompt(triagem.respostas as Respostas)
 
     const MAX_TENTATIVAS_IA = 2
@@ -285,7 +313,7 @@ Deno.serve(async (req) => {
     let paresHabito: Array<{ habito_ruim: Record<string, string>; habito_substituto: Record<string, string> }> = []
 
     for (let tentativa = 1; tentativa <= MAX_TENTATIVAS_IA; tentativa++) {
-      const resultado = await chamarAnthropicParaPerfilEHabitos(apiKey, prompt)
+      const resultado = await chamarAnthropicParaPerfilEHabitos(apiKey, prompt, nomesCategorias)
       perfilCalculado = resultado.perfilCalculado
       paresHabito = resultado.paresHabito
 
@@ -313,18 +341,23 @@ Deno.serve(async (req) => {
     const { error: erroDelete } = await supabase.from('habit_pairs').delete().eq('user_id', user.id)
     if (erroDelete) throw erroDelete
 
-    const linhasParaInserir = paresHabito.map((par, index) => ({
-      user_id: user.id,
-      habito_ruim: par.habito_ruim,
-      habito_substituto: par.habito_substituto,
-      prioridade: index,
-      gerado_em: geradoEm,
-    }))
+    const linhasParaInserir = paresHabito.map((par, index) => {
+      const nomeCategoria = par.habito_ruim.categoria_nome
+      const categoria = categorias.find((candidata) => candidata.nome === nomeCategoria)
+      return {
+        user_id: user.id,
+        habito_ruim: par.habito_ruim,
+        habito_substituto: par.habito_substituto,
+        prioridade: index,
+        gerado_em: geradoEm,
+        categoria_id: categoria?.id ?? null,
+      }
+    })
 
     const { data: pares, error: erroInsert } = await supabase
       .from('habit_pairs')
       .insert(linhasParaInserir)
-      .select('id, habito_ruim, habito_substituto, prioridade')
+      .select('id, habito_ruim, habito_substituto, prioridade, categoria_id')
       .order('prioridade', { ascending: true })
 
     if (erroInsert) throw erroInsert
