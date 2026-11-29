@@ -57,6 +57,8 @@ Pessoas que:
 
 ## Como o produto resolve — os quatro pilares
 
+Financeiro (pilares 2 e 3) e comportamental (pilares 1 e 4) são obrigatórios pra todo usuário — ninguém escolhe pular a triagem ou não participar de desafios, isso acontece independente da vontade da pessoa. Mas cada lado precisa ser bom o suficiente pra, sozinho, valer o investimento de quem usa: parte do público vai entrar principalmente pelo financeiro (sair da planilha, entender pra onde o dinheiro vai) e parte vai entrar principalmente pelo comportamental (mudar hábito, não só acompanhar número). Os dois sempre convivem juntos pra todo mundo — o que muda é qual lado cada pessoa mais valoriza. Nenhum dos dois pode ser tratado como complemento do outro: cada um tem que aguentar sozinho o peso de ser a razão de alguém pagar pelo produto.
+
 ### 1. Diagnóstico comportamental
 Durante o cadastro, o usuário responde uma triagem que identifica seu perfil financeiro, seus hábitos, seus principais gatilhos de gasto **e o que ele gosta de fazer** — essa última parte é o que alimenta o motor de substituição de hábito. O diagnóstico pode ser refeito a qualquer momento.
 
