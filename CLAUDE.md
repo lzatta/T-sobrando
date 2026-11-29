@@ -31,7 +31,7 @@ Mudanças de produto devem ser aprovadas pelo Product Owner.
 
 # Fluxo de Trabalho
 
-Antes de iniciar qualquer implementação, seguir obrigatoriamente esta sequência:
+Para funcionalidade nova, mudança de arquitetura, ou qualquer decisão que altere o produto ou mude de projeto, seguir obrigatoriamente esta sequência:
 
 1. Ler o PRODUCT.md.
 2. Ler o ARCHITECTURE.md.
@@ -41,7 +41,13 @@ Antes de iniciar qualquer implementação, seguir obrigatoriamente esta sequênc
 6. Aguardar aprovação.
 7. Somente após aprovação iniciar a implementação.
 
-Nunca iniciar código sem que o plano técnico tenha sido aprovado.
+Nunca iniciar uma funcionalidade nova ou mudança de arquitetura sem que o plano técnico tenha sido aprovado.
+
+## Autonomia em correções e ajustes de rotina
+
+Correção de bug, ajuste pequeno, ou mudança que não altera o escopo do produto nem a arquitetura: o Claude tem autonomia para investigar, implementar, testar e commitar sem esperar aprovação prévia — sempre validando (tsc + bundle) e reportando o que foi feito ao final, como previsto em "Comunicação".
+
+Na dúvida se algo é ajuste de rotina ou mudança grande, tratar como mudança grande e perguntar antes.
 
 ---
 
@@ -247,7 +253,7 @@ Sempre manter o projeto funcionando após cada commit.
 
 # Comunicação
 
-Antes de iniciar uma implementação, apresentar o plano.
+Antes de iniciar uma funcionalidade nova ou mudança de arquitetura, apresentar o plano. Para correções e ajustes de rotina (ver "Autonomia em correções e ajustes de rotina" em Fluxo de Trabalho), reportar depois de feito, não antes.
 
 Após concluir uma tarefa, informar:
 
