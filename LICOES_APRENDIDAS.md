@@ -97,3 +97,13 @@ Padrão recorrente, não é bug: o ambiente onde o Claude Code roda não tem ace
 **Causa raiz:** o schema forçado (tool use) pedia `pares_habito` com `minItems: 1`, mas a API da Anthropic não garante esse tipo de restrição de array com o mesmo rigor que garante `required` em chaves de objeto — o modelo devolveu `pares_habito: []` em pelo menos uma chamada. Como o código nunca validava o tamanho do array antes de seguir, `[].map(...)` e `.insert([])` rodaram sem lançar nenhum erro, e a function terminou com sucesso (200) mesmo sem gravar nenhum par.
 
 **Lição:** `minItems`/`maxItems` num schema de tool use é uma instrução pro modelo, não uma garantia da API — sempre validar explicitamente no código (`array.length > 0`) antes de prosseguir, tratando array vazio como falha real (erro lançado, não sucesso silencioso). Quando o custo de tentar de novo é baixo (uma chamada de IA), vale um retry automático único antes de desistir, em vez de só confiar na primeira resposta.
+
+---
+
+## Header das telas internas virou transparente depois da atualização do Expo SDK (54 → 58)
+
+**Sintoma:** depois de atualizar o SDK, o primeiro elemento das telas com header (ex.: o toggle Receita/Despesa em Nova Transação) ficou escondido atrás da barra superior, sem relação nenhuma com teclado ou foco de campo — acontecia assim que a tela abria, num iPhone.
+
+**Causa raiz:** a partir do SDK 58, `headerTransparent` do native-stack passou a ter default `{ ios: true }` especificamente em iOS 26+ (Liquid Glass) quando nenhum `headerStyle` é definido — o header virou um overlay flutuante em vez de empurrar o conteúdo pra baixo. Isso não existia no SDK 54 e não aparece em nenhum changelog óbvio de "breaking change" — só foi encontrado lendo o `.d.ts` do pacote (`react-native-screens`/native-stack) instalado.
+
+**Lição:** depois de qualquer atualização de SDK/dependência nativa que mexa em navegação, testar visualmente toda tela com header num dispositivo real antes de considerar a atualização concluída — `tsc` e `expo export --platform web` não pegam esse tipo de regressão (o header nativo não existe da mesma forma no export web). Quando o comportamento muda sem motivo aparente no código do próprio projeto, vale checar o changelog/tipos da dependência que mudou de versão, não só assumir que é configuração nossa.
