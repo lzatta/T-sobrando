@@ -44,7 +44,7 @@ export function LoginScreen() {
 
       {authError ? <Text className="text-error">{authError}</Text> : null}
 
-      <Button label="Entrar" onPress={submit} loading={formState.isSubmitting} />
+      <Button label="Entrar" onPress={() => submit()} loading={formState.isSubmitting} />
 
       <View className="flex-row justify-between">
         <Link href="/(auth)/cadastro" className="text-primary">

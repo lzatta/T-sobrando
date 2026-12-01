@@ -1,4 +1,4 @@
-import type { BottomTabBarButtonProps } from '@react-navigation/bottom-tabs'
+import type { BottomTabBarButtonProps } from 'expo-router/js-tabs'
 import { useRouter } from 'expo-router'
 import { Pressable, Text } from 'react-native'
 

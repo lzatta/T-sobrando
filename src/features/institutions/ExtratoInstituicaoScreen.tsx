@@ -16,13 +16,13 @@ export function ExtratoInstituicaoScreen() {
       data={itens}
       keyExtractor={(item) => item.chave}
       refreshing={isLoading}
-      ListHeaderComponent={error ? <Text className="mb-12 text-error">{error}</Text> : null}
+      ListHeaderComponent={error ? <Text className="mb-12 text-error">{error}</Text> : undefined}
       ListEmptyComponent={
         !isLoading ? (
           <Text className="text-text-secondary dark:text-text-secondary-dark">
             Nenhuma transação registrada ainda.
           </Text>
-        ) : null
+        ) : undefined
       }
       renderItem={({ item }) => (
         <Card className="flex-row items-center justify-between">

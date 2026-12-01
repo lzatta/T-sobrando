@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router'
-import { Tabs } from 'expo-router'
+import { Tabs } from 'expo-router/js-tabs'
 import { BotaoTabCentral } from '../../../components/BotaoTabCentral'
 import { MenuLateral } from '../../../components/MenuLateral'
 import { MenuLateralProvider } from '../../../stores/MenuLateralContext'

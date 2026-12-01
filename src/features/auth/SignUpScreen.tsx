@@ -58,7 +58,7 @@ export function SignUpScreen() {
 
       {authError ? <Text className="text-error">{authError}</Text> : null}
 
-      <Button label="Criar conta" onPress={submit} loading={formState.isSubmitting} />
+      <Button label="Criar conta" onPress={() => submit()} loading={formState.isSubmitting} />
 
       <Link href="/(auth)/login" className="text-center text-primary">
         Já tenho conta

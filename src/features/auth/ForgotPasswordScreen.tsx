@@ -48,7 +48,7 @@ export function ForgotPasswordScreen() {
 
       {authError ? <Text className="text-error">{authError}</Text> : null}
 
-      <Button label="Enviar link" onPress={submit} loading={formState.isSubmitting} />
+      <Button label="Enviar link" onPress={() => submit()} loading={formState.isSubmitting} />
 
       <Link href="/(auth)/login" className="text-center text-primary">
         Voltar para o login
