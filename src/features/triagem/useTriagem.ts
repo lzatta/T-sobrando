@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { calcularPerfil } from '../habitos/habitosService'
 import { useSession } from '../../stores/AuthContext'
 import { saveTriagemRespostas } from './triagemService'
-import { PERGUNTAS, type TriagemRespostas } from './types'
+import { CAMPO_OUTRO, PERGUNTAS, type TriagemRespostas } from './types'
 
 type RespostasParciais = Partial<TriagemRespostas>
 
@@ -49,8 +49,14 @@ export function useTriagem() {
     setRespostas((atual) => ({ ...atual, [pergunta.id]: value }))
   }
 
+  const campoOutro = pergunta.id in CAMPO_OUTRO ? CAMPO_OUTRO[pergunta.id as keyof typeof CAMPO_OUTRO] : null
+  const mostrarCampoOutro =
+    campoOutro !== null && ((respostas[pergunta.id] as string[] | undefined)?.includes('outro') ?? false)
+  const textoOutro = campoOutro ? (respostas[campoOutro] ?? '') : ''
+
   function atualizarOutro(value: string) {
-    setRespostas((atual) => ({ ...atual, atividade_prazer_outro: value }))
+    if (!campoOutro) return
+    setRespostas((atual) => ({ ...atual, [campoOutro]: value }))
   }
 
   async function avancar() {
@@ -90,6 +96,8 @@ export function useTriagem() {
     error,
     selecionarOpcao,
     atualizarTexto,
+    mostrarCampoOutro,
+    textoOutro,
     atualizarOutro,
     avancar,
     voltar,

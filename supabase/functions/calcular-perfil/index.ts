@@ -17,6 +17,7 @@ const LABELS: Record<string, Record<string, string>> = {
     pressao_social: 'Pressão social / sair com amigos',
     tedio: 'Tédio',
     comemoracao: 'Comemorar ou se recompensar',
+    outro: 'Outro gatilho',
   },
   momento_gasto: {
     compras_online_noite: 'Compras online à noite',
@@ -79,6 +80,7 @@ type Respostas = {
   perfil_gasto: string
   gatilho_principal: string[]
   momento_gasto: string[]
+  gatilho_principal_outro?: string
   atividade_prazer: string[]
   atividade_prazer_outro?: string
   atividade_prazer_detalhe?: string
@@ -86,7 +88,7 @@ type Respostas = {
 }
 
 // gatilho_principal, momento_gasto e atividade_prazer são seleção múltipla —
-// junta os rótulos numa lista legível; "outro" (só existe em atividade_prazer)
+// junta os rótulos numa lista legível; "outro" (gatilho_principal e atividade_prazer)
 // é substituído pelo texto livre da pessoa, quando houver
 function rotularLista(valores: string[], labels: Record<string, string>, outro?: string) {
   return valores.map((valor) => (valor === 'outro' && outro ? outro : (labels[valor] ?? valor))).join(', ')
@@ -194,7 +196,7 @@ function montarFerramentaPerfilEHabitos(nomesCategorias: string[]) {
 function montarPrompt(respostas: Respostas) {
   const linhas = [
     `Relação com dinheiro: ${LABELS.perfil_gasto[respostas.perfil_gasto]}`,
-    `Principais gatilhos de gasto sem planejar: ${rotularLista(respostas.gatilho_principal, LABELS.gatilho_principal)}`,
+    `Principais gatilhos de gasto sem planejar: ${rotularLista(respostas.gatilho_principal, LABELS.gatilho_principal, respostas.gatilho_principal_outro)}`,
     `Onde o gasto por impulso mais acontece: ${rotularLista(respostas.momento_gasto, LABELS.momento_gasto)}`,
     `O que gosta de fazer para relaxar/se recompensar: ${rotularLista(respostas.atividade_prazer, LABELS.atividade_prazer, respostas.atividade_prazer_outro)}`,
     respostas.atividade_prazer_detalhe ? `Detalhe sobre essa atividade: ${respostas.atividade_prazer_detalhe}` : null,

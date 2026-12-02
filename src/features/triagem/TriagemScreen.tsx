@@ -14,6 +14,8 @@ export function TriagemScreen() {
     error,
     selecionarOpcao,
     atualizarTexto,
+    mostrarCampoOutro,
+    textoOutro,
     atualizarOutro,
     avancar,
     voltar,
@@ -43,11 +45,11 @@ export function TriagemScreen() {
             />
           ))}
 
-          {pergunta.id === 'atividade_prazer' && respostas.atividade_prazer?.includes('outro') && (
+          {mostrarCampoOutro && (
             <TextInput
               placeholder="Conte com suas palavras"
               placeholderTextColor="#9AA6A0"
-              value={respostas.atividade_prazer_outro ?? ''}
+              value={textoOutro}
               onChangeText={atualizarOutro}
               className="rounded border border-border px-16 py-12 text-text-primary dark:border-border-dark dark:text-text-primary-dark"
             />

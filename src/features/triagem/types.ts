@@ -3,8 +3,9 @@ import { z } from 'zod'
 export const triagemRespostasSchema = z.object({
   perfil_gasto: z.enum(['impulso', 'controle_parcial', 'organizado_quer_economizar', 'dificuldade_acompanhar']),
   gatilho_principal: z
-    .array(z.enum(['estresse', 'promocoes', 'pressao_social', 'tedio', 'comemoracao']))
+    .array(z.enum(['estresse', 'promocoes', 'pressao_social', 'tedio', 'comemoracao', 'outro']))
     .min(1, 'Selecione pelo menos uma opção'),
+  gatilho_principal_outro: z.string().optional(),
   momento_gasto: z
     .array(z.enum(['compras_online_noite', 'delivery', 'compras_presenciais', 'assinaturas_esquecidas']))
     .min(1, 'Selecione pelo menos uma opção'),
@@ -17,6 +18,11 @@ export const triagemRespostasSchema = z.object({
 })
 
 export type TriagemRespostas = z.infer<typeof triagemRespostasSchema>
+
+export const CAMPO_OUTRO = {
+  gatilho_principal: 'gatilho_principal_outro',
+  atividade_prazer: 'atividade_prazer_outro',
+} as const
 
 type Opcao = { value: string; label: string }
 
@@ -62,6 +68,7 @@ export const PERGUNTAS: Pergunta[] = [
       { value: 'pressao_social', label: 'Pressão social / sair com amigos' },
       { value: 'tedio', label: 'Tédio' },
       { value: 'comemoracao', label: 'Comemorar ou me recompensar' },
+      { value: 'outro', label: 'Outro' },
     ],
   },
   {
