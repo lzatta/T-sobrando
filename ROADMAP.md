@@ -108,7 +108,7 @@ Funcionalidades:
 
 Status:
 
-⬜ Não iniciado
+🟡 Em andamento — Motor de desafios: Fase 1 (check-in diário comportamental + consolidação de hábito) e Fase 2 (desafio financeiro, com categoria real ligada ao habito_ruim e check-in automático por transação) implementados e em teste pelo Product Owner. Recomendações simples, primeiro insight personalizado e registro de evolução ainda não iniciados.
 
 ---
 
