@@ -110,6 +110,12 @@ Status:
 
 🟡 Em andamento — Motor de desafios: Fase 1 (check-in diário comportamental + consolidação de hábito) e Fase 2 (desafio financeiro, com categoria real ligada ao habito_ruim e check-in automático por transação) implementados e em teste pelo Product Owner. Recomendações simples, primeiro insight personalizado e registro de evolução ainda não iniciados.
 
+Pendências combinadas com o Product Owner, ainda não implementadas:
+
+- Triagem: adicionar opção "outro" com texto livre na pergunta de `gatilho_principal` (hoje só existe "outro" na pergunta de atividade de prazer). Motivado por um caso real: gasto com presentes obrigatórios (aniversário, casamento, formatura) não se encaixa em nenhuma opção fixa. Depois, considerar ditado por voz nesse campo — escopo maior, decidir à parte.
+- Tom do texto gerado pela IA (títulos/descrições de desafio, `calcular-perfil`): soa "escrito por IA", com travessões em excesso. Revisar com o skill `humanizer` — incluindo o próprio exemplo de "tom esperado" do PRODUCT.md, que já usa um travessão e provavelmente é o que a IA tá imitando.
+- Limitação conhecida do desafio financeiro: o rastreio automático é por categoria inteira, não pelo hábito específico — um gasto legítimo na mesma categoria do hábito ruim também conta como "falhou" no dia. Não é bug, é trade-off já aceito.
+
 ---
 
 # Sprint 5 — Gamificação
