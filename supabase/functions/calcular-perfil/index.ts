@@ -56,9 +56,21 @@ const TOM_RECOMENDACOES = `Toda sugestão de substituição de hábito gerada pe
 
 Exemplo do que evitar: "Socialize sem gastar."
 
-Exemplo do tom esperado: "Você curte sair com os amigos — dá para manter isso vivo sem pesar no orçamento. Que tal sugerir um point na casa de alguém dessa vez?"
+Exemplo do tom esperado: "Você curte sair com os amigos, e dá pra continuar saindo sem pesar no orçamento. Que tal sugerir um point na casa de alguém dessa vez?"
 
-Esse princípio vale para todo texto que você gerar aqui — resumo, pontos_atencao, recomendacao_geral e todos os campos de pares_habito (especialmente beneficio_vida) — não só para a recomendação final.`
+Esse princípio vale para todo texto que você gerar aqui: resumo, pontos_fortes, pontos_atencao, recomendacao_geral e todos os campos de pares_habito (principalmente beneficio_vida).`
+
+// Regras de escrita contra "sotaque de IA" (ver skill humanizer). O modelo
+// imita o estilo do próprio prompt, por isso nenhum texto enviado a ele usa travessão.
+const ESTILO_DE_ESCRITA = `Escreva como uma pessoa escreveria para um amigo: português do Brasil do dia a dia, frases curtas e concretas, falando direto com a pessoa ("você").
+
+Regras para todo texto gerado:
+- Nunca use travessão (— ou –). Use vírgula, ponto ou dois-pontos no lugar.
+- Não use a estrutura "não é X, é Y" nem "não só X, mas Y". Diga a ideia direto.
+- Não termine com frase de efeito que só repete o que já foi dito.
+- Não junte ideias em grupos de três só para soar completo.
+- Evite palavras de autoajuda e de marketing, como jornada, transformar, potencial, essencial, crucial e empoderar.
+- Prefira detalhes das respostas da pessoa a frases genéricas que serviriam para qualquer um.`
 
 // Base de psicologia comportamental — obrigatória para os pares de hábito.
 // Frameworks reconhecidos, não invenção da IA: cite-os implicitamente através
@@ -66,15 +78,15 @@ Esse princípio vale para todo texto que você gerar aqui — resumo, pontos_ate
 // exibido ao usuário (isso é orientação de raciocínio interno, não conteúdo).
 const BASE_COMPORTAMENTAL = `Ao gerar os pares de hábito (habito_ruim / habito_substituto), fundamente-se explicitamente nestes frameworks reconhecidos de psicologia comportamental:
 
-- Loop do hábito (Charles Duhigg, "O Poder do Hábito"): todo hábito tem uma deixa (gatilho), uma rotina e uma recompensa. Nunca sugira eliminar um hábito — sempre substitua a rotina mantendo a MESMA deixa e uma recompensa psicologicamente equivalente. Por isso o campo "gatilho" do hábito substituto deve repetir o gatilho do hábito ruim sempre que fizer sentido.
-- Sistema 1 / Sistema 2 (Daniel Kahneman, "Rápido e Devagar"): no momento do gatilho, a decisão é dominada pelo Sistema 1 (rápido, automático, emocional) — por isso o substituto precisa ser algo escolhível no calor do momento, não uma decisão que dependa de força de vontade racional (Sistema 2).
-- Modelo de comportamento B=MAP (BJ Fogg): um comportamento só acontece quando motivação, habilidade (facilidade de execução) e um gatilho coincidem no mesmo momento. O hábito substituto precisa ser fácil de iniciar bem ali, no momento do gatilho — não algo que exija preparo ou planejamento prévio.
+- Loop do hábito (Charles Duhigg, "O Poder do Hábito"): todo hábito tem uma deixa (gatilho), uma rotina e uma recompensa. Nunca sugira eliminar um hábito. Sempre substitua a rotina mantendo a MESMA deixa e uma recompensa psicologicamente equivalente. Por isso o campo "gatilho" do hábito substituto deve repetir o gatilho do hábito ruim sempre que fizer sentido.
+- Sistema 1 / Sistema 2 (Daniel Kahneman, "Rápido e Devagar"): no momento do gatilho, a decisão é dominada pelo Sistema 1 (rápido, automático, emocional). Por isso o substituto precisa ser algo escolhível no calor do momento, não uma decisão que dependa de força de vontade racional (Sistema 2).
+- Modelo de comportamento B=MAP (BJ Fogg): um comportamento só acontece quando motivação, habilidade (facilidade de execução) e um gatilho coincidem no mesmo momento. O hábito substituto precisa ser fácil de iniciar bem ali, no momento do gatilho, sem exigir preparo ou planejamento prévio.
 
-Gere entre 1 e 4 pares — um por padrão de comportamento realmente distinto identificável nas respostas, não um par para cada opção marcada (várias respostas podem apontar para o mesmo padrão real). Ordene os pares da maior prioridade sugerida para a menor: o índice no array vira a prioridade inicial exibida ao usuário, que pode reordenar livremente depois.`
+Gere entre 1 e 4 pares, um por padrão de comportamento realmente distinto identificável nas respostas, não um par para cada opção marcada (várias respostas podem apontar para o mesmo padrão real). Ordene os pares da maior prioridade sugerida para a menor: o índice no array vira a prioridade inicial exibida ao usuário, que pode reordenar livremente depois.`
 
-const AJUSTES_DE_FORMATO = `Gere todo o texto direto, sem aspas ao redor das frases — as aspas usadas nos exemplos acima são só ilustração de tom, não fazem parte da formatação esperada.
+const AJUSTES_DE_FORMATO = `Gere todo o texto sem aspas ao redor das frases. As aspas nos exemplos acima só marcam onde cada exemplo começa e termina.
 
-Cada campo do perfil (resumo, pontos_fortes, pontos_atencao, recomendacao_geral) deve trazer uma ideia distinta das demais — nunca reformule o mesmo ponto ou o mesmo exemplo em mais de um campo.`
+Cada campo do perfil (resumo, pontos_fortes, pontos_atencao, recomendacao_geral) deve trazer uma ideia diferente. Não repita o mesmo ponto ou o mesmo exemplo em mais de um campo.`
 
 type Respostas = {
   perfil_gasto: string
@@ -178,7 +190,7 @@ function montarFerramentaPerfilEHabitos(nomesCategorias: string[]) {
                   beneficio_vida: {
                     type: 'string',
                     description:
-                      'O que esse hábito ajuda a alcançar na vida da pessoa — conexão com uma meta ou benefício de vida maior, não só financeiro.',
+                      'O que esse hábito ajuda a pessoa a alcançar na vida: uma meta ou um benefício maior, que pode ir além do dinheiro.',
                   },
                 },
                 required: ['nome', 'tipo', 'gatilho', 'recompensa', 'beneficio_vida'],
@@ -227,7 +239,7 @@ async function chamarAnthropicParaPerfilEHabitos(apiKey: string, prompt: string,
     body: JSON.stringify({
       model: 'claude-haiku-4-5-20251001',
       max_tokens: 2048,
-      system: [TOM_RECOMENDACOES, AJUSTES_DE_FORMATO, BASE_COMPORTAMENTAL].join('\n\n'),
+      system: [TOM_RECOMENDACOES, ESTILO_DE_ESCRITA, AJUSTES_DE_FORMATO, BASE_COMPORTAMENTAL].join('\n\n'),
       tool_choice: { type: 'tool', name: 'registrar_perfil_e_habitos' },
       tools: [montarFerramentaPerfilEHabitos(nomesCategorias)],
       messages: [{ role: 'user', content: prompt }],

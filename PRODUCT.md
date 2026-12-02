@@ -27,7 +27,7 @@ Toda sugestão de substituição de hábito gerada pela IA deve ser comunicada c
 
 Exemplo do que evitar: "Socialize sem gastar."
 
-Exemplo do tom esperado: "Você curte sair com os amigos — dá para manter isso vivo sem pesar no orçamento. Que tal sugerir um point na casa de alguém dessa vez?"
+Exemplo do tom esperado: "Você curte sair com os amigos, e dá pra continuar saindo sem pesar no orçamento. Que tal sugerir um point na casa de alguém dessa vez?"
 
 Esse princípio vale para todo o motor de recomendação (Sprint 4 em diante) e para qualquer cálculo derivado da triagem que gere texto voltado ao usuário.
 

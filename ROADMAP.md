@@ -113,7 +113,7 @@ Status:
 Pendências combinadas com o Product Owner, ainda não implementadas:
 
 - ✅ Triagem: opção "outro" com texto livre na pergunta de `gatilho_principal`, implementada (o texto vai para o `calcular-perfil`). Motivada por um caso real: presentes obrigatórios (aniversário, casamento, formatura). Ainda pendente: ditado por voz nesse campo, escopo maior, decidir à parte.
-- Tom do texto gerado pela IA (títulos/descrições de desafio, `calcular-perfil`): soa "escrito por IA", com travessões em excesso. Revisar com o skill `humanizer` — incluindo o próprio exemplo de "tom esperado" do PRODUCT.md, que já usa um travessão e provavelmente é o que a IA tá imitando.
+- ✅ Tom do texto gerado pela IA: prompt do `calcular-perfil` reescrito sem travessões e com regras de escrita (sem "não é X, é Y", sem frases de efeito, sem palavras de autoajuda). O exemplo de "tom esperado" do PRODUCT.md também perdeu o travessão. Títulos e descrições de desafio vêm desse mesmo texto. Perfis já calculados só mudam quando forem recalculados.
 - Limitação conhecida do desafio financeiro: o rastreio automático é por categoria inteira, não pelo hábito específico — um gasto legítimo na mesma categoria do hábito ruim também conta como "falhou" no dia. Não é bug, é trade-off já aceito.
 
 ---
