@@ -5,6 +5,7 @@ import { useSignOut } from '../features/auth/useSignOut'
 import { useEvolucao } from '../features/gamification/useEvolucao'
 import { useSession } from '../stores/AuthContext'
 import { useMenuLateral } from '../stores/MenuLateralContext'
+import { DEGRADE_DA_MARCA, fundoDegrade } from '../utils/degrade'
 import { BarraPercentual } from './BarraPercentual'
 import { Icone, type NomeIcone } from './Icone'
 
@@ -58,7 +59,7 @@ export function MenuLateral() {
             <View className="flex-row items-start justify-between px-8">
               <View
                 className="h-[52px] w-[52px] items-center justify-center rounded-full bg-primary"
-                style={{ experimental_backgroundImage: 'linear-gradient(135deg, #0A6CB0 0%, #0CC0DF 100%)' }}
+                style={fundoDegrade(DEGRADE_DA_MARCA)}
               >
                 <Text className="text-xl font-bold text-surface">{inicial}</Text>
               </View>

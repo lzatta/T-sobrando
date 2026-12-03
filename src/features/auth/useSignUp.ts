@@ -8,7 +8,10 @@ import { signUpSchema, type SignUpInput } from './types'
 export function useSignUp() {
   const router = useRouter()
   const [authError, setAuthError] = useState<string | null>(null)
-  const form = useForm<SignUpInput>({ resolver: zodResolver(signUpSchema) })
+  const form = useForm<SignUpInput>({
+    resolver: zodResolver(signUpSchema),
+    defaultValues: { email: '', password: '', confirmPassword: '' },
+  })
 
   async function onSubmit(data: SignUpInput) {
     setAuthError(null)

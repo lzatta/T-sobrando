@@ -1,10 +1,13 @@
 import { ScrollView, Text, TextInput, View } from 'react-native'
+import { BarraPercentual } from '../../components/BarraPercentual'
 import { Button } from '../../components/Button'
 import { OpcaoCard } from '../../components/OpcaoCard'
 import { useTriagem } from './useTriagem'
 
 export function TriagemScreen() {
   const {
+    passoAtual,
+    totalPassos,
     pergunta,
     isFirstStep,
     isLastStep,
@@ -24,11 +27,18 @@ export function TriagemScreen() {
   return (
     <ScrollView
       className="flex-1 bg-background dark:bg-background-dark"
-      contentContainerClassName="grow justify-center gap-24 px-24 py-24"
+      contentContainerClassName="grow justify-center gap-24 px-16 py-48"
+      keyboardShouldPersistTaps="handled"
+      automaticallyAdjustKeyboardInsets
     >
-      <Text className="text-2xl font-semibold text-text-primary dark:text-text-primary-dark">
-        {pergunta.texto}
-      </Text>
+      <View className="gap-8">
+        <Text className="text-sm font-semibold text-text-secondary dark:text-text-secondary-dark">
+          Pergunta {passoAtual} de {totalPassos}
+        </Text>
+        <BarraPercentual percentual={(passoAtual / totalPassos) * 100} />
+      </View>
+
+      <Text className="text-2xl font-bold text-text-primary dark:text-text-primary-dark">{pergunta.texto}</Text>
 
       {pergunta.tipo === 'escolha' && (
         <View className="gap-12">
@@ -48,10 +58,10 @@ export function TriagemScreen() {
           {mostrarCampoOutro && (
             <TextInput
               placeholder="Conte com suas palavras"
-              placeholderTextColor="#9AA6A0"
+              placeholderTextColor="#93A4B8"
               value={textoOutro}
               onChangeText={atualizarOutro}
-              className="rounded border border-border px-16 py-12 text-text-primary dark:border-border-dark dark:text-text-primary-dark"
+              className="rounded border border-border bg-surface px-16 py-12 text-base text-text-primary dark:border-border-dark dark:bg-surface-dark dark:text-text-primary-dark"
             />
           )}
         </View>
@@ -60,11 +70,11 @@ export function TriagemScreen() {
       {pergunta.tipo === 'texto' && (
         <TextInput
           placeholder="Escreva aqui (opcional)"
-          placeholderTextColor="#9AA6A0"
+          placeholderTextColor="#93A4B8"
           value={respostas[pergunta.id] ?? ''}
           onChangeText={atualizarTexto}
           multiline
-          className="min-h-[96px] rounded border border-border px-16 py-12 text-text-primary dark:border-border-dark dark:text-text-primary-dark"
+          className="min-h-[96px] rounded border border-border bg-surface px-16 py-12 text-base text-text-primary dark:border-border-dark dark:bg-surface-dark dark:text-text-primary-dark"
         />
       )}
 

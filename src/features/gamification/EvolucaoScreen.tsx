@@ -4,6 +4,7 @@ import { ActivityIndicator, ScrollView, Text, View } from 'react-native'
 import { Card } from '../../components/Card'
 import { Icone, type NomeIcone } from '../../components/Icone'
 import { IconeRedondo } from '../../components/IconeRedondo'
+import { DEGRADE_DO_JOGO, fundoDegrade } from '../../utils/degrade'
 import { useEvolucao } from './useEvolucao'
 
 const ICONES_CONQUISTA: Record<string, NomeIcone> = {
@@ -16,8 +17,6 @@ const ICONES_CONQUISTA: Record<string, NomeIcone> = {
   fatura_em_dia: 'card',
   mes_no_azul: 'trending-up',
 }
-
-const DEGRADE_DO_JOGO = 'linear-gradient(135deg, #7C5CFA 0%, #0CC0DF 100%)'
 
 function dias(quantidade: number) {
   return quantidade === 1 ? '1 dia' : `${quantidade} dias`
@@ -49,7 +48,7 @@ export function EvolucaoScreen() {
     >
       <View
         className="gap-12 rounded-lg bg-game p-24"
-        style={{ borderCurve: 'continuous', experimental_backgroundImage: DEGRADE_DO_JOGO }}
+        style={[{ borderCurve: 'continuous' }, fundoDegrade(DEGRADE_DO_JOGO)]}
       >
         <View className="flex-row items-center gap-12">
           <Icone nome="star" tamanho={32} className="text-surface" />

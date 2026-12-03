@@ -7,7 +7,7 @@ import { forgotPasswordSchema, type ForgotPasswordInput } from './types'
 export function useForgotPassword() {
   const [authError, setAuthError] = useState<string | null>(null)
   const [emailSent, setEmailSent] = useState(false)
-  const form = useForm<ForgotPasswordInput>({ resolver: zodResolver(forgotPasswordSchema) })
+  const form = useForm<ForgotPasswordInput>({ resolver: zodResolver(forgotPasswordSchema), defaultValues: { email: '' } })
 
   async function onSubmit(data: ForgotPasswordInput) {
     setAuthError(null)

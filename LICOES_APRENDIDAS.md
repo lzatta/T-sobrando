@@ -147,3 +147,23 @@ Padrão recorrente, não é bug: o ambiente onde o Claude Code roda não tem ace
 **Causa raiz:** `new Date('2026-12-01')` interpreta a data sem hora como meia-noite UTC. No horário de Brasília isso vira 30/11 às 21h, então `getMonth()` e `toLocaleDateString()` devolviam o dia anterior. É o mesmo problema da lição "Data do desafio em UTC", só que no sentido contrário (ler, não gravar).
 
 **Lição:** coluna `date` do banco nunca passa por `new Date()`. Para comparar mês, usar o próprio texto (`data.startsWith('2026-12')`); para exibir, `formatarDataISO` de `src/utils/data.ts`. Ao ver `new Date(variavel)` com uma data sem hora, tratar como bug.
+
+---
+
+## Versão web nem abria: "Cannot manually set color scheme, as dark mode is type 'media'"
+
+**Sintoma:** no navegador, o app mostrava só a tela de erro do Expo, desde o começo do projeto. No celular estava tudo normal, por isso ninguém percebeu até testar no PC.
+
+**Causa raiz:** o `tailwind.config.js` usava `darkMode: 'media'`. Na web, o runtime do NativeWind tenta definir o tema ao carregar o CSS e lança erro quando o modo é `media`.
+
+**Lição:** com NativeWind, usar `darkMode: 'class'`. No celular o tema continua seguindo o sistema; na web fica claro (por isso `useTemaEscuro` força claro na web para as cores passadas por prop). E testar a versão web de vez em quando, porque o celular não mostra esse tipo de erro.
+
+---
+
+## Classe de estilo ignorada no Link e na Image (web)
+
+**Sintoma:** links com `className` saíam pretos e fora de alinhamento; na web, a imagem da Sobrinha aparecia gigante.
+
+**Causa raiz:** o `Link` do expo-router não repassa `className` para o texto, e na web o tamanho da `Image` não vem da classe.
+
+**Lição:** link de texto usa `LinkDeTexto` (Link com `asChild` + Pressable + Text). Tamanho de imagem vai em `style={{ width, height }}`, não em classe.

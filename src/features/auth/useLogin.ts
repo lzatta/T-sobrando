@@ -9,7 +9,7 @@ export function useLogin() {
   const router = useRouter()
   const [authError, setAuthError] = useState<string | null>(null)
   const { email } = useLocalSearchParams<{ email?: string }>()
-  const form = useForm<LoginInput>({ resolver: zodResolver(loginSchema), defaultValues: { email: email ?? '' } })
+  const form = useForm<LoginInput>({ resolver: zodResolver(loginSchema), defaultValues: { email: email ?? '', password: '' } })
 
   async function onSubmit(data: LoginInput) {
     setAuthError(null)

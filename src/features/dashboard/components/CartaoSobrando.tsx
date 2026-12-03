@@ -1,10 +1,8 @@
 import { Text, View } from 'react-native'
 import { Icone } from '../../../components/Icone'
 import { mesPorExtenso } from '../../../utils/data'
+import { DEGRADE_DA_MARCA, fundoDegrade } from '../../../utils/degrade'
 import { formatarMoeda } from '../../../utils/moeda'
-
-// azul do logo para o ciano das faixas, como na apresentação
-const DEGRADE_DA_MARCA = 'linear-gradient(135deg, #0A6CB0 0%, #0CC0DF 100%)'
 
 type CartaoSobrandoProps = {
   sobrou: number
@@ -24,7 +22,7 @@ export function CartaoSobrando({ sobrou, receitas, despesas }: CartaoSobrandoPro
   return (
     <View
       className={`gap-16 rounded-lg p-24 ${positivo ? 'bg-primary' : 'bg-error'}`}
-      style={{ borderCurve: 'continuous', experimental_backgroundImage: positivo ? DEGRADE_DA_MARCA : undefined }}
+      style={[{ borderCurve: 'continuous' }, positivo ? fundoDegrade(DEGRADE_DA_MARCA) : null]}
     >
       <View className="gap-4">
         <Text className="text-surface/80">

@@ -7,6 +7,7 @@ import { ChipsDeOpcao } from '../../components/ChipsDeOpcao'
 import { Icone, type NomeIcone } from '../../components/Icone'
 import { IconeRedondo } from '../../components/IconeRedondo'
 import { Input } from '../../components/Input'
+import { DEGRADE_DA_MARCA, fundoDegrade } from '../../utils/degrade'
 import { formatarMoeda } from '../../utils/moeda'
 import { TIPOS_ASSET, assetSchema, type Asset } from './types'
 import { useAssets } from './useAssets'
@@ -72,7 +73,7 @@ export function AssetsScreen() {
         <View className="gap-16 pb-8">
           <View
             className="gap-16 rounded-lg bg-primary p-24"
-            style={{ borderCurve: 'continuous', experimental_backgroundImage: 'linear-gradient(135deg, #0A6CB0 0%, #0CC0DF 100%)' }}
+            style={[{ borderCurve: 'continuous' }, fundoDegrade(DEGRADE_DA_MARCA)]}
           >
             <View className="gap-4">
               <Text className="text-surface/80">Seu patrimônio hoje</Text>

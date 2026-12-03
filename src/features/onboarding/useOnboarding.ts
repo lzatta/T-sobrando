@@ -37,5 +37,5 @@ export function useOnboarding() {
     }
   }
 
-  return { step, isFirstStep, isLastStep, isFinishing, avancar, voltar }
+  return { step, stepIndex, totalSteps: ONBOARDING_STEPS.length, isFirstStep, isLastStep, isFinishing, avancar, voltar }
 }

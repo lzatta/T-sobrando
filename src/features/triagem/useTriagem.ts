@@ -87,6 +87,8 @@ export function useTriagem() {
   }
 
   return {
+    passoAtual: stepIndex + 1,
+    totalPassos: PERGUNTAS.length,
     pergunta,
     isFirstStep,
     isLastStep,

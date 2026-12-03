@@ -1,7 +1,8 @@
 import { Stack } from 'expo-router'
-import { useColorScheme } from 'react-native'
 import { BotaoAjuda } from '../../components/BotaoAjuda'
 import type { TelaComAjuda } from '../../constants/ajuda'
+import { LARGURA_MAXIMA_DO_CONTEUDO, useTelaLarga } from '../../hooks/useTelaLarga'
+import { useTemaEscuro } from '../../hooks/useTemaEscuro'
 
 // o cabeçalho nativo recebe cor por prop, não por className
 const CORES_DO_CABECALHO = {
@@ -14,7 +15,11 @@ function comAjuda(titulo: string, tela: TelaComAjuda) {
 }
 
 export default function AppLayout() {
-  const cores = CORES_DO_CABECALHO[useColorScheme() === 'dark' ? 'dark' : 'light']
+  const cores = CORES_DO_CABECALHO[useTemaEscuro() ? 'dark' : 'light']
+  const telaLarga = useTelaLarga()
+  const coluna = telaLarga
+    ? ({ width: '100%', maxWidth: LARGURA_MAXIMA_DO_CONTEUDO, alignSelf: 'center' } as const)
+    : undefined
 
   return (
     <Stack
@@ -25,9 +30,11 @@ export default function AppLayout() {
         headerStyle: { backgroundColor: cores.fundo },
         headerTintColor: cores.texto,
         headerTitleStyle: { fontWeight: '700' },
+        contentStyle: coluna,
       }}
     >
-      <Stack.Screen name="(tabs)" />
+      {/* as abas cuidam da própria largura (menu lateral + conteúdo centralizado) */}
+      <Stack.Screen name="(tabs)" options={{ contentStyle: {} }} />
       <Stack.Screen name="nova-transacao" options={{ headerShown: true, title: 'Nova transação' }} />
       <Stack.Screen name="transacoes" options={comAjuda('Transações', 'transacoes')} />
       <Stack.Screen name="cartoes" options={comAjuda('Cartões e boletos', 'cartoes')} />

@@ -1,10 +1,12 @@
 import Ionicons from '@expo/vector-icons/Ionicons'
 import { useRouter } from 'expo-router'
 import { Tabs } from 'expo-router/js-tabs'
-import { useColorScheme, type ColorValue } from 'react-native'
+import type { ColorValue } from 'react-native'
 import { BotaoTabCentral } from '../../../components/BotaoTabCentral'
 import type { NomeIcone } from '../../../components/Icone'
 import { MenuLateral } from '../../../components/MenuLateral'
+import { LARGURA_MAXIMA_DO_CONTEUDO, useTelaLarga } from '../../../hooks/useTelaLarga'
+import { useTemaEscuro } from '../../../hooks/useTemaEscuro'
 import { MenuLateralProvider } from '../../../stores/MenuLateralContext'
 
 // cores da barra de abas: o tab bar recebe cor por prop, não por className
@@ -21,7 +23,9 @@ function iconeDaAba(ativo: NomeIcone, inativo: NomeIcone) {
 
 export default function TabsLayout() {
   const router = useRouter()
-  const cores = CORES_DA_BARRA[useColorScheme() === 'dark' ? 'dark' : 'light']
+  const cores = CORES_DA_BARRA[useTemaEscuro() ? 'dark' : 'light']
+  // no PC as abas viram menu lateral fixo e o conteúdo fica centralizado
+  const telaLarga = useTelaLarga()
 
   return (
     <MenuLateralProvider>
@@ -30,7 +34,12 @@ export default function TabsLayout() {
           headerShown: false,
           tabBarActiveTintColor: cores.ativa,
           tabBarInactiveTintColor: cores.inativa,
-          tabBarStyle: { backgroundColor: cores.fundo, borderTopColor: cores.borda },
+          tabBarStyle: { backgroundColor: cores.fundo, borderTopColor: cores.borda, borderRightColor: cores.borda },
+          tabBarPosition: telaLarga ? 'left' : 'bottom',
+          tabBarVariant: telaLarga ? 'material' : 'uikit',
+          sceneStyle: telaLarga
+            ? { width: '100%', maxWidth: LARGURA_MAXIMA_DO_CONTEUDO, alignSelf: 'center', backgroundColor: 'transparent' }
+            : undefined,
         }}
       >
         <Tabs.Screen name="index" options={{ title: 'Início', tabBarIcon: iconeDaAba('home', 'home-outline') }} />

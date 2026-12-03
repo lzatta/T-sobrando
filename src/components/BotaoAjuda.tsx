@@ -27,7 +27,7 @@ export function BotaoAjuda({ tela }: { tela: TelaComAjuda }) {
             </View>
             <ScrollView contentContainerClassName="gap-16 px-24">
               <View className="flex-row items-center gap-12">
-                <Image source={require('../../assets/sobrinha.png')} className="h-[72px] w-[53px]" resizeMode="contain" />
+                <Image source={require('../../assets/sobrinha.png')} style={{ width: 53, height: 72 }} resizeMode="contain" />
                 <View className="flex-1 gap-4">
                   <Text className="text-xs font-semibold text-accent">A Sobrinha explica</Text>
                   <Text className="text-xl font-bold text-text-primary dark:text-text-primary-dark">{ajuda.titulo}</Text>
