@@ -45,10 +45,23 @@ export async function getHabitosConsolidados(userId: string) {
 // financeiro (check-in automático por transação), sem categoria vira
 // comportamental (check-in manual, como sempre foi)
 export async function gerarDesafio(userId: string) {
-  const { data: par, error: erroPar } = await supabase
+  const { data: consolidados, error: erroConsolidados } = await supabase
+    .from('challenges')
+    .select('habito_par_id')
+    .eq('user_id', userId)
+    .eq('status', 'consolidado')
+    .not('habito_par_id', 'is', null)
+  if (erroConsolidados) throw erroConsolidados
+
+  // hábito que já virou automático não volta como desafio novo
+  let consulta = supabase
     .from('habit_pairs')
     .select('id, habito_ruim, habito_substituto, categoria_id')
     .eq('user_id', userId)
+  const idsConsolidados = consolidados.map((desafio) => desafio.habito_par_id)
+  if (idsConsolidados.length > 0) consulta = consulta.not('id', 'in', `(${idsConsolidados.join(',')})`)
+
+  const { data: par, error: erroPar } = await consulta
     .order('prioridade', { ascending: true })
     .limit(1)
     .maybeSingle()

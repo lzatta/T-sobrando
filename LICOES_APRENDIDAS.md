@@ -117,3 +117,13 @@ Padrão recorrente, não é bug: o ambiente onde o Claude Code roda não tem ace
 **Causa raiz:** as transações são salvas com `paraDataISO` (data local), mas os desafios calculavam "hoje" com `new Date().toISOString().slice(0, 10)`, que devolve a data em UTC. No Brasil (UTC-3), das 21h à meia-noite o UTC já está no dia seguinte, então as duas datas deixam de bater.
 
 **Lição:** toda data "do dia" que o usuário vê ou que é comparada com outra data salva no banco passa por `paraDataISO` (`src/utils/data.ts`). `toISOString().slice(0, 10)` não serve para "hoje" num app usado no Brasil. Ao comparar duas datas, confirmar que as duas foram geradas do mesmo jeito.
+
+---
+
+## Hábito consolidado voltava como desafio novo
+
+**Sintoma:** depois de responder "Já é automático" no marco de 21 dias, o hábito ia para "Hábitos consolidados", mas o "Gerar desafio" seguinte criava um desafio com o mesmo hábito de novo.
+
+**Causa raiz:** `gerarDesafio` sempre pegava o par de hábito de maior prioridade (`order prioridade limit 1`), sem olhar quais pares já tinham um desafio consolidado. O status `consolidado` foi criado na Fase 1, mas a seleção do próximo desafio não foi atualizada junto.
+
+**Lição:** ao criar um status novo que significa "isso terminou", procurar todo lugar que escolhe o "próximo" item e conferir se ele respeita o status novo. Testar o ciclo completo (gerar, consolidar, gerar de novo) e não só cada passo isolado. Para testar ciclos longos sem esperar dias, ajustar `gerado_em` da conta de teste direto no banco.
