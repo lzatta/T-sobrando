@@ -2,12 +2,14 @@ import { useRouter } from 'expo-router'
 import { useEffect, useRef } from 'react'
 import { Animated, Dimensions, Modal, Pressable, Text, View } from 'react-native'
 import { useSignOut } from '../features/auth/useSignOut'
+import { useEvolucao } from '../features/gamification/useEvolucao'
 import { useSession } from '../stores/AuthContext'
 import { useMenuLateral } from '../stores/MenuLateralContext'
 
 const LARGURA_MENU = Math.min(Dimensions.get('window').width * 0.8, 320)
 
 const LINKS = [
+  { href: '/(app)/evolucao', label: 'Sua evolução' },
   { href: '/(app)/transacoes', label: 'Transações' },
   { href: '/(app)/cartoes', label: 'Cartões e boletos' },
   { href: '/(app)/categorias', label: 'Categorias' },
@@ -22,6 +24,11 @@ export function MenuLateral() {
   const { submit: sair, isSigningOut } = useSignOut()
   const router = useRouter()
   const posicaoX = useRef(new Animated.Value(-LARGURA_MENU)).current
+  const { evolucao, carregar } = useEvolucao()
+
+  useEffect(() => {
+    if (aberto) carregar()
+  }, [aberto, carregar])
 
   useEffect(() => {
     Animated.timing(posicaoX, {
@@ -53,7 +60,9 @@ export function MenuLateral() {
                 </View>
                 <View>
                   <Text className="text-text-primary dark:text-text-primary-dark">{session?.user.email}</Text>
-                  <Text className="text-text-secondary dark:text-text-secondary-dark">Nível 1 · 0 XP</Text>
+                  <Text className="text-text-secondary dark:text-text-secondary-dark">
+                    {evolucao ? `Nível ${evolucao.nivel} · ${evolucao.xp} XP` : ' '}
+                  </Text>
                 </View>
               </View>
               <Pressable onPress={fechar} hitSlop={12}>

@@ -12,6 +12,7 @@ export default function AppLayout() {
         options={{ headerShown: true, title: 'Extrato por instituição' }}
       />
       <Stack.Screen name="cartoes" options={{ headerShown: true, title: 'Cartões e boletos' }} />
+      <Stack.Screen name="evolucao" options={{ headerShown: true, title: 'Sua evolução' }} />
       <Stack.Screen name="patrimonio" options={{ headerShown: true, title: 'Patrimônio' }} />
       <Stack.Screen name="nova-meta" options={{ headerShown: true, title: 'Nova meta' }} />
       <Stack.Screen name="configuracoes" options={{ headerShown: true, title: 'Configurações' }} />

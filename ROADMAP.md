@@ -161,7 +161,7 @@ Funcionalidades:
 
 Status:
 
-⬜ Não iniciado
+🟢 Implementada, em validação pelo Product Owner. Sem tabela nova: XP, nível, sequência e conquistas são calculados na hora a partir de transações, check-ins, desafios, metas e faturas. XP conta dias e comportamentos, não volume (registrar finanças no dia 10, dia de desafio cumprido 15, hábito consolidado 200, meta criada 20, meta alcançada 300, fatura paga em dia 30, mês no azul 100). Nível n começa em 100 × (1 + … + n−1) XP. Sequência conta dias seguidos com registro ou check-in e só quebra quando o dia acaba. 8 conquistas. Tela "Sua evolução" no menu, e o menu mostra nível e XP reais. Ranking (PRODUCT.md) não entrou: não está na lista desta sprint.
 
 ---
 
