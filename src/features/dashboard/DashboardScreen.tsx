@@ -5,7 +5,8 @@ import { BarraPercentual } from '../../components/BarraPercentual'
 import { BotaoAjuda } from '../../components/BotaoAjuda'
 import { BotaoMenu } from '../../components/BotaoMenu'
 import { Card } from '../../components/Card'
-import { Icone, type NomeIcone } from '../../components/Icone'
+import { Icone } from '../../components/Icone'
+import { IconeRedondo } from '../../components/IconeRedondo'
 import { iconeDaCategoria } from '../../constants/iconesCategorias'
 import { formatarMoeda } from '../../utils/moeda'
 import { AvisosDeVencimento } from '../cards/components/AvisosDeVencimento'
@@ -17,16 +18,6 @@ import { useDashboard } from './useDashboard'
 
 function TituloDaSecao({ children }: { children: string }) {
   return <Text className="text-lg font-bold text-text-primary dark:text-text-primary-dark">{children}</Text>
-}
-
-function IconeRedondo({ nome, tom = 'primary' }: { nome: NomeIcone; tom?: 'primary' | 'error' }) {
-  const fundo = tom === 'primary' ? 'bg-primary-soft dark:bg-primary-soft-dark' : 'bg-error-soft dark:bg-error-soft-dark'
-  const cor = tom === 'primary' ? 'text-primary dark:text-primary-dark' : 'text-error dark:text-error-dark'
-  return (
-    <View className={`h-[40px] w-[40px] items-center justify-center rounded-full ${fundo}`}>
-      <Icone nome={nome} tamanho={20} className={cor} />
-    </View>
-  )
 }
 
 export function DashboardScreen() {

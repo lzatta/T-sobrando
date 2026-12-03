@@ -1,9 +1,11 @@
 import { Link } from 'expo-router'
 import { useState } from 'react'
-import { ActivityIndicator, Alert, ScrollView, Text, View } from 'react-native'
-import { BotaoMenu } from '../../components/BotaoMenu'
+import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from 'react-native'
 import { Button } from '../../components/Button'
+import { CabecalhoDaAba } from '../../components/CabecalhoDaAba'
 import { Card } from '../../components/Card'
+import { Icone } from '../../components/Icone'
+import { IconeRedondo } from '../../components/IconeRedondo'
 import { Input } from '../../components/Input'
 import { useDesafios } from './useDesafios'
 
@@ -11,8 +13,20 @@ function formatarData(data: string) {
   return new Date(data).toLocaleDateString('pt-BR')
 }
 
-function formatarPercentual(valor: number) {
-  return `${Math.round(valor * 100)}%`
+function Indicador({ icone, rotulo, valor }: { icone: 'flame' | 'pulse'; rotulo: string; valor: string }) {
+  return (
+    <View className="flex-1 flex-row items-center gap-12 rounded bg-background p-12 dark:bg-background-dark">
+      <IconeRedondo nome={icone} tom="game" />
+      <View>
+        <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">{rotulo}</Text>
+        <Text className="text-lg font-bold text-text-primary dark:text-text-primary-dark">{valor}</Text>
+      </View>
+    </View>
+  )
+}
+
+function TituloDaSecao({ children }: { children: string }) {
+  return <Text className="text-lg font-bold text-text-primary dark:text-text-primary-dark">{children}</Text>
 }
 
 export function DesafiosScreen() {
@@ -36,16 +50,15 @@ export function DesafiosScreen() {
     confirmarConsolidacao,
   } = useDesafios()
 
+  const [descricaoCheckin, setDescricaoCheckin] = useState('')
+  const ehDesafioFinanceiro = desafioAtivo?.origem === 'financeira'
+
   function pedirDescarte() {
     Alert.alert('Descartar desafio', 'O progresso desse desafio não volta depois. Quer descartar mesmo?', [
       { text: 'Cancelar', style: 'cancel' },
       { text: 'Descartar', style: 'destructive', onPress: descartar },
     ])
   }
-
-  const ehDesafioFinanceiro = desafioAtivo?.origem === 'financeira'
-
-  const [descricaoCheckin, setDescricaoCheckin] = useState('')
 
   async function fazerCheckin(tipo: 'cumprido' | 'falhou') {
     await registrarCheckinAcao(tipo, descricaoCheckin)
@@ -55,12 +68,9 @@ export function DesafiosScreen() {
   return (
     <ScrollView
       className="flex-1 bg-background dark:bg-background-dark"
-      contentContainerClassName="gap-16 px-24 pt-64 pb-32"
+      contentContainerClassName="gap-24 px-16 pt-64 pb-48"
     >
-      <View className="flex-row items-center justify-between">
-        <Text className="text-2xl font-semibold text-text-primary dark:text-text-primary-dark">Desafios</Text>
-        <BotaoMenu />
-      </View>
+      <CabecalhoDaAba titulo="Desafios" subtitulo="Um hábito novo por vez" ajuda="desafios" />
 
       {error ? <Text className="text-error">{error}</Text> : null}
 
@@ -68,139 +78,142 @@ export function DesafiosScreen() {
         <ActivityIndicator />
       ) : desafioAtivo ? (
         <>
-          {mostrarConsolidacao && (
-            <Card className="gap-12 border-primary">
-              <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
-                Você sente que esse hábito já é automático pra você, ou ainda precisa de esforço consciente?
+          {mostrarConsolidacao ? (
+            <View className="gap-12 rounded-lg bg-game-soft p-16 dark:bg-game-soft-dark" style={{ borderCurve: 'continuous' }}>
+              <View className="flex-row items-center gap-12">
+                <IconeRedondo nome="sparkles" tom="game" />
+                <Text className="flex-1 font-bold text-text-primary dark:text-text-primary-dark">
+                  Esse hábito já ficou automático para você, ou ainda precisa de esforço?
+                </Text>
+              </View>
+              <Button label="Já é automático" onPress={() => confirmarConsolidacao(true)} />
+              <Button label="Ainda preciso de esforço" variant="secondary" onPress={() => confirmarConsolidacao(false)} />
+            </View>
+          ) : null}
+
+          <Card className="gap-16">
+            <View className="flex-row items-center gap-8 self-start rounded-full bg-primary-soft px-12 py-4 dark:bg-primary-soft-dark">
+              <Icone
+                nome={ehDesafioFinanceiro ? 'wallet-outline' : 'walk-outline'}
+                tamanho={14}
+                className="text-primary dark:text-primary-dark"
+              />
+              <Text className="text-xs font-semibold text-primary dark:text-primary-dark">
+                {ehDesafioFinanceiro ? 'Desafio de gasto' : 'Desafio de comportamento'}
               </Text>
-              <View className="flex-row gap-12">
-                <View className="flex-1">
-                  <Button label="Já é automático" onPress={() => confirmarConsolidacao(true)} />
-                </View>
-                <View className="flex-1">
-                  <Button
-                    label="Ainda preciso de esforço"
-                    variant="secondary"
-                    onPress={() => confirmarConsolidacao(false)}
-                  />
-                </View>
-              </View>
-            </Card>
-          )}
+            </View>
 
-          <Card className="gap-12">
-            <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
-              {desafioAtivo.titulo}
-            </Text>
-            <Text className="text-text-secondary dark:text-text-secondary-dark">{desafioAtivo.descricao}</Text>
+            <View className="gap-8">
+              <Text className="text-xl font-bold text-text-primary dark:text-text-primary-dark">{desafioAtivo.titulo}</Text>
+              <Text className="text-text-secondary dark:text-text-secondary-dark">{desafioAtivo.descricao}</Text>
+            </View>
 
-            <View className="flex-row gap-24">
-              <View>
-                <Text className="text-text-secondary dark:text-text-secondary-dark">Streak atual</Text>
-                <Text className="text-lg font-semibold text-text-primary dark:text-text-primary-dark">
-                  {streakAtual} {streakAtual === 1 ? 'dia' : 'dias'}
-                </Text>
-              </View>
-              <View>
-                <Text className="text-text-secondary dark:text-text-secondary-dark">Consistência</Text>
-                <Text className="text-lg font-semibold text-text-primary dark:text-text-primary-dark">
-                  {formatarPercentual(consistenciaHistorica)}
-                </Text>
-              </View>
+            <View className="flex-row gap-12">
+              <Indicador icone="flame" rotulo="Sequência" valor={`${streakAtual} ${streakAtual === 1 ? 'dia' : 'dias'}`} />
+              <Indicador icone="pulse" rotulo="Consistência" valor={`${Math.round(consistenciaHistorica * 100)}%`} />
             </View>
 
             {ehDesafioFinanceiro ? (
-              <View className="gap-4">
-                <Text className="text-text-secondary dark:text-text-secondary-dark">
-                  {gastoHojeNaCategoria
-                    ? 'Teve gasto nessa categoria hoje. Tudo bem, amanhã o desafio continua.'
-                    : 'Nenhum gasto nessa categoria hoje. Segue assim!'}
-                </Text>
-                <Text className="text-text-secondary dark:text-text-secondary-dark">
-                  O app acompanha esse desafio sozinho pelos seus lançamentos nessa categoria. Você não precisa
-                  registrar nada aqui.
+              <View className="gap-8">
+                <View className="flex-row items-center gap-8">
+                  <Icone
+                    nome={gastoHojeNaCategoria ? 'alert-circle' : 'checkmark-circle'}
+                    className={gastoHojeNaCategoria ? 'text-warning' : 'text-success dark:text-success-dark'}
+                  />
+                  <Text className="flex-1 font-semibold text-text-primary dark:text-text-primary-dark">
+                    {gastoHojeNaCategoria
+                      ? 'Teve gasto nessa categoria hoje. Tudo bem, amanhã o desafio continua.'
+                      : 'Nenhum gasto nessa categoria hoje.'}
+                  </Text>
+                </View>
+                <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                  O app acompanha esse desafio sozinho pelos seus lançamentos. Você não precisa marcar nada aqui.
                 </Text>
               </View>
             ) : jaCheckedInHoje ? (
-              <Text className="text-text-secondary dark:text-text-secondary-dark">
-                Você já registrou o check-in de hoje. Volte amanhã.
-              </Text>
+              <View className="flex-row items-center gap-8">
+                <Icone nome="checkmark-circle" className="text-success dark:text-success-dark" />
+                <Text className="flex-1 text-text-primary dark:text-text-primary-dark">
+                  Check-in de hoje feito. Amanhã tem mais.
+                </Text>
+              </View>
             ) : (
               <View className="gap-12">
+                <Text className="font-bold text-text-primary dark:text-text-primary-dark">Como foi hoje?</Text>
                 <Input
-                  label="Descreva como foi (opcional)"
+                  label="Conte como foi (opcional)"
                   value={descricaoCheckin}
                   onChangeText={setDescricaoCheckin}
                   multiline
                 />
-                <View className="flex-row gap-12">
-                  <View className="flex-1">
-                    <Button label="Fiz hoje" onPress={() => fazerCheckin('cumprido')} loading={isRegistrandoCheckin} />
-                  </View>
-                  <View className="flex-1">
-                    <Button
-                      label="Não consegui hoje"
-                      variant="secondary"
-                      onPress={() => fazerCheckin('falhou')}
-                      loading={isRegistrandoCheckin}
-                    />
-                  </View>
-                </View>
+                <Button label="Consegui hoje" onPress={() => fazerCheckin('cumprido')} loading={isRegistrandoCheckin} />
+                <Button
+                  label="Hoje não deu"
+                  variant="secondary"
+                  onPress={() => fazerCheckin('falhou')}
+                  loading={isRegistrandoCheckin}
+                />
               </View>
             )}
 
-            <Button label="Descartar desafio" variant="secondary" onPress={pedirDescarte} />
+            <Pressable onPress={pedirDescarte} className="items-center py-4 active:opacity-60">
+              <Text className="text-sm text-text-secondary dark:text-text-secondary-dark">Descartar desafio</Text>
+            </Pressable>
           </Card>
         </>
       ) : temParesDisponiveis ? (
-        <Card className="gap-12">
-          <Text className="text-text-secondary dark:text-text-secondary-dark">
-            Pronto pra colocar em prática o hábito de maior prioridade da sua lista?
+        <Card className="items-center gap-12 py-24">
+          <IconeRedondo nome="trophy" tom="game" tamanho="lg" />
+          <Text className="text-center text-text-primary dark:text-text-primary-dark">
+            Pronto para colocar em prática o primeiro hábito da sua lista?
           </Text>
-          <Button label="Gerar desafio" onPress={gerar} loading={isGerando} />
+          <Button label="Começar desafio" onPress={gerar} loading={isGerando} />
         </Card>
       ) : (
-        <Card className="gap-12">
-          <Text className="text-text-secondary dark:text-text-secondary-dark">
-            Calcule seu perfil em Hábitos primeiro pra gente sugerir seu primeiro desafio.
+        <Card className="items-center gap-12 py-24">
+          <IconeRedondo nome="leaf" tamanho="lg" />
+          <Text className="text-center text-text-secondary dark:text-text-secondary-dark">
+            Primeiro calcule seu perfil em Hábitos. É de lá que sai o seu primeiro desafio.
           </Text>
-          <Link href="/(app)/(tabs)/habitos" className="text-primary">
-            Ir para Hábitos
+          <Link href="/(app)/(tabs)/habitos" asChild>
+            <Button label="Ir para Hábitos" variant="secondary" />
           </Link>
         </Card>
       )}
 
-      {historicoConsolidados.length > 0 && (
+      {historicoConsolidados.length > 0 ? (
         <View className="gap-12">
-          <Text className="text-lg font-semibold text-text-primary dark:text-text-primary-dark">
-            Hábitos consolidados
-          </Text>
+          <TituloDaSecao>Hábitos consolidados</TituloDaSecao>
           {historicoConsolidados.map((desafio) => (
-            <Card key={desafio.id} className="gap-4 border-success">
-              <Text className="font-semibold text-success">{desafio.titulo}</Text>
-              <Text className="text-text-secondary dark:text-text-secondary-dark">Já é automático pra você</Text>
+            <Card key={desafio.id} className="flex-row items-center gap-12">
+              <IconeRedondo nome="ribbon" tom="success" />
+              <View className="flex-1 gap-4">
+                <Text className="font-semibold text-text-primary dark:text-text-primary-dark">{desafio.titulo}</Text>
+                <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">Já é automático para você</Text>
+              </View>
             </Card>
           ))}
         </View>
-      )}
+      ) : null}
 
-      {historicoConcluidos.length > 0 && (
+      {historicoConcluidos.length > 0 ? (
         <View className="gap-12">
-          <Text className="text-lg font-semibold text-text-primary dark:text-text-primary-dark">
-            Desafios concluídos
-          </Text>
+          <TituloDaSecao>Desafios concluídos</TituloDaSecao>
           {historicoConcluidos.map((desafio) => (
-            <Card key={desafio.id} className="gap-4">
-              <Text className="font-semibold text-text-primary dark:text-text-primary-dark">{desafio.titulo}</Text>
-              {desafio.concluido_em && (
-                <Text className="text-text-secondary dark:text-text-secondary-dark">
-                  Concluído em {formatarData(desafio.concluido_em)}
-                </Text>
-              )}
+            <Card key={desafio.id} className="flex-row items-center gap-12">
+              <IconeRedondo nome="checkmark-done" />
+              <View className="flex-1 gap-4">
+                <Text className="font-semibold text-text-primary dark:text-text-primary-dark">{desafio.titulo}</Text>
+                {desafio.concluido_em ? (
+                  <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                    Concluído em {formatarData(desafio.concluido_em)}
+                  </Text>
+                ) : null}
+              </View>
             </Card>
           ))}
         </View>
-      )}
+      ) : null}
     </ScrollView>
   )
 }
