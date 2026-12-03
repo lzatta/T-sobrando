@@ -1,5 +1,6 @@
 import { supabase } from '../../services/supabase'
 import type { Checkin, Desafio, OrigemDesafio, TipoCheckin } from './types'
+import { paraDataISO } from '../../utils/data'
 
 const CAMPOS_DESAFIO = 'id, titulo, descricao, status, origem, habito_par_id, ultimo_marco_perguntado, gerado_em, concluido_em'
 const CAMPOS_CHECKIN = 'id, challenge_id, data, tipo, descricao'
@@ -126,7 +127,7 @@ export async function registrarCheckin(
   tipo: TipoCheckin,
   descricao: string | null
 ) {
-  const hojeISO = new Date().toISOString().slice(0, 10)
+  const hojeISO = paraDataISO(new Date())
   const { error } = await supabase
     .from('habit_checkins')
     .upsert(

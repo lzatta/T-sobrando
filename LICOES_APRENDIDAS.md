@@ -107,3 +107,13 @@ Padrão recorrente, não é bug: o ambiente onde o Claude Code roda não tem ace
 **Causa raiz:** a partir do SDK 58, `headerTransparent` do native-stack passou a ter default `{ ios: true }` especificamente em iOS 26+ (Liquid Glass) quando nenhum `headerStyle` é definido — o header virou um overlay flutuante em vez de empurrar o conteúdo pra baixo. Isso não existia no SDK 54 e não aparece em nenhum changelog óbvio de "breaking change" — só foi encontrado lendo o `.d.ts` do pacote (`react-native-screens`/native-stack) instalado.
 
 **Lição:** depois de qualquer atualização de SDK/dependência nativa que mexa em navegação, testar visualmente toda tela com header num dispositivo real antes de considerar a atualização concluída — `tsc` e `expo export --platform web` não pegam esse tipo de regressão (o header nativo não existe da mesma forma no export web). Quando o comportamento muda sem motivo aparente no código do próprio projeto, vale checar o changelog/tipos da dependência que mudou de versão, não só assumir que é configuração nossa.
+
+---
+
+## Data do desafio em UTC, data da transação em horário local
+
+**Sintoma:** encontrado lendo o código durante teste no emulador, antes de alguém reclamar. Depois das 21h (horário de Brasília), um gasto lançado no dia não aparecia como "gasto hoje" no desafio financeiro, e um check-in manual feito à noite seria gravado com a data do dia seguinte.
+
+**Causa raiz:** as transações são salvas com `paraDataISO` (data local), mas os desafios calculavam "hoje" com `new Date().toISOString().slice(0, 10)`, que devolve a data em UTC. No Brasil (UTC-3), das 21h à meia-noite o UTC já está no dia seguinte, então as duas datas deixam de bater.
+
+**Lição:** toda data "do dia" que o usuário vê ou que é comparada com outra data salva no banco passa por `paraDataISO` (`src/utils/data.ts`). `toISOString().slice(0, 10)` não serve para "hoje" num app usado no Brasil. Ao comparar duas datas, confirmar que as duas foram geradas do mesmo jeito.

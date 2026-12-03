@@ -24,6 +24,7 @@ import {
   registrarCheckin,
 } from './challengesService'
 import type { Checkin, Desafio, TipoCheckin } from './types'
+import { paraDataISO } from '../../utils/data'
 
 export function useDesafios() {
   const { session } = useSession()
@@ -57,7 +58,7 @@ export function useDesafios() {
         const categoriaId = await getCategoriaIdDoParHabito(ativo.habito_par_id)
         const datas = categoriaId ? await getDatasComGastoNaCategoria(session.user.id, categoriaId, ativo.gerado_em) : []
         const hoje = new Date()
-        const hojeISO = hoje.toISOString().slice(0, 10)
+        const hojeISO = paraDataISO(hoje)
         setCheckins(calcularCheckinsFinanceiros(ativo.id, datas, ativo.gerado_em, hoje))
         setGastoHojeNaCategoria(datas.includes(hojeISO))
       } else {

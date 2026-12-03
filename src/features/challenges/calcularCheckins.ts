@@ -1,4 +1,5 @@
 import type { Checkin } from './types'
+import { paraDataISO } from '../../utils/data'
 
 // dado derivado, calculado na hora — nunca armazenado. Streak atual conta,
 // do check-in mais recente pra trás, quantos 'cumprido' consecutivos existem
@@ -47,7 +48,7 @@ export function deveMostrarConsolidacao(
 }
 
 export function jaFezCheckinHoje(checkins: Checkin[], hoje: Date = new Date()): boolean {
-  const hojeISO = hoje.toISOString().slice(0, 10)
+  const hojeISO = paraDataISO(hoje)
   return checkins.some((checkin) => checkin.data === hojeISO)
 }
 
@@ -67,7 +68,7 @@ export function calcularCheckinsFinanceiros(
 
   const checkins: Checkin[] = []
   for (const dia = new Date(inicioSemHora); dia < hojeSemHora; dia.setDate(dia.getDate() + 1)) {
-    const dataISO = dia.toISOString().slice(0, 10)
+    const dataISO = paraDataISO(dia)
     checkins.push({
       id: dataISO,
       challenge_id: challengeId,
