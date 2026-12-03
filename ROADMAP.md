@@ -187,7 +187,7 @@ Decisões do Product Owner (03/12/2026):
 
 Status:
 
-🟡 Em andamento. Feito: paleta da apresentação (azul, ciano, verde-água da Sobrinha; roxo na gamificação), ícones (`@expo/vector-icons`), botão "?" com a Sobrinha em todas as telas principais, todas as telas redesenhadas, login com a marca, modo claro e escuro no celular, versão para PC no navegador (menu lateral fixo, conteúdo centralizado, tema claro). Filtros do Miro na tela de Transações (período, tipo, categoria), comparação com o mês anterior e chave Tudo/Receitas/Despesas nas maiores movimentações. Falta: validação do Product Owner, triagem e onboarding vistos com conta nova, e as pendências bloqueantes antes de produção.
+🟡 Em andamento. Feito: paleta da apresentação (azul, ciano, verde-água da Sobrinha; roxo na gamificação), ícones (`@expo/vector-icons`), botão "?" com a Sobrinha em todas as telas principais, todas as telas redesenhadas, login com a marca, modo claro e escuro no celular, versão para PC no navegador (menu lateral fixo, conteúdo centralizado, tema claro). Filtros do Miro na tela de Transações (período, tipo, categoria), comparação com o mês anterior e chave Tudo/Receitas/Despesas nas maiores movimentações. Dívidas do Miro (tabela `debts` aprovada em 03/12/2026): cadastro, "Paguei a parcela" e patrimônio líquido; simulador de quitação fica para depois. Falta: validação do Product Owner, triagem e onboarding vistos com conta nova, e as pendências bloqueantes antes de produção.
 
 ---
 

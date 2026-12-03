@@ -22,7 +22,7 @@ const ICONES_BEM: Record<Asset['tipo'], NomeIcone> = {
 const OPCOES_TIPO = TIPOS_ASSET.map((tipo) => ({ ...tipo, icone: ICONES_BEM[tipo.value] }))
 
 export function AssetsScreen() {
-  const { assets, saldo, isLoading, error, adicionar, remover } = useAssets()
+  const { assets, saldo, dividas, isLoading, error, adicionar, remover } = useAssets()
   const [mostrarForm, setMostrarForm] = useState(false)
   const [nome, setNome] = useState('')
   const [tipo, setTipo] = useState<Asset['tipo']>('investimento')
@@ -78,7 +78,7 @@ export function AssetsScreen() {
             <View className="gap-4">
               <Text className="text-surface/80">Seu patrimônio hoje</Text>
               <Text className="text-4xl font-bold text-surface" adjustsFontSizeToFit numberOfLines={1}>
-                {formatarMoeda(totalDeBens + saldo)}
+                {formatarMoeda(totalDeBens + saldo - dividas)}
               </Text>
             </View>
             <View className="flex-row gap-12">
@@ -95,6 +95,9 @@ export function AssetsScreen() {
                 </Text>
               </View>
             </View>
+            {dividas > 0 ? (
+              <Text className="text-sm text-surface">Já descontadas {formatarMoeda(dividas)} de dívidas.</Text>
+            ) : null}
             <Text className="text-xs text-surface/90">Compras no cartão só saem do saldo quando você paga a fatura.</Text>
           </View>
 

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useSession } from '../../stores/AuthContext'
 import { getSaldoAtual } from '../transactions/transactionsService'
+import { totalQueFaltaPagar } from '../debts/calcularDivida'
+import { listDividas } from '../debts/debtsService'
 import { createAsset, deleteAsset, listAssets } from './assetsService'
 import type { Asset, AssetInput } from './types'
 
@@ -8,6 +10,7 @@ export function useAssets() {
   const { session } = useSession()
   const [assets, setAssets] = useState<Asset[]>([])
   const [saldo, setSaldo] = useState(0)
+  const [dividas, setDividas] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -15,9 +18,14 @@ export function useAssets() {
     if (!session) return
     setIsLoading(true)
     try {
-      const [data, saldoAtual] = await Promise.all([listAssets(session.user.id), getSaldoAtual(session.user.id)])
+      const [data, saldoAtual, listaDividas] = await Promise.all([
+        listAssets(session.user.id),
+        getSaldoAtual(session.user.id),
+        listDividas(session.user.id),
+      ])
       setAssets(data)
       setSaldo(saldoAtual)
+      setDividas(totalQueFaltaPagar(listaDividas))
       setError(null)
     } catch (err) {
       console.error('[useAssets] falha ao carregar patrimônio:', err)
@@ -42,5 +50,5 @@ export function useAssets() {
     await carregar()
   }
 
-  return { assets, saldo, isLoading, error, adicionar, remover }
+  return { assets, saldo, dividas, isLoading, error, adicionar, remover }
 }

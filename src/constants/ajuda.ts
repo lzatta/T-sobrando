@@ -90,12 +90,21 @@ export const AJUDA = {
       { titulo: 'Avisos', texto: 'Fatura ou boleto que vence em até 3 dias aparece em amarelo aqui e no Início.' },
     ],
   },
+  dividas: {
+    titulo: 'Suas dívidas',
+    itens: [
+      { titulo: 'O que cadastrar aqui', texto: 'Empréstimos e financiamentos: o valor de cada parcela, quantas são, quantas já pagou e quando vence a primeira. Compra no cartão e boleto parcelado ficam em Cartões e boletos.' },
+      { titulo: 'Paguei a parcela', texto: 'Toque quando pagar. A parcela sai do seu saldo e aparece nas transações, e a dívida diminui ao mesmo tempo.' },
+      { titulo: 'Patrimônio', texto: 'O que falta pagar é descontado do seu patrimônio. É o quanto você tem de verdade depois de pagar tudo o que deve.' },
+    ],
+  },
   patrimonio: {
     titulo: 'Seu patrimônio',
     itens: [
       { titulo: 'Total', texto: 'Soma o saldo das suas transações com os bens que você cadastrar aqui.' },
       { titulo: 'Bens', texto: 'Imóvel, veículo, investimentos. Use o valor que você venderia hoje, não o que pagou.' },
       { titulo: 'Saldo', texto: 'Receitas menos o que já saiu de fato. Compra no crédito só entra quando a fatura é paga.' },
+      { titulo: 'Dívidas', texto: 'O que falta pagar de empréstimos e financiamentos é descontado do total. Cadastre em Dívidas, no menu.' },
     ],
   },
   evolucao: {

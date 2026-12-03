@@ -156,7 +156,7 @@ O Product Owner quer tudo o que está no Miro dentro do app. O wireframe foi fei
 | Metas com aporte e "reduz X dias" (pág. 12) | Feito |
 | Recomendação com simulação (pág. 7, 12) | Feito no card de dica do Início |
 | Barra de filtros: categoria, período (mês, 3, 6, 12 meses, 2 anos, personalizado com duas datas), tipo, "limpar filtros" (pág. 13, 14) | Feito na tela de Transações: botão "Filtros" (folha com período, tipo e categoria), filtros ativos com X, "Limpar filtros" e totais do resultado |
-| Dívidas: lista e detalhe com parcelas pagas e restantes, valor pago e restante (pág. 14) | **Em parte.** Parcelas de cartão e boleto já aparecem em "Cartões e boletos". Falta cadastro de dívida própria (empréstimo, financiamento) e entrar no patrimônio como valor negativo |
+| Dívidas: lista e detalhe com parcelas pagas e restantes, valor pago e restante (pág. 14) | Feito: tela Dívidas (empréstimo, financiamento do imóvel e do carro), parcelas pagas e restantes, próxima parcela, quitação, "Paguei a parcela" (lança a despesa junto) e patrimônio líquido. Parcelas de cartão e boleto continuam em "Cartões e boletos" |
 | Simulador de quitação de dívida (Price/SAC) (pág. 14) | **Falta.** Sprint própria |
 | Família: criar e entrar por tag, tema, metas e desafios compartilhados (pág. 3 a 6) | **Falta.** Hoje no Pós V1 |
 | Investimentos: conectar a corretor pelo WhatsApp (pág. 2, 11) | **Falta.** Hoje no Pós V1 (modelo de indicação) |

@@ -15,6 +15,7 @@ const LINKS: { href: string; label: string; icone: NomeIcone }[] = [
   { href: '/(app)/evolucao', label: 'Sua evolução', icone: 'trophy-outline' },
   { href: '/(app)/transacoes', label: 'Transações', icone: 'list-outline' },
   { href: '/(app)/cartoes', label: 'Cartões e boletos', icone: 'card-outline' },
+  { href: '/(app)/dividas', label: 'Dívidas', icone: 'trending-down-outline' },
   { href: '/(app)/patrimonio', label: 'Patrimônio', icone: 'wallet-outline' },
   { href: '/(app)/extrato-instituicao', label: 'Extrato por banco', icone: 'business-outline' },
   { href: '/(app)/categorias', label: 'Categorias', icone: 'pricetags-outline' },

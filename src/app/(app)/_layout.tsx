@@ -41,6 +41,7 @@ export default function AppLayout() {
       <Stack.Screen name="categorias" options={comAjuda('Categorias', 'categorias')} />
       <Stack.Screen name="extrato-instituicao" options={comAjuda('Extrato por banco', 'extrato')} />
       <Stack.Screen name="evolucao" options={comAjuda('Sua evolução', 'evolucao')} />
+      <Stack.Screen name="dividas" options={comAjuda('Dívidas', 'dividas')} />
       <Stack.Screen name="patrimonio" options={comAjuda('Patrimônio', 'patrimonio')} />
       <Stack.Screen name="nova-meta" options={{ headerShown: true, title: 'Nova meta' }} />
       <Stack.Screen name="configuracoes" options={{ headerShown: true, title: 'Configurações' }} />

@@ -1,6 +1,8 @@
 import { supabase } from '../../services/supabase'
 import { paraDataISO } from '../../utils/data'
 import { getPainelDeContas } from '../cards/cardsService'
+import { totalQueFaltaPagar } from '../debts/calcularDivida'
+import { listDividas } from '../debts/debtsService'
 import { calcularSaldo, type MovimentoDoSaldo } from '../transactions/calcularSaldo'
 import type { ResumoFinanceiro } from './types'
 
@@ -32,7 +34,7 @@ function juntarParcelas(lista: TransacaoBruta[]) {
 }
 
 export async function getResumoFinanceiro(userId: string): Promise<ResumoFinanceiro> {
-  const [{ data: transacoesData, error: errTransacoes }, { data: assets, error: errAssets }, { painel }] =
+  const [{ data: transacoesData, error: errTransacoes }, { data: assets, error: errAssets }, { painel }, dividas] =
     await Promise.all([
       supabase
         .from('transactions')
@@ -40,6 +42,7 @@ export async function getResumoFinanceiro(userId: string): Promise<ResumoFinance
         .eq('user_id', userId),
       supabase.from('assets').select('valor_estimado').eq('user_id', userId),
       getPainelDeContas(userId),
+      listDividas(userId),
     ])
 
   if (errTransacoes) throw errTransacoes
@@ -121,7 +124,8 @@ export async function getResumoFinanceiro(userId: string): Promise<ResumoFinance
     receitasDoMes,
     despesasDoMes,
     sobrouDoMes: receitasDoMes - despesasDoMes,
-    patrimonioTotal: patrimonioAssets + saldoAtual,
+    // patrimônio líquido: bens + saldo − o que ainda falta pagar de dívidas
+    patrimonioTotal: patrimonioAssets + saldoAtual - totalQueFaltaPagar(dividas),
     aindaVaiSair:
       painel.faturas.reduce((soma, fatura) => soma + fatura.total, 0) +
       painel.boletos.reduce((soma, boleto) => soma + boleto.valor, 0),
