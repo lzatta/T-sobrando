@@ -108,7 +108,7 @@ Funcionalidades:
 
 Status:
 
-🟡 Em andamento — Motor de desafios: Fase 1 (check-in diário comportamental + consolidação de hábito) e Fase 2 (desafio financeiro, com categoria real ligada ao habito_ruim e check-in automático por transação) implementados e em teste pelo Product Owner. Recomendações simples, primeiro insight personalizado e registro de evolução ainda não iniciados.
+🟡 Em andamento — Motor de desafios: Fase 1 (check-in diário comportamental + consolidação de hábito) e Fase 2 (desafio financeiro, com categoria real ligada ao habito_ruim e check-in automático por transação) implementados e em teste pelo Product Owner. Registro de evolução feito na tela Desafios (streak, consistência, check-ins e marco de 21 dias). Primeiro insight personalizado feito: card no Dashboard que liga a média mensal de gasto na categoria do hábito atual à meta de maior prioridade, calculado na hora, sem IA, e só aparece com pelo menos 30 dias de histórico e 3 gastos na categoria nos últimos 90 dias. Falta: recomendações simples.
 
 Pendências combinadas com o Product Owner, ainda não implementadas:
 
@@ -117,11 +117,29 @@ Pendências combinadas com o Product Owner, ainda não implementadas:
 - Limitação conhecida do desafio financeiro: o rastreio automático é por categoria inteira, não pelo hábito específico — um gasto legítimo na mesma categoria do hábito ruim também conta como "falhou" no dia. Não é bug, é trade-off já aceito.
 - ✅ Categorias padrão específicas (56 de despesa, 7 de receita) no lugar das genéricas (Alimentação, Transporte, Moradia, Lazer, Saúde). Aplicado também às contas existentes; genéricas em uso foram mantidas para não deixar lançamento sem categoria. Diminui o efeito da limitação acima, porque cada hábito cai numa categoria mais precisa. Sugestão pendente: campo de busca na escolha de categoria (lista longa).
 
-Patrimônio no modelo dos bons apps e aba de cartões e boletos: aprovados pelo Product Owner, registrados na Sprint 6.
+Patrimônio no modelo dos bons apps e aba de cartões e boletos: aprovados pelo Product Owner, registrados na Sprint 5.
 
 ---
 
-# Sprint 5 — Gamificação
+# Sprint 5 — Cartões, boletos, dívidas e patrimônio
+
+Objetivo:
+
+Mostrar o dinheiro como ele é de verdade: o que já saiu da conta, o que ainda vai ser cobrado e quanto a pessoa tem.
+
+Funcionalidades:
+
+- Forma de pagamento na transação (Pix, débito, dinheiro, boleto, cartão de crédito)
+- Patrimônio no modelo dos bons apps: compra no cartão só reduz o patrimônio quando a fatura é paga; Pix, débito, boleto e dinheiro reduzem na hora; investimento é transferência, não despesa
+- Aba de cartões e boletos: parcelas em aberto, vencimentos, quantas parcelas faltam, boletos a 30/60 dias, simulações e aviso de vencimento
+
+Status:
+
+⬜ Não iniciado (vem antes da Gamificação por decisão do Product Owner em 03/12/2026: o lado financeiro precisa estar certo antes de XP e níveis)
+
+---
+
+# Sprint 6 — Gamificação
 
 Objetivo:
 
@@ -137,24 +155,6 @@ Funcionalidades:
 Status:
 
 ⬜ Não iniciado
-
----
-
-# Sprint 6 — Cartões, boletos, dívidas e patrimônio
-
-Objetivo:
-
-Mostrar o dinheiro como ele é de verdade: o que já saiu da conta, o que ainda vai ser cobrado e quanto a pessoa tem.
-
-Funcionalidades:
-
-- Forma de pagamento na transação (Pix, débito, dinheiro, boleto, cartão de crédito)
-- Patrimônio no modelo dos bons apps: compra no cartão só reduz o patrimônio quando a fatura é paga; Pix, débito, boleto e dinheiro reduzem na hora; investimento é transferência, não despesa
-- Aba de cartões e boletos: parcelas em aberto, vencimentos, quantas parcelas faltam, boletos a 30/60 dias, simulações e aviso de vencimento
-
-Status:
-
-⬜ Não iniciado (ordem em relação à Sprint 5 a confirmar com o Product Owner)
 
 ---
 
