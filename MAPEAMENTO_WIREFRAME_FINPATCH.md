@@ -144,3 +144,31 @@ Implicação técnica: a Edge Function `calcular-perfil` precisaria passar a ler
 ## 12. Ideia futura — check-ins periódicos para refinar o perfil comportamental ao longo do tempo
 
 Complementar à ideia acima: além da triagem inicial (feita uma vez, refazível manualmente), o app poderia fazer perguntas curtas periódicas (ex.: uma vez por mês) para refinar o entendimento do padrão de comportamento da pessoa ao longo do tempo — o perfil deixa de ser uma foto única e passa a evoluir com o uso real, combinando o que a pessoa responde nesses check-ins com o que o app já aprende sozinho através das transações reais registradas. Não implementar agora — registrado como direção de evolução futura do motor de hábitos, depois que a versão atual (triagem única + pares de hábito) estiver validada com uso real.
+
+## 7. Situação em 03/12/2026 (depois das Sprints 1 a 7)
+
+O Product Owner quer tudo o que está no Miro dentro do app. O wireframe foi feito pensando em PC, então cada tela é adaptada para o celular e para a versão web (menu lateral) já existente. "FinPatch" e "Fin" passam a ser Tá Sobrando e Sobrinha.
+
+| Tela do Miro | Situação no app |
+|---|---|
+| Login e cadastro (pág. 15, 16) | Feito |
+| Dashboard, Top movimentações, Top categorias (pág. 1, 14, 17) | Feito. Falta: alternar receitas/despesas no Top e comparar com o período anterior ("% em relação ao período anterior") |
+| Metas com aporte e "reduz X dias" (pág. 12) | Feito |
+| Recomendação com simulação (pág. 7, 12) | Feito no card de dica do Início |
+| Barra de filtros: categoria, período (mês, 3, 6, 12 meses, 2 anos, personalizado com duas datas), tipo, "limpar filtros" (pág. 13, 14) | **Falta.** Proposta: botão "Filtros" na tela de Transações e no Início, abrindo uma folha com as opções |
+| Dívidas: lista e detalhe com parcelas pagas e restantes, valor pago e restante (pág. 14) | **Em parte.** Parcelas de cartão e boleto já aparecem em "Cartões e boletos". Falta cadastro de dívida própria (empréstimo, financiamento) e entrar no patrimônio como valor negativo |
+| Simulador de quitação de dívida (Price/SAC) (pág. 14) | **Falta.** Sprint própria |
+| Família: criar e entrar por tag, tema, metas e desafios compartilhados (pág. 3 a 6) | **Falta.** Hoje no Pós V1 |
+| Investimentos: conectar a corretor pelo WhatsApp (pág. 2, 11) | **Falta.** Hoje no Pós V1 (modelo de indicação) |
+| Gamificação avançada: raridade de conquistas, avatares, ranking por nível (pág. 9, 10) | **Em parte.** XP, nível, sequência e 8 conquistas feitos. Falta raridade, avatar e ranking |
+| Chat com o mascote (pág. 8, 11) | **Falta.** É a Sprint 8 (Sobrinha, app e WhatsApp) |
+| Notificações (sino no topo, pág. 14) | **Em parte.** Avisos de vencimento dentro do app. Falta central de avisos |
+
+Telas que existem no app e não estão no Miro: Hábitos (pares hábito/substituto), Desafios com check-in, Cartões e boletos, Patrimônio com saldo, Sua evolução, botão "?" de ajuda, triagem. Ficam.
+
+Ordem proposta, do mais barato e útil para o mais caro:
+
+1. Sprint 7 (agora): filtros, alternar receitas/despesas no Top e comparação com o período anterior.
+2. Sprint nova "Dívidas": cadastro de dívida, patrimônio líquido e, depois, simulador de quitação.
+3. Sprint 8: Sobrinha (app e WhatsApp), como já combinado.
+4. Depois do lançamento: Família, Investimentos com corretor, gamificação avançada (raridade, avatar, ranking) e central de notificações.
