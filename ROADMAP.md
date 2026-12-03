@@ -165,6 +165,56 @@ Status:
 
 ---
 
+# Sprint 7 — Interface e lançamento
+
+Objetivo:
+
+Deixar o app bonito, fácil de entender e pronto para usuários reais, no celular e no navegador do PC.
+
+Funcionalidades:
+
+- Base visual: paleta de cores, tipografia e ícones (`@expo/vector-icons`)
+- Redesenho de todas as telas, com números que se explicam sozinhos e animações leves
+- Botão "?" em cada tela, com uma explicação curta do que a tela faz e como usar (texto fixo, sem IA)
+- Layout para tela grande (PC pelo navegador): menu lateral fixo e conteúdo em colunas
+- Modo claro e escuro
+- Pendências bloqueantes antes de produção (ver seção abaixo)
+
+Decisões do Product Owner (03/12/2026):
+
+- Entra antes de mandar o app para usuários.
+- Começa pela proposta de paleta e pelo visual do Dashboard e da Nova transação, para aprovação; depois aplica no resto.
+
+Status:
+
+⬜ Não iniciado
+
+---
+
+# Sprint 8 — Assistente Sobrinha (app e WhatsApp)
+
+Objetivo:
+
+Usar o app com menos fricção, conversando com a Sobrinha.
+
+Funcionalidades, em etapas:
+
+1. Registrar gasto por texto e por áudio (no app e no WhatsApp)
+2. Pedir relatório e perguntar como estão as finanças
+3. Criar metas e desafios e fazer check-in dos desafios comportamentais
+
+Decisões do Product Owner (03/12/2026):
+
+- Entra depois do lançamento.
+- Muda a decisão anterior de "sem chatbot" (ver PRODUCT.md).
+- Validação inicial com o número de teste gratuito da Meta (até 5 pessoas). Número oficial, transcrição de áudio e custo de IA por mensagem precisam de aprovação antes de cada etapa.
+
+Status:
+
+⬜ Não iniciado
+
+---
+
 # V1
 
 O V1 será considerado pronto quando o usuário conseguir:

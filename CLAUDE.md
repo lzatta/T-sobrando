@@ -164,7 +164,7 @@ Utilizar sempre os componentes já existentes.
 
 # Inteligência Artificial
 
-A IA nunca deve ser implementada como chatbot.
+A IA não deve ser implementada como chatbot, com uma exceção aprovada pelo Product Owner em 03/12/2026: a assistente Sobrinha (app e WhatsApp), que tem sprint própria no ROADMAP.md, depois do lançamento. Fora dela, a regra continua valendo.
 
 Ela funciona como uma camada interna do sistema.
 

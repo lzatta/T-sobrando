@@ -37,7 +37,7 @@ Decisão pendente: incluir a tabela de dívidas (sem o simulador) já na Sprint 
 
 **Gamificação avançada (pág. 9, 10)** — sistema de raridade de conquistas (Comum, Incomum, Rara, Épica, Lendária, Colecionador), avatares e efeitos visuais desbloqueáveis, ranking de comunidade por nível/XP (nunca por dinheiro — coerente com a decisão de segurança já tomada). É uma evolução natural da gamificação simples do V1 atual (XP, níveis, streak, conquistas básicas), mas faz mais sentido amadurecer para esse nível depois que o núcleo estiver validado com usuários reais.
 
-**Chat com "Fin" (pág. 8, 11)** — assistente conversacional completo, onde o usuário troca mensagens diretamente com o mascote. Você confirmou que isso não entra nesta versão — mantemos a decisão já registrada no CLAUDE.md de que a IA funciona apenas como camada interna, sem chatbot. Fica documentado aqui como decisão de produto já tomada conscientemente (não an esquecimento), para caso a ideia seja reconsiderada no futuro.
+**Chat com "Fin" (pág. 8, 11)** — assistente conversacional completo, onde o usuário troca mensagens diretamente com o mascote. Você confirmou que isso não entra nesta versão — mantemos a decisão já registrada no CLAUDE.md de que a IA funciona apenas como camada interna, sem chatbot. Fica documentado aqui como decisão de produto já tomada conscientemente (não an esquecimento), para caso a ideia seja reconsiderada no futuro. **Atualização 03/12/2026:** reconsiderada. O mascote passa a se chamar Sobrinha e a assistente entra depois do lançamento, pelo app e pelo WhatsApp (ver PRODUCT.md e a sprint "Assistente Sobrinha" no ROADMAP.md).
 
 ## 4. Ajuste necessário em telas reaproveitadas
 

@@ -101,7 +101,7 @@ A gamificação existe para incentivar mudança de comportamento, nunca apenas p
 
 ## Inteligência artificial
 
-O aplicativo **não tem chatbot**. A IA é uma camada interna do sistema, não um personagem com quem o usuário conversa. Ela analisa os dados do usuário para:
+Até o lançamento, o aplicativo **não tem chatbot**: a IA é uma camada interna do sistema. Ela analisa os dados do usuário para:
 - identificar padrões
 - detectar desperdícios
 - gerar recomendações
@@ -110,6 +110,8 @@ O aplicativo **não tem chatbot**. A IA é uma camada interna do sistema, não u
 - sugerir melhorias
 
 A IA deve aparecer apenas quando conseguir entregar valor real ao usuário — nunca como enfeite ou justificativa de feature.
+
+**Sobrinha, a assistente (decisão do Product Owner em 03/12/2026, depois do lançamento):** a assistente do Tá Sobrando se chama Sobrinha. Ela conversa com o usuário pelo app e pelo WhatsApp: registra gastos por texto ou áudio, manda relatório de como estão as finanças, cria metas e desafios e faz o check-in dos desafios comportamentais (os financeiros continuam automáticos). Ela continua servindo à mudança de comportamento: não é um chat de conversa livre, é um jeito de usar o app com menos fricção. Entra só depois do lançamento, em etapas, e cada etapa com custo recorrente (IA por mensagem, transcrição de áudio, número oficial do WhatsApp) precisa de aprovação antes.
 
 ---
 
