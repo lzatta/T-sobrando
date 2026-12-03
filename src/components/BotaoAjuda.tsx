@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Image, Modal, Pressable, ScrollView, Text, View } from 'react-native'
+import { Modal, Pressable, ScrollView, Text, View } from 'react-native'
 import { AJUDA, type TelaComAjuda } from '../constants/ajuda'
 import { Icone } from './Icone'
+import { Sobrinha } from './Sobrinha'
 
 export function BotaoAjuda({ tela }: { tela: TelaComAjuda }) {
   const [aberto, setAberto] = useState(false)
@@ -27,7 +28,7 @@ export function BotaoAjuda({ tela }: { tela: TelaComAjuda }) {
             </View>
             <ScrollView contentContainerClassName="gap-16 px-24">
               <View className="flex-row items-center gap-12">
-                <Image source={require('../../assets/sobrinha.png')} style={{ width: 53, height: 72 }} resizeMode="contain" />
+                <Sobrinha pose="pensando" tamanho={88} />
                 <View className="flex-1 gap-4">
                   <Text className="text-xs font-semibold text-accent">A Sobrinha explica</Text>
                   <Text className="text-xl font-bold text-text-primary dark:text-text-primary-dark">{ajuda.titulo}</Text>

@@ -7,7 +7,7 @@ export const AJUDA = {
     itens: [
       {
         titulo: 'Tá sobrando',
-        texto: 'É o que você recebeu no mês menos o que gastou. O cartão fica azul quando sobrou dinheiro e vermelho quando saiu mais do que entrou.',
+        texto: 'É o que você recebeu no mês menos o que gastou. Quando saiu mais do que entrou, o valor aparece em vermelho.',
       },
       {
         titulo: 'Compra parcelada',

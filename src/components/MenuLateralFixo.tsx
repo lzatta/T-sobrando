@@ -1,6 +1,6 @@
 import { usePathname, useRouter } from 'expo-router'
 import { useEffect } from 'react'
-import { Image, Pressable, ScrollView, Text, View } from 'react-native'
+import { Pressable, ScrollView, Text, View } from 'react-native'
 import { NAVEGACAO_CONTA, NAVEGACAO_PRINCIPAL, NAVEGACAO_SECUNDARIA, type ItemDeNavegacao } from '../constants/navegacao'
 import { useSignOut } from '../features/auth/useSignOut'
 import { useEvolucao } from '../features/gamification/useEvolucao'
@@ -8,6 +8,7 @@ import { useSession } from '../stores/AuthContext'
 import { DEGRADE_DA_MARCA, fundoDegrade } from '../utils/degrade'
 import { BarraPercentual } from './BarraPercentual'
 import { Icone } from './Icone'
+import { Sobrinha } from './Sobrinha'
 
 export const LARGURA_DO_MENU_FIXO = 264
 
@@ -61,7 +62,7 @@ export function MenuLateralFixo() {
     >
       <ScrollView contentContainerClassName="grow gap-24 px-16 py-24" showsVerticalScrollIndicator={false}>
         <View className="flex-row items-center gap-8 px-8">
-          <Image source={require('../../assets/sobrinha.png')} style={{ width: 30, height: 41 }} resizeMode="contain" />
+          <Sobrinha tamanho={48} />
           <Text className="text-lg font-black text-primary dark:text-primary-dark">TÁ SOBRANDO</Text>
         </View>
 

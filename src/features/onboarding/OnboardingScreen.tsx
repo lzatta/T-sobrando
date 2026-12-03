@@ -1,6 +1,10 @@
-import { Image, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { Button } from '../../components/Button'
+import { Sobrinha, type PoseDaSobrinha } from '../../components/Sobrinha'
 import { useOnboarding } from './useOnboarding'
+
+// cada passo com uma pose: chega acenando, explica tranquila e comemora no fim
+const POSES: PoseDaSobrinha[] = ['acenando', 'tranquila', 'comemorando']
 
 export function OnboardingScreen() {
   const { step, stepIndex, totalSteps, isFirstStep, isLastStep, isFinishing, avancar, voltar } = useOnboarding()
@@ -8,7 +12,7 @@ export function OnboardingScreen() {
   return (
     <View className="flex-1 justify-center gap-32 bg-background px-24 dark:bg-background-dark">
       <View className="items-center gap-24">
-        <Image source={require('../../../assets/sobrinha.png')} style={{ width: 132, height: 180 }} resizeMode="contain" />
+        <Sobrinha pose={POSES[Math.min(stepIndex, POSES.length - 1)]} tamanho={190} />
         <View className="flex-row gap-8">
           {Array.from({ length: totalSteps }, (_, indice) => (
             <View

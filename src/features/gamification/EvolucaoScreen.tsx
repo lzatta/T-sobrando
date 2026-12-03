@@ -4,6 +4,7 @@ import { ActivityIndicator, ScrollView, Text, View } from 'react-native'
 import { Card } from '../../components/Card'
 import { Icone, type NomeIcone } from '../../components/Icone'
 import { IconeRedondo } from '../../components/IconeRedondo'
+import { Sobrinha } from '../../components/Sobrinha'
 import { DEGRADE_DO_JOGO, fundoDegrade } from '../../utils/degrade'
 import { useTelaLarga } from '../../hooks/useTelaLarga'
 import { useEvolucao } from './useEvolucao'
@@ -52,9 +53,12 @@ export function EvolucaoScreen() {
         className="gap-12 rounded-lg bg-game p-24"
         style={[{ borderCurve: 'continuous' }, fundoDegrade(DEGRADE_DO_JOGO)]}
       >
-        <View className="flex-row items-center gap-12">
-          <Icone nome="star" tamanho={32} className="text-surface" />
-          <Text className="text-4xl font-bold text-surface">Nível {evolucao.nivel}</Text>
+        <View className="flex-row items-center justify-between">
+          <View className="flex-row items-center gap-12">
+            <Icone nome="star" tamanho={32} className="text-surface" />
+            <Text className="text-4xl font-bold text-surface">Nível {evolucao.nivel}</Text>
+          </View>
+          <Sobrinha pose="comemorando" tamanho={96} />
         </View>
         <View className="h-8 overflow-hidden rounded-full bg-surface/30">
           <View className="h-8 rounded-full bg-surface" style={{ width: `${Math.min(progresso, 100)}%` }} />
