@@ -133,9 +133,16 @@ Funcionalidades:
 - Patrimônio no modelo dos bons apps: compra no cartão só reduz o patrimônio quando a fatura é paga; Pix, débito, boleto e dinheiro reduzem na hora; investimento é transferência, não despesa
 - Aba de cartões e boletos: parcelas em aberto, vencimentos, quantas parcelas faltam, boletos a 30/60 dias, simulações e aviso de vencimento
 
+Decisões do Product Owner (03/12/2026):
+
+- Cartão cadastrado uma vez, com dia de fechamento e dia de vencimento (tabela nova `cards` aprovada). Sem limite por enquanto.
+- Parcela de boleto sai do saldo sozinha na data de vencimento, sem precisar marcar como paga.
+- Aviso de vencimento dentro do app (Dashboard e aba de cartões), sem notificação no celular por enquanto.
+- Investimento como transferência fica para depois.
+
 Status:
 
-⬜ Não iniciado (vem antes da Gamificação por decisão do Product Owner em 03/12/2026: o lado financeiro precisa estar certo antes de XP e níveis)
+🟢 Implementada, em validação pelo Product Owner (vem antes da Gamificação por decisão do Product Owner em 03/12/2026: o lado financeiro precisa estar certo antes de XP e níveis). Forma de pagamento na transação; cartão com dia de fechamento e vencimento; compra parcelada vira uma linha por parcela, com a data da compra e o vencimento da fatura de cada uma; botão "Paguei" na fatura; boleto parcelado sai do saldo sozinho no vencimento; saldo e patrimônio só descontam crédito depois da fatura paga; aba "Cartões e boletos" no menu com avisos (até 3 dias antes), faturas, boletos dos próximos 60 dias, compras parceladas e simulação de compra parcelada; aviso de vencimento e "ainda vai sair" no Dashboard. Fatura e saldo são sempre calculados, nunca guardados.
 
 ---
 

@@ -137,3 +137,13 @@ Padrão recorrente, não é bug: o ambiente onde o Claude Code roda não tem ace
 **Causa raiz:** o desafio lia a categoria pelo `habit_pair` (`habito_par_id`). O recálculo apaga e recria os pares, o `on delete set null` zerava o vínculo e o hook tratava "sem categoria" como "sem gasto". Junto apareceu um segundo erro: ao gerar um desafio, a tela assumia "sem gasto hoje" em vez de consultar, então quem já tinha gastado no dia via a informação errada até sair e voltar.
 
 **Lição:** um registro que precisa continuar funcionando depois que a fonte dele é regenerada tem que guardar os dados de que depende (aqui, `challenges.categoria_id`), em vez de lê-los por uma referência que pode sumir. E depois de criar um registro, recarregar o estado do banco em vez de montar um estado "presumido" na tela.
+
+---
+
+## Transação do dia 1º caía no mês anterior
+
+**Sintoma:** no Dashboard, uma transação lançada no dia 1º do mês não entrava em "Receitas/Despesas do mês", e a lista de transações mostrava todas as datas um dia antes.
+
+**Causa raiz:** `new Date('2026-12-01')` interpreta a data sem hora como meia-noite UTC. No horário de Brasília isso vira 30/11 às 21h, então `getMonth()` e `toLocaleDateString()` devolviam o dia anterior. É o mesmo problema da lição "Data do desafio em UTC", só que no sentido contrário (ler, não gravar).
+
+**Lição:** coluna `date` do banco nunca passa por `new Date()`. Para comparar mês, usar o próprio texto (`data.startsWith('2026-12')`); para exibir, `formatarDataISO` de `src/utils/data.ts`. Ao ver `new Date(variavel)` com uma data sem hora, tratar como bug.

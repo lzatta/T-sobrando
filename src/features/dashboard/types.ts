@@ -1,3 +1,5 @@
+import type { AvisoDeVencimento } from '../cards/types'
+
 export type ItemTopMovimentacao = {
   id: string
   descricao: string
@@ -18,6 +20,8 @@ export type ResumoFinanceiro = {
   despesasDoMes: number
   sobrouDoMes: number
   patrimonioTotal: number
+  aindaVaiSair: number
+  avisos: AvisoDeVencimento[]
   topMovimentacoes: ItemTopMovimentacao[]
   topCategorias: ItemTopCategoria[]
 }

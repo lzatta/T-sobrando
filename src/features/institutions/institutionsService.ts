@@ -1,10 +1,10 @@
 import { INSTITUICOES } from '../../constants/instituicoes'
 import { supabase } from '../../services/supabase'
+import { paraDataISO } from '../../utils/data'
+import { jaSaiuDoSaldo, type MovimentoDoSaldo } from '../transactions/calcularSaldo'
 import type { ItemExtratoInstituicao } from './types'
 
-type TransacaoInstituicao = {
-  tipo: 'receita' | 'despesa'
-  valor: number
+type TransacaoInstituicao = MovimentoDoSaldo & {
   instituicao: string
   instituicao_outro: string | null
 }
@@ -12,14 +12,16 @@ type TransacaoInstituicao = {
 export async function getExtratoPorInstituicao(userId: string): Promise<ItemExtratoInstituicao[]> {
   const { data, error } = await supabase
     .from('transactions')
-    .select('tipo, valor, instituicao, instituicao_outro')
+    .select('tipo, valor, instituicao, instituicao_outro, forma_pagamento, vencimento, paga_em')
     .eq('user_id', userId)
   if (error) throw error
 
   const transacoes = data as unknown as TransacaoInstituicao[]
+  const hojeISO = paraDataISO(new Date())
   const saldosPorChave = new Map<string, { nome: string; saldo: number }>()
 
   for (const transacao of transacoes) {
+    if (!jaSaiuDoSaldo(transacao, hojeISO)) continue
     const ehOutro = transacao.instituicao === 'outro'
     const chave = ehOutro ? `outro:${transacao.instituicao_outro}` : transacao.instituicao
     const nome = ehOutro

@@ -4,18 +4,19 @@ import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { Input } from '../../components/Input'
 import { OpcaoCard } from '../../components/OpcaoCard'
+import { formatarMoeda } from '../../utils/moeda'
 import { TIPOS_ASSET, assetSchema, type Asset } from './types'
 import { useAssets } from './useAssets'
 
 export function AssetsScreen() {
-  const { assets, isLoading, error, adicionar, remover } = useAssets()
+  const { assets, saldo, isLoading, error, adicionar, remover } = useAssets()
   const [nome, setNome] = useState('')
   const [tipo, setTipo] = useState<Asset['tipo']>('investimento')
   const [valorEstimado, setValorEstimado] = useState('')
   const [formError, setFormError] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
 
-  const patrimonioTotal = assets.reduce((soma, item) => soma + item.valor_estimado, 0)
+  const totalDeBens = assets.reduce((soma, item) => soma + item.valor_estimado, 0)
 
   async function handleAdicionar() {
     const resultado = assetSchema.safeParse({ nome, tipo, valor_estimado: valorEstimado })
@@ -51,7 +52,13 @@ export function AssetsScreen() {
           <Card>
             <Text className="text-text-secondary dark:text-text-secondary-dark">Total</Text>
             <Text className="text-xl font-semibold text-text-primary dark:text-text-primary-dark">
-              {patrimonioTotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+              {formatarMoeda(totalDeBens + saldo)}
+            </Text>
+            <Text className="text-text-secondary dark:text-text-secondary-dark">
+              Bens {formatarMoeda(totalDeBens)} · Saldo {formatarMoeda(saldo)}
+            </Text>
+            <Text className="text-text-secondary dark:text-text-secondary-dark">
+              Compras no cartão só saem do saldo quando você paga a fatura.
             </Text>
           </Card>
 

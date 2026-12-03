@@ -7,11 +7,23 @@ import { SegmentedToggle } from '../../components/SegmentedToggle'
 import { SeletorData } from '../../components/SeletorData'
 import { SeletorModal } from '../../components/SeletorModal'
 import { INSTITUICOES } from '../../constants/instituicoes'
+import { FORMAS_PAGAMENTO } from './types'
 import { useNovaTransacao } from './useNovaTransacao'
 
 export function NovaTransacaoScreen() {
   const {
     categoriasFiltradas,
+    cartoes,
+    formaPagamento,
+    setFormaPagamento,
+    ehCredito,
+    ehBoleto,
+    cardId,
+    setCardId,
+    parcelas,
+    setParcelas,
+    vencimento,
+    setVencimento,
     tipo,
     alterarTipo,
     valor,
@@ -32,6 +44,7 @@ export function NovaTransacaoScreen() {
   } = useNovaTransacao()
 
   const opcoesCategoria = categoriasFiltradas.map((categoria) => ({ value: categoria.id, label: categoria.nome }))
+  const faltaCartao = ehCredito && cartoes.length === 0
 
   return (
     <ScrollView
@@ -55,15 +68,54 @@ export function NovaTransacaoScreen() {
 
       <SeletorData label="Data" valor={data} onChange={setData} maximumDate={new Date()} />
 
-      <SeletorModal
-        label="Instituição"
-        opcoes={INSTITUICOES}
-        valor={instituicao}
-        onChange={alterarInstituicao}
-        placeholder="Selecione a instituição"
-      />
+      {tipo === 'despesa' ? (
+        <SeletorModal
+          label="Forma de pagamento"
+          opcoes={FORMAS_PAGAMENTO}
+          valor={formaPagamento}
+          onChange={(valor) => setFormaPagamento(valor as typeof formaPagamento)}
+        />
+      ) : null}
 
-      {instituicao === 'outro' && (
+      {ehCredito && cartoes.length > 0 ? (
+        <SeletorModal
+          label="Cartão"
+          opcoes={cartoes.map((cartao) => ({ value: cartao.id, label: cartao.nome }))}
+          valor={cardId}
+          onChange={setCardId}
+        />
+      ) : null}
+
+      {faltaCartao ? (
+        <View className="gap-8">
+          <Text className="text-text-secondary dark:text-text-secondary-dark">
+            Para lançar no crédito, cadastre o cartão primeiro.
+          </Text>
+          <Link href="/(app)/cartoes" className="text-primary">
+            Cadastrar cartão
+          </Link>
+        </View>
+      ) : null}
+
+      {ehBoleto ? (
+        <SeletorData label="Vencimento da 1ª parcela" valor={vencimento} onChange={setVencimento} />
+      ) : null}
+
+      {(ehCredito && !faltaCartao) || ehBoleto ? (
+        <Input label="Parcelas" keyboardType="number-pad" value={parcelas} onChangeText={setParcelas} />
+      ) : null}
+
+      {!ehCredito ? (
+        <SeletorModal
+          label="Instituição"
+          opcoes={INSTITUICOES}
+          valor={instituicao}
+          onChange={alterarInstituicao}
+          placeholder="Selecione a instituição"
+        />
+      ) : null}
+
+      {!ehCredito && instituicao === 'outro' && (
         <Input label="Qual?" value={instituicaoOutro} onChangeText={setInstituicaoOutro} />
       )}
 
@@ -88,7 +140,7 @@ export function NovaTransacaoScreen() {
 
       {formError ? <Text className="text-error">{formError}</Text> : null}
 
-      <Button label="Salvar" onPress={salvar} loading={isSaving} disabled={opcoesCategoria.length === 0} />
+      <Button label="Salvar" onPress={salvar} loading={isSaving} disabled={opcoesCategoria.length === 0 || faltaCartao} />
     </ScrollView>
   )
 }

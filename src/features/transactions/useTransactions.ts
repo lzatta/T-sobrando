@@ -31,8 +31,8 @@ export function useTransactions() {
     }, [carregar])
   )
 
-  async function remover(id: string) {
-    await deleteTransacao(id)
+  async function remover(transacao: Transacao) {
+    await deleteTransacao(transacao)
     await carregar()
   }
 

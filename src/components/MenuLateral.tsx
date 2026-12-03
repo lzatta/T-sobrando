@@ -9,6 +9,7 @@ const LARGURA_MENU = Math.min(Dimensions.get('window').width * 0.8, 320)
 
 const LINKS = [
   { href: '/(app)/transacoes', label: 'Transações' },
+  { href: '/(app)/cartoes', label: 'Cartões e boletos' },
   { href: '/(app)/categorias', label: 'Categorias' },
   { href: '/(app)/extrato-instituicao', label: 'Extrato por instituição' },
   { href: '/(app)/patrimonio', label: 'Patrimônio' },

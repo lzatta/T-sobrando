@@ -1,8 +1,9 @@
 import { Link } from 'expo-router'
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native'
+import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native'
 import { BarraPercentual } from '../../components/BarraPercentual'
 import { BotaoMenu } from '../../components/BotaoMenu'
 import { Card } from '../../components/Card'
+import { AvisosDeVencimento } from '../cards/components/AvisosDeVencimento'
 import { InsightCard } from '../insights/components/InsightCard'
 import { useInsight } from '../insights/useInsight'
 import { formatarMoeda } from '../../utils/moeda'
@@ -34,6 +35,14 @@ export function DashboardScreen() {
 
       {resumo ? (
         <>
+          {resumo.avisos.length > 0 ? (
+            <Link href="/(app)/cartoes" asChild>
+              <Pressable>
+                <AvisosDeVencimento avisos={resumo.avisos} />
+              </Pressable>
+            </Link>
+          ) : null}
+
           <Card>
             <Text className="text-text-secondary dark:text-text-secondary-dark">Tá sobrando este mês</Text>
             <Text
@@ -63,6 +72,11 @@ export function DashboardScreen() {
             <Text className="text-lg font-semibold text-text-primary dark:text-text-primary-dark">
               {formatarMoeda(resumo.patrimonioTotal)}
             </Text>
+            {resumo.aindaVaiSair > 0 ? (
+              <Text className="text-text-secondary dark:text-text-secondary-dark">
+                Ainda vai sair {formatarMoeda(resumo.aindaVaiSair)} em faturas e boletos
+              </Text>
+            ) : null}
           </Card>
 
           {resumo.topMovimentacoes.length > 0 && (

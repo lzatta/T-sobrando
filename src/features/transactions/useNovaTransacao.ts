@@ -1,16 +1,19 @@
 import { useFocusEffect, useRouter } from 'expo-router'
 import { useCallback, useState } from 'react'
+import { listCartoes } from '../cards/cardsService'
+import type { Cartao } from '../cards/types'
 import { listCategorias } from '../categories/categoriesService'
 import type { Categoria } from '../categories/types'
 import { useSession } from '../../stores/AuthContext'
 import { paraDataISO } from '../../utils/data'
 import { createTransacao } from './transactionsService'
-import { transacaoSchema } from './types'
+import { transacaoSchema, type FormaPagamento } from './types'
 
 export function useNovaTransacao() {
   const router = useRouter()
   const { session } = useSession()
   const [categorias, setCategorias] = useState<Categoria[]>([])
+  const [cartoes, setCartoes] = useState<Cartao[]>([])
   const [isLoadingOpcoes, setIsLoadingOpcoes] = useState(true)
 
   const [tipo, setTipoState] = useState<'receita' | 'despesa'>('despesa')
@@ -20,6 +23,10 @@ export function useNovaTransacao() {
   const [categoryId, setCategoryId] = useState('')
   const [descricao, setDescricao] = useState('')
   const [data, setData] = useState(() => new Date())
+  const [formaPagamento, setFormaPagamento] = useState<FormaPagamento>('pix')
+  const [cardId, setCardId] = useState<string | undefined>()
+  const [parcelas, setParcelas] = useState('1')
+  const [vencimento, setVencimento] = useState(() => new Date())
   const [formError, setFormError] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
 
@@ -28,8 +35,13 @@ export function useNovaTransacao() {
       if (!session) return
       async function carregarOpcoes() {
         try {
-          const dadosCategorias = await listCategorias(session!.user.id)
+          const [dadosCategorias, dadosCartoes] = await Promise.all([
+            listCategorias(session!.user.id),
+            listCartoes(session!.user.id),
+          ])
           setCategorias(dadosCategorias)
+          setCartoes(dadosCartoes)
+          setCardId((atual) => atual ?? dadosCartoes[0]?.id)
         } catch (error) {
           console.error('[useNovaTransacao] falha ao carregar categorias:', error)
         } finally {
@@ -51,16 +63,24 @@ export function useNovaTransacao() {
   }
 
   const categoriasFiltradas = categorias.filter((categoria) => categoria.tipo === tipo)
+  const ehCredito = tipo === 'despesa' && formaPagamento === 'credito'
+  const ehBoleto = tipo === 'despesa' && formaPagamento === 'boleto'
+  const cartaoSelecionado = cartoes.find((cartao) => cartao.id === cardId)
 
   async function salvar() {
     const resultado = transacaoSchema.safeParse({
       tipo,
       valor,
-      instituicao,
+      // no crédito o banco é o do cartão
+      instituicao: ehCredito ? cartaoSelecionado?.instituicao : instituicao,
       instituicao_outro: instituicaoOutro,
       category_id: categoryId,
       descricao,
       data: paraDataISO(data),
+      forma_pagamento: tipo === 'despesa' ? formaPagamento : null,
+      card_id: ehCredito ? (cardId ?? null) : null,
+      vencimento: ehBoleto ? paraDataISO(vencimento) : null,
+      parcelas: ehCredito || ehBoleto ? parcelas : 1,
     })
     if (!resultado.success) {
       setFormError(resultado.error.issues[0].message)
@@ -83,7 +103,18 @@ export function useNovaTransacao() {
 
   return {
     categoriasFiltradas,
+    cartoes,
     isLoadingOpcoes,
+    formaPagamento,
+    setFormaPagamento,
+    ehCredito,
+    ehBoleto,
+    cardId,
+    setCardId,
+    parcelas,
+    setParcelas,
+    vencimento,
+    setVencimento,
     tipo,
     alterarTipo,
     valor,

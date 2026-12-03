@@ -1,10 +1,11 @@
 import { supabase } from '../../services/supabase'
+import { paraDataISO } from '../../utils/data'
+import { getPainelDeContas } from '../cards/cardsService'
+import { calcularSaldo, type MovimentoDoSaldo } from '../transactions/calcularSaldo'
 import type { ResumoFinanceiro } from './types'
 
-type TransacaoBruta = {
+type TransacaoBruta = MovimentoDoSaldo & {
   id: string
-  tipo: 'receita' | 'despesa'
-  valor: number
   descricao: string | null
   data: string
   category_id: string | null
@@ -12,12 +13,13 @@ type TransacaoBruta = {
 }
 
 export async function getResumoFinanceiro(userId: string): Promise<ResumoFinanceiro> {
-  const [{ data: transacoesData, error: errTransacoes }, { data: assets, error: errAssets }] = await Promise.all([
+  const [{ data: transacoesData, error: errTransacoes }, { data: assets, error: errAssets }, { painel }] = await Promise.all([
     supabase
       .from('transactions')
-      .select('id, tipo, valor, descricao, data, category_id, categories(nome)')
+      .select('id, tipo, valor, descricao, data, category_id, forma_pagamento, vencimento, paga_em, categories(nome)')
       .eq('user_id', userId),
     supabase.from('assets').select('valor_estimado').eq('user_id', userId),
+    getPainelDeContas(userId),
   ])
 
   if (errTransacoes) throw errTransacoes
@@ -26,20 +28,12 @@ export async function getResumoFinanceiro(userId: string): Promise<ResumoFinance
   const transacoes = transacoesData as unknown as TransacaoBruta[]
 
   // sem conta/saldo pré-cadastrado: o saldo começa do zero a partir da primeira
-  // transação registrada no app — dado inteiramente derivado, nunca armazenado
-  const totalReceitas = transacoes
-    .filter((t) => t.tipo === 'receita')
-    .reduce((soma, t) => soma + Number(t.valor), 0)
-  const totalDespesas = transacoes
-    .filter((t) => t.tipo === 'despesa')
-    .reduce((soma, t) => soma + Number(t.valor), 0)
-  const saldoAtual = totalReceitas - totalDespesas
-
+  // transação registrada no app, sempre calculado e nunca armazenado
   const hoje = new Date()
-  const transacoesDoMes = transacoes.filter((t) => {
-    const dataTransacao = new Date(t.data)
-    return dataTransacao.getMonth() === hoje.getMonth() && dataTransacao.getFullYear() === hoje.getFullYear()
-  })
+  const saldoAtual = calcularSaldo(transacoes, paraDataISO(hoje))
+
+  const mesAtual = paraDataISO(hoje).slice(0, 7)
+  const transacoesDoMes = transacoes.filter((t) => t.data.startsWith(mesAtual))
   const receitasDoMes = transacoesDoMes
     .filter((t) => t.tipo === 'receita')
     .reduce((soma, t) => soma + Number(t.valor), 0)
@@ -95,6 +89,10 @@ export async function getResumoFinanceiro(userId: string): Promise<ResumoFinance
     despesasDoMes,
     sobrouDoMes: receitasDoMes - despesasDoMes,
     patrimonioTotal: patrimonioAssets + saldoAtual,
+    aindaVaiSair:
+      painel.faturas.reduce((soma, fatura) => soma + fatura.total, 0) +
+      painel.boletos.reduce((soma, boleto) => soma + boleto.valor, 0),
+    avisos: painel.avisos,
     topMovimentacoes,
     topCategorias,
   }
