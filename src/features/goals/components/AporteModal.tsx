@@ -53,15 +53,15 @@ export function AporteModal({ meta, onFechar, onConfirmado }: AporteModalProps) 
     <Modal visible={meta !== null} transparent animationType="slide" onRequestClose={fechar}>
       <Pressable className="flex-1 justify-end bg-black/50" onPress={fechar}>
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-          <Pressable className="gap-16 rounded-t bg-background p-24 dark:bg-background-dark">
-            <Text className="text-lg font-semibold text-text-primary dark:text-text-primary-dark">
+          <Pressable className="gap-16 rounded-t-lg bg-surface px-24 pb-48 pt-24 dark:bg-surface-dark">
+            <Text className="text-lg font-bold text-text-primary dark:text-text-primary-dark">
               Aportar em {meta?.nome}
             </Text>
 
-            <CampoMonetario label="Valor do aporte" value={valor} onChangeValue={setValor} />
+            <CampoMonetario label="Quanto você está guardando?" value={valor} onChangeValue={setValor} destaque />
 
             {resultado?.tipo === 'concluida' && (
-              <Text className="font-semibold text-success">Esse aporte conclui a meta.</Text>
+              <Text className="font-semibold text-success dark:text-success-dark">Esse aporte conclui a meta.</Text>
             )}
             {resultado?.tipo === 'prazo_vencido' && (
               <Text className="text-text-secondary dark:text-text-secondary-dark">

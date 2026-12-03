@@ -1,18 +1,28 @@
 import { useState } from 'react'
-import { FlatList, Pressable, Text, View } from 'react-native'
+import { Alert, FlatList, Pressable, Text, View } from 'react-native'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
+import { Icone } from '../../components/Icone'
+import { IconeRedondo } from '../../components/IconeRedondo'
 import { Input } from '../../components/Input'
 import { SegmentedToggle } from '../../components/SegmentedToggle'
-import { categoriaSchema } from './types'
+import { iconeDaCategoria } from '../../constants/iconesCategorias'
+import { categoriaSchema, type Categoria } from './types'
 import { useCategories } from './useCategories'
+
+const TIPOS = [
+  { value: 'despesa' as const, label: 'Despesas' },
+  { value: 'receita' as const, label: 'Receitas' },
+]
 
 export function CategoriesScreen() {
   const { categorias, isLoading, error, adicionar, remover } = useCategories()
-  const [nome, setNome] = useState('')
   const [tipo, setTipo] = useState<'receita' | 'despesa'>('despesa')
+  const [nome, setNome] = useState('')
   const [formError, setFormError] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
+
+  const doTipo = categorias.filter((categoria) => categoria.tipo === tipo)
 
   async function handleAdicionar() {
     const resultado = categoriaSchema.safeParse({ nome, tipo })
@@ -34,44 +44,53 @@ export function CategoriesScreen() {
     }
   }
 
+  function pedirExclusao(categoria: Categoria) {
+    Alert.alert(
+      'Excluir categoria',
+      `As transações em "${categoria.nome}" continuam no app, mas ficam sem categoria. Quer excluir?`,
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        { text: 'Excluir', style: 'destructive', onPress: () => remover(categoria.id) },
+      ]
+    )
+  }
+
   return (
     <FlatList
       className="flex-1 bg-background dark:bg-background-dark"
-      contentContainerClassName="gap-16 px-24 pb-32"
-      data={categorias}
+      contentContainerClassName="gap-8 px-16 pt-16 pb-48"
+      data={doTipo}
       keyExtractor={(item) => item.id}
       refreshing={isLoading}
+      keyboardShouldPersistTaps="handled"
       ListHeaderComponent={
-        <View className="gap-16 pb-16">
-          <Text className="text-2xl font-semibold text-text-primary dark:text-text-primary-dark">Categorias</Text>
-
+        <View className="gap-16 pb-8">
+          <SegmentedToggle opcoes={TIPOS} valor={tipo} onChange={setTipo} />
           <Card className="gap-12">
-            <Input label="Nome" value={nome} onChangeText={setNome} error={formError ?? undefined} />
-            <SegmentedToggle
-              opcoes={[
-                { value: 'despesa', label: 'Despesa' },
-                { value: 'receita', label: 'Receita' },
-              ]}
-              valor={tipo}
-              onChange={setTipo}
+            <Input
+              label={tipo === 'despesa' ? 'Nova categoria de despesa' : 'Nova categoria de receita'}
+              placeholder="Ex.: Feira, Uber Eats, Bico"
+              value={nome}
+              onChangeText={setNome}
+              error={formError ?? undefined}
             />
-            <Button label="Adicionar categoria" onPress={handleAdicionar} loading={isSaving} />
+            <Button label="Adicionar" onPress={handleAdicionar} loading={isSaving} />
           </Card>
-
           {error ? <Text className="text-error">{error}</Text> : null}
         </View>
       }
-      ItemSeparatorComponent={() => <View className="h-12" />}
       renderItem={({ item }) => (
-        <Card className="flex-row items-center justify-between">
-          <View>
-            <Text className="text-text-primary dark:text-text-primary-dark">{item.nome}</Text>
-            <Text className="text-text-secondary dark:text-text-secondary-dark">
-              {item.tipo === 'receita' ? 'Receita' : 'Despesa'}
-            </Text>
-          </View>
-          <Pressable onPress={() => remover(item.id)}>
-            <Text className="text-error">Excluir</Text>
+        <Card className="flex-row items-center gap-12 py-12">
+          <IconeRedondo nome={iconeDaCategoria(item.nome)} tom={item.tipo === 'receita' ? 'success' : 'primary'} />
+          <Text className="flex-1 text-text-primary dark:text-text-primary-dark">{item.nome}</Text>
+          <Pressable
+            onPress={() => pedirExclusao(item)}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel={`Excluir ${item.nome}`}
+            className="active:opacity-60"
+          >
+            <Icone nome="trash-outline" tamanho={18} className="text-text-secondary dark:text-text-secondary-dark" />
           </Pressable>
         </Card>
       )}

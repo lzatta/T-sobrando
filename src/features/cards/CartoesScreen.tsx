@@ -2,6 +2,9 @@ import { useState } from 'react'
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
+import { Icone } from '../../components/Icone'
+import { IconeRedondo } from '../../components/IconeRedondo'
+import { mesEAno } from '../../utils/data'
 import { formatarDataISO } from '../../utils/data'
 import { formatarMoeda } from '../../utils/moeda'
 import { AvisosDeVencimento } from './components/AvisosDeVencimento'
@@ -13,11 +16,11 @@ import { useCartoes } from './useCartoes'
 const FATURAS_POR_CARTAO = 2
 
 function Titulo({ children }: { children: string }) {
-  return <Text className="text-lg font-semibold text-text-primary dark:text-text-primary-dark">{children}</Text>
+  return <Text className="text-lg font-bold text-text-primary dark:text-text-primary-dark">{children}</Text>
 }
 
 function TextoSecundario({ children }: { children: React.ReactNode }) {
-  return <Text className="text-text-secondary dark:text-text-secondary-dark">{children}</Text>
+  return <Text className="text-sm text-text-secondary dark:text-text-secondary-dark">{children}</Text>
 }
 
 export function CartoesScreen() {
@@ -39,11 +42,18 @@ export function CartoesScreen() {
     )
   }
 
-  async function pedirExclusao(cartao: Cartao) {
+  async function excluirCartao(cartao: Cartao) {
     const resultado = await removerCartao(cartao.id)
     if (!resultado.excluido) {
       Alert.alert('Cartão com compras', 'Esse cartão tem compras registradas. Exclua as compras antes de excluir o cartão.')
     }
+  }
+
+  function pedirExclusao(cartao: Cartao) {
+    Alert.alert('Excluir cartão', `Quer excluir o cartão ${cartao.nome}?`, [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Excluir', style: 'destructive', onPress: () => excluirCartao(cartao) },
+    ])
   }
 
   async function salvarCartao(...args: Parameters<typeof adicionarCartao>) {
@@ -54,7 +64,7 @@ export function CartoesScreen() {
   return (
     <ScrollView
       className="flex-1 bg-background dark:bg-background-dark"
-      contentContainerClassName="gap-24 px-24 pt-24 pb-32"
+      contentContainerClassName="gap-24 px-16 pt-16 pb-48"
       keyboardShouldPersistTaps="handled"
       automaticallyAdjustKeyboardInsets
     >
@@ -66,13 +76,16 @@ export function CartoesScreen() {
         <Titulo>Faturas</Titulo>
         {proximasFaturas.length === 0 ? <TextoSecundario>Nenhuma fatura em aberto.</TextoSecundario> : null}
         {proximasFaturas.map((fatura) => (
-          <Card key={`${fatura.cartao.id}:${fatura.vencimento}`} className="flex-row items-center justify-between">
+          <Card key={`${fatura.cartao.id}:${fatura.vencimento}`} className="flex-row items-center gap-12">
+            <IconeRedondo nome="card" />
             <View className="flex-1 gap-4">
-              <Text className="text-text-primary dark:text-text-primary-dark">{fatura.cartao.nome}</Text>
-              <TextoSecundario>Vence em {formatarDataISO(fatura.vencimento)}</TextoSecundario>
-              <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
+              <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                {fatura.cartao.nome} · fatura de {mesEAno(fatura.vencimento)}
+              </Text>
+              <Text className="text-lg font-bold text-text-primary dark:text-text-primary-dark">
                 {formatarMoeda(fatura.total)}
               </Text>
+              <TextoSecundario>Vence em {formatarDataISO(fatura.vencimento)}</TextoSecundario>
             </View>
             <Button label="Paguei" variant="secondary" onPress={() => pedirPagamento(fatura)} />
           </Card>
@@ -83,9 +96,10 @@ export function CartoesScreen() {
         <View className="gap-12">
           <Titulo>Boletos nos próximos 60 dias</Titulo>
           {painel.boletos.map((boleto) => (
-            <Card key={boleto.id} className="flex-row items-center justify-between">
+            <Card key={boleto.id} className="flex-row items-center gap-12">
+              <IconeRedondo nome="barcode-outline" tom="warning" />
               <View className="flex-1 gap-4">
-                <Text className="text-text-primary dark:text-text-primary-dark">{boleto.descricao}</Text>
+                <Text className="font-semibold text-text-primary dark:text-text-primary-dark">{boleto.descricao}</Text>
                 <TextoSecundario>
                   Vence em {formatarDataISO(boleto.vencimento)}
                   {boleto.total_parcelas ? ` · parcela ${boleto.parcela} de ${boleto.total_parcelas}` : ''}
@@ -103,11 +117,12 @@ export function CartoesScreen() {
         <View className="gap-12">
           <Titulo>Compras parceladas</Titulo>
           {painel.comprasEmAberto.map((compra) => (
-            <Card key={compra.compraId} className="flex-row items-center justify-between">
+            <Card key={compra.compraId} className="flex-row items-center gap-12">
+              <IconeRedondo nome="layers-outline" />
               <View className="flex-1 gap-4">
-                <Text className="text-text-primary dark:text-text-primary-dark">{compra.descricao}</Text>
+                <Text className="font-semibold text-text-primary dark:text-text-primary-dark">{compra.descricao}</Text>
                 <TextoSecundario>
-                  Faltam {compra.parcelasQueFaltam} de {compra.totalParcelas} parcelas
+                  {compra.parcelasQueFaltam === 1 ? 'Falta' : 'Faltam'} {compra.parcelasQueFaltam} de {compra.totalParcelas} parcelas
                 </TextoSecundario>
               </View>
               <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
@@ -129,15 +144,22 @@ export function CartoesScreen() {
           </TextoSecundario>
         ) : null}
         {cartoes.map((cartao) => (
-          <Card key={cartao.id} className="flex-row items-center justify-between">
+          <Card key={cartao.id} className="flex-row items-center gap-12">
+            <IconeRedondo nome="card-outline" />
             <View className="flex-1 gap-4">
-              <Text className="text-text-primary dark:text-text-primary-dark">{cartao.nome}</Text>
+              <Text className="font-semibold text-text-primary dark:text-text-primary-dark">{cartao.nome}</Text>
               <TextoSecundario>
                 Fecha dia {cartao.dia_fechamento}, vence dia {cartao.dia_vencimento}
               </TextoSecundario>
             </View>
-            <Pressable onPress={() => pedirExclusao(cartao)}>
-              <Text className="text-error">Excluir</Text>
+            <Pressable
+              onPress={() => pedirExclusao(cartao)}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel="Excluir cartão"
+              className="active:opacity-60"
+            >
+              <Icone nome="trash-outline" tamanho={18} className="text-text-secondary dark:text-text-secondary-dark" />
             </Pressable>
           </Card>
         ))}
