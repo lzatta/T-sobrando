@@ -96,6 +96,7 @@ export const AJUDA = {
       { titulo: 'O que cadastrar aqui', texto: 'Empréstimos e financiamentos: o valor de cada parcela, quantas são, quantas já pagou e quando vence a primeira. Compra no cartão e boleto parcelado ficam em Cartões e boletos.' },
       { titulo: 'Paguei a parcela', texto: 'Toque quando pagar. A parcela sai do seu saldo e aparece nas transações, e a dívida diminui ao mesmo tempo.' },
       { titulo: 'Patrimônio', texto: 'O que falta pagar é descontado do seu patrimônio. É o quanto você tem de verdade depois de pagar tudo o que deve.' },
+      { titulo: 'Simular quitação', texto: 'Com os juros ao mês do contrato, o app mostra quanto você paga hoje para adiantar parcelas ou quitar tudo, e quanto economiza de juros. Adiantar as últimas parcelas é o que mais tira juros.' },
     ],
   },
   patrimonio: {

@@ -10,6 +10,7 @@ import { formatarDataISO, mesEAno } from '../../utils/data'
 import { formatarMoeda } from '../../utils/moeda'
 import { resumirDivida } from './calcularDivida'
 import { FormDivida } from './components/FormDivida'
+import { SimuladorQuitacao } from './components/SimuladorQuitacao'
 import { TIPOS_DIVIDA, type Divida } from './types'
 import { useDividas } from './useDividas'
 
@@ -20,6 +21,7 @@ function nomeDoBanco(valor: string) {
 export function DividasScreen() {
   const { dividas, totalQueFalta, error, adicionar, remover, pagar } = useDividas()
   const [mostrarForm, setMostrarForm] = useState(false)
+  const [simulando, setSimulando] = useState<string | null>(null)
 
   function pedirPagamento(divida: Divida) {
     Alert.alert(
@@ -115,7 +117,14 @@ export function DividasScreen() {
               </View>
             </View>
 
+            {simulando === divida.id ? <SimuladorQuitacao divida={divida} parcelasQueFaltam={resumo.parcelasQueFaltam} /> : null}
+
             <Button label="Paguei a parcela" onPress={() => pedirPagamento(divida)} />
+            <Button
+              label={simulando === divida.id ? 'Fechar simulação' : 'Simular quitação'}
+              variant="secondary"
+              onPress={() => setSimulando(simulando === divida.id ? null : divida.id)}
+            />
           </Card>
         )
       })}

@@ -23,6 +23,11 @@ export const dividaSchema = z
     total_parcelas: inteiro(1, 'Informe quantas parcelas são'),
     parcelas_pagas: inteiro(0, 'Informe quantas já foram pagas'),
     primeira_parcela: z.string().min(1, 'Informe a data da 1ª parcela'),
+    // aceita "1,99" e "1.99"; vazio fica sem taxa
+    taxa_juros_mensal: z.preprocess(
+      (valor) => (typeof valor === 'string' ? (valor.trim() === '' ? null : Number(valor.replace(',', '.'))) : valor),
+      z.number({ message: 'Informe os juros em número, ex.: 1,99' }).min(0).max(30, 'Juros ao mês parecem altos demais').nullable()
+    ),
   })
   .refine((dados) => dados.parcelas_pagas <= dados.total_parcelas, {
     message: 'Parcelas pagas não podem passar do total',
@@ -39,6 +44,7 @@ export type Divida = {
   total_parcelas: number
   parcelas_pagas: number
   primeira_parcela: string
+  taxa_juros_mensal: number | null
 }
 
 export type ResumoDivida = {

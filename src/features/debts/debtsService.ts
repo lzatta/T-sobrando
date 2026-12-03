@@ -1,12 +1,16 @@
 import { supabase } from '../../services/supabase'
 import { dividaSchema, type Divida, type DividaInput } from './types'
 
-const CAMPOS = 'id, nome, tipo, instituicao, valor_parcela, total_parcelas, parcelas_pagas, primeira_parcela'
+const CAMPOS = 'id, nome, tipo, instituicao, valor_parcela, total_parcelas, parcelas_pagas, primeira_parcela, taxa_juros_mensal'
 
 export async function listDividas(userId: string): Promise<Divida[]> {
   const { data, error } = await supabase.from('debts').select(CAMPOS).eq('user_id', userId).order('created_at')
   if (error) throw error
-  return (data ?? []).map((linha) => ({ ...linha, valor_parcela: Number(linha.valor_parcela) })) as Divida[]
+  return (data ?? []).map((linha) => ({
+    ...linha,
+    valor_parcela: Number(linha.valor_parcela),
+    taxa_juros_mensal: linha.taxa_juros_mensal === null ? null : Number(linha.taxa_juros_mensal),
+  })) as Divida[]
 }
 
 export async function createDivida(userId: string, input: DividaInput) {

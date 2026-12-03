@@ -23,6 +23,7 @@ export function FormDivida({ onSalvar, onCancelar }: FormDividaProps) {
   const [totalParcelas, setTotalParcelas] = useState('')
   const [parcelasPagas, setParcelasPagas] = useState('0')
   const [primeiraParcela, setPrimeiraParcela] = useState(() => new Date())
+  const [juros, setJuros] = useState('')
   const [erro, setErro] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
 
@@ -35,6 +36,7 @@ export function FormDivida({ onSalvar, onCancelar }: FormDividaProps) {
       total_parcelas: totalParcelas,
       parcelas_pagas: parcelasPagas,
       primeira_parcela: paraDataISO(primeiraParcela),
+      taxa_juros_mensal: juros,
     })
     if (!resultado.success) {
       setErro(resultado.error.issues[0].message)
@@ -66,6 +68,13 @@ export function FormDivida({ onSalvar, onCancelar }: FormDividaProps) {
         </View>
       </View>
       <SeletorData label="Vencimento da 1ª parcela" valor={primeiraParcela} onChange={setPrimeiraParcela} />
+      <Input
+        label="Juros ao mês, em % (opcional)"
+        placeholder="Está no contrato, ex.: 1,99"
+        keyboardType="decimal-pad"
+        value={juros}
+        onChangeText={setJuros}
+      />
       {erro ? <Text className="text-error dark:text-error-dark">{erro}</Text> : null}
       <Button label="Salvar dívida" onPress={salvar} loading={isSaving} />
       <Button label="Cancelar" variant="secondary" onPress={onCancelar} />

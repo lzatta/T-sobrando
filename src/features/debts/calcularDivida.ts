@@ -25,3 +25,35 @@ export function resumirDivida(divida: Divida): ResumoDivida {
 export function totalQueFaltaPagar(dividas: Divida[]) {
   return centavos(dividas.reduce((soma, divida) => soma + resumirDivida(divida).valorQueFalta, 0))
 }
+
+function mesesEntre(deISO: string, ateISO: string) {
+  const [anoDe, mesDe] = deISO.split('-').map(Number)
+  const [anoAte, mesAte] = ateISO.split('-').map(Number)
+  return Math.max(anoAte * 12 + mesAte - (anoDe * 12 + mesDe), 0)
+}
+
+// adiantar parcelas tira os juros dos meses que faltavam (CDC, art. 52 §2º):
+// cada parcela adiantada vale hoje parcela / (1 + taxa)^(meses até ela vencer).
+// Adianta sempre as últimas, que são as que têm mais juros embutidos.
+export function simularQuitacao(divida: Divida, taxaMensalPercentual: number, parcelasAdiantadas: number, hojeISO: string) {
+  const vencimentos = vencimentosMensais(divida.primeira_parcela, divida.total_parcelas)
+  const restantes = vencimentos.slice(divida.parcelas_pagas)
+  const quantidade = Math.min(Math.max(Math.floor(parcelasAdiantadas), 0), restantes.length)
+  const taxa = Math.max(taxaMensalPercentual, 0) / 100
+  const adiantadas = restantes.slice(restantes.length - quantidade)
+
+  const valorHoje = adiantadas.reduce(
+    (soma, vencimento) => soma + Number(divida.valor_parcela) / Math.pow(1 + taxa, mesesEntre(hojeISO, vencimento)),
+    0
+  )
+  const valorSemDesconto = Number(divida.valor_parcela) * quantidade
+  const sobram = restantes.slice(0, restantes.length - quantidade)
+
+  return {
+    parcelasAdiantadas: quantidade,
+    valorHoje: centavos(valorHoje),
+    economia: centavos(valorSemDesconto - valorHoje),
+    novaQuitacao: sobram.length > 0 ? sobram[sobram.length - 1] : hojeISO,
+    mesesAMenos: quantidade,
+  }
+}
