@@ -14,7 +14,7 @@ export function useSignUp() {
     setAuthError(null)
     try {
       await signUp(data)
-      router.replace('/(auth)/login')
+      router.replace({ pathname: '/(auth)/login', params: { email: data.email } })
     } catch (error) {
       console.error('[useSignUp] falha ao criar conta:', error)
       setAuthError(error instanceof Error ? error.message : 'Não foi possível criar a conta')

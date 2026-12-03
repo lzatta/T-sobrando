@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useRouter } from 'expo-router'
+import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { signIn } from './authService'
@@ -8,7 +8,8 @@ import { loginSchema, type LoginInput } from './types'
 export function useLogin() {
   const router = useRouter()
   const [authError, setAuthError] = useState<string | null>(null)
-  const form = useForm<LoginInput>({ resolver: zodResolver(loginSchema) })
+  const { email } = useLocalSearchParams<{ email?: string }>()
+  const form = useForm<LoginInput>({ resolver: zodResolver(loginSchema), defaultValues: { email: email ?? '' } })
 
   async function onSubmit(data: LoginInput) {
     setAuthError(null)
