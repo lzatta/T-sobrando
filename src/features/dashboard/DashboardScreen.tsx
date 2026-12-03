@@ -3,7 +3,6 @@ import { useCallback, useState } from 'react'
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native'
 import { BarraPercentual } from '../../components/BarraPercentual'
 import { BotaoAjuda } from '../../components/BotaoAjuda'
-import { BotaoMenu } from '../../components/BotaoMenu'
 import { Card } from '../../components/Card'
 import { Icone } from '../../components/Icone'
 import { IconeRedondo } from '../../components/IconeRedondo'
@@ -15,6 +14,7 @@ import { useEvolucao } from '../gamification/useEvolucao'
 import { InsightCard } from '../insights/components/InsightCard'
 import { useInsight } from '../insights/useInsight'
 import { CartaoSobrando } from './components/CartaoSobrando'
+import { useTelaLarga } from '../../hooks/useTelaLarga'
 import { useDashboard } from './useDashboard'
 
 function TituloDaSecao({ children }: { children: string }) {
@@ -26,6 +26,7 @@ export function DashboardScreen() {
   const { insight, fracao, setFracao, simulacao } = useInsight()
   const { evolucao, carregar: carregarEvolucao } = useEvolucao()
   const [tipoDoTop, setTipoDoTop] = useState<'tudo' | 'receita' | 'despesa'>('tudo')
+  const telaLarga = useTelaLarga()
 
   useFocusEffect(
     useCallback(() => {
@@ -68,9 +69,8 @@ export function DashboardScreen() {
             </Link>
           ) : null}
         </View>
-        <View className="flex-row items-center gap-16">
+        <View className={telaLarga ? '' : 'mr-[56px]'}>
           <BotaoAjuda tela="dashboard" />
-          <BotaoMenu />
         </View>
       </View>
 

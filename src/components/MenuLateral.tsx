@@ -7,20 +7,12 @@ import { useSession } from '../stores/AuthContext'
 import { useMenuLateral } from '../stores/MenuLateralContext'
 import { DEGRADE_DA_MARCA, fundoDegrade } from '../utils/degrade'
 import { BarraPercentual } from './BarraPercentual'
-import { Icone, type NomeIcone } from './Icone'
+import { NAVEGACAO_CONTA, NAVEGACAO_SECUNDARIA } from '../constants/navegacao'
+import { Icone } from './Icone'
 
 const LARGURA_MENU = Math.min(Dimensions.get('window').width * 0.8, 320)
 
-const LINKS: { href: string; label: string; icone: NomeIcone }[] = [
-  { href: '/(app)/evolucao', label: 'Sua evolução', icone: 'trophy-outline' },
-  { href: '/(app)/transacoes', label: 'Transações', icone: 'list-outline' },
-  { href: '/(app)/cartoes', label: 'Cartões e boletos', icone: 'card-outline' },
-  { href: '/(app)/dividas', label: 'Dívidas', icone: 'trending-down-outline' },
-  { href: '/(app)/patrimonio', label: 'Patrimônio', icone: 'wallet-outline' },
-  { href: '/(app)/extrato-instituicao', label: 'Extrato por banco', icone: 'business-outline' },
-  { href: '/(app)/categorias', label: 'Categorias', icone: 'pricetags-outline' },
-  { href: '/(app)/configuracoes', label: 'Configurações', icone: 'settings-outline' },
-]
+const LINKS = [...NAVEGACAO_SECUNDARIA, NAVEGACAO_CONTA]
 
 export function MenuLateral() {
   const { aberto, fechar } = useMenuLateral()

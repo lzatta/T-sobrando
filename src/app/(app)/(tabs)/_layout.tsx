@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons'
 import { useRouter } from 'expo-router'
 import { Tabs } from 'expo-router/js-tabs'
 import type { ColorValue } from 'react-native'
+import { BotaoMenuFlutuante } from '../../../components/BotaoMenuFlutuante'
 import { BotaoTabCentral } from '../../../components/BotaoTabCentral'
 import type { NomeIcone } from '../../../components/Icone'
 import { MenuLateral } from '../../../components/MenuLateral'
@@ -60,7 +61,9 @@ export default function TabsLayout() {
           options={{ title: 'Desafios', tabBarIcon: iconeDaAba('trophy', 'trophy-outline') }}
         />
       </Tabs>
-      <MenuLateral />
+      {/* no PC o menu lateral fixo (no layout de fora) substitui a bolinha e a gaveta */}
+      {telaLarga ? null : <BotaoMenuFlutuante />}
+      {telaLarga ? null : <MenuLateral />}
     </MenuLateralProvider>
   )
 }
