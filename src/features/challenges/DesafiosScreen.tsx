@@ -106,17 +106,17 @@ export function DesafiosScreen() {
               <View className="gap-4">
                 <Text className="text-text-secondary dark:text-text-secondary-dark">
                   {gastoHojeNaCategoria
-                    ? 'Teve um gasto nessa categoria hoje — tranquilo, o desafio continua amanhã.'
-                    : 'Nenhum gasto nessa categoria hoje — segue assim.'}
+                    ? 'Teve gasto nessa categoria hoje. Tudo bem, amanhã o desafio continua.'
+                    : 'Nenhum gasto nessa categoria hoje. Segue assim!'}
                 </Text>
                 <Text className="text-text-secondary dark:text-text-secondary-dark">
-                  Esse desafio é acompanhado sozinho, a partir dos seus lançamentos nessa categoria — não precisa
+                  O app acompanha esse desafio sozinho pelos seus lançamentos nessa categoria. Você não precisa
                   registrar nada aqui.
                 </Text>
               </View>
             ) : jaCheckedInHoje ? (
               <Text className="text-text-secondary dark:text-text-secondary-dark">
-                Você já registrou o check-in de hoje — volte amanhã.
+                Você já registrou o check-in de hoje. Volte amanhã.
               </Text>
             ) : (
               <View className="gap-12">

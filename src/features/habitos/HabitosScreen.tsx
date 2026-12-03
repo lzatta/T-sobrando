@@ -38,7 +38,7 @@ export function HabitosScreen() {
   function pedirRecalculo() {
     Alert.alert(
       'Recalcular perfil',
-      'Isso vai gerar uma nova lista de hábitos, substituindo a atual — incluindo a ordem que você organizou. Continuar?',
+      'Isso gera uma nova lista de hábitos no lugar da atual, e a ordem que você organizou se perde. Continuar?',
       [
         { text: 'Cancelar', style: 'cancel' },
         { text: 'Continuar', onPress: calcular },
@@ -59,7 +59,7 @@ export function HabitosScreen() {
       {mostrarConfirmacao && (
         <Card className="flex-row items-center justify-between gap-12 border-primary">
           <Text className="flex-1 text-text-primary dark:text-text-primary-dark">
-            Boa! Triagem concluída — seu perfil está sendo preparado bem aqui embaixo.
+            Boa! Triagem concluída. Seu perfil está sendo preparado aqui embaixo.
           </Text>
           <Pressable onPress={() => setMostrarConfirmacao(false)} hitSlop={12}>
             <Text className="text-text-secondary dark:text-text-secondary-dark">✕</Text>

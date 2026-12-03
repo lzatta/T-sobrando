@@ -65,7 +65,7 @@ export function AporteModal({ meta, onFechar, onConfirmado }: AporteModalProps) 
             )}
             {resultado?.tipo === 'prazo_vencido' && (
               <Text className="text-text-secondary dark:text-text-secondary-dark">
-                O prazo dessa meta já passou — vale revisar a data.
+                O prazo dessa meta já passou. Vale revisar a data.
               </Text>
             )}
             {resultado?.tipo === 'normal' &&
