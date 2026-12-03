@@ -27,12 +27,28 @@ export function AtalhosRapidos() {
             key={atalho.rota}
             onPress={() => router.push(atalho.rota as never)}
             accessibilityRole="button"
-            className="w-1/4 items-center gap-8 active:opacity-60"
+            className="w-1/4 items-center gap-8"
           >
-            <View className="h-[48px] w-[48px] items-center justify-center rounded-full bg-primary/10 dark:bg-primary-dark/15">
-              <Icone nome={atalho.icone} tamanho={22} className="text-primary dark:text-primary-dark" />
-            </View>
-            <Text className="text-xs text-text-primary dark:text-text-primary-dark">{atalho.rotulo}</Text>
+            {({ pressed }) => (
+              <>
+                <View
+                  className={`h-[48px] w-[48px] items-center justify-center rounded-full border ${
+                    pressed
+                      ? 'border-primary bg-primary/10 dark:border-primary-dark dark:bg-primary-dark/15'
+                      : 'border-border dark:border-white/10'
+                  }`}
+                >
+                  <Icone
+                    nome={atalho.icone}
+                    tamanho={22}
+                    className={
+                      pressed ? 'text-primary dark:text-primary-dark' : 'text-text-secondary dark:text-text-secondary-dark'
+                    }
+                  />
+                </View>
+                <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">{atalho.rotulo}</Text>
+              </>
+            )}
           </Pressable>
         ))}
       </View>

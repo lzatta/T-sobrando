@@ -2,12 +2,17 @@ import { View } from 'react-native'
 
 type BarraPercentualProps = {
   percentual: number
-  tom?: 'primary' | 'game'
+  tom?: 'primary' | 'game' | 'neutro'
 }
 
 export function BarraPercentual({ percentual, tom = 'primary' }: BarraPercentualProps) {
   const largura = Math.min(Math.max(percentual, 0), 100)
-  const cor = tom === 'game' ? 'bg-game dark:bg-game-dark' : 'bg-primary dark:bg-primary-dark'
+  const cor =
+    tom === 'game'
+      ? 'bg-game dark:bg-game-dark'
+      : tom === 'neutro'
+        ? 'bg-text-secondary dark:bg-text-secondary-dark'
+        : 'bg-primary dark:bg-primary-dark'
 
   return (
     <View

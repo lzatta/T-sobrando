@@ -14,15 +14,29 @@ type CartaoSobrandoProps = {
   despesasMesAnterior: number
 }
 
-const VIDRO_ESCURO = 'linear-gradient(150deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%)'
-const VIDRO_CLARO = 'linear-gradient(150deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.7) 100%)'
+// leve tingimento: verde para o que entrou, vermelho para o que saiu (leitura mais rápida)
+const TINGIMENTO = {
+  entrada: {
+    escuro: 'linear-gradient(150deg, rgba(79, 217, 195, 0.16) 0%, rgba(79, 217, 195, 0.04) 100%)',
+    claro: 'linear-gradient(150deg, rgba(14, 159, 138, 0.12) 0%, rgba(255, 255, 255, 0.9) 100%)',
+  },
+  saida: {
+    escuro: 'linear-gradient(150deg, rgba(255, 122, 126, 0.16) 0%, rgba(255, 122, 126, 0.04) 100%)',
+    claro: 'linear-gradient(150deg, rgba(229, 72, 77, 0.10) 0%, rgba(255, 255, 255, 0.9) 100%)',
+  },
+}
 
 // "% em relação ao período anterior" do wireframe; sem mês anterior não compara
-function comparacao(atual: number, anterior: number) {
+// gasto subindo é alerta (vermelho); receita subindo é bom (verde)
+function comparacao(atual: number, anterior: number, tom: 'entrada' | 'saida') {
   if (anterior <= 0) return null
   const variacao = Math.round(((atual - anterior) / anterior) * 100)
-  if (variacao === 0) return 'igual ao mês passado'
-  return `${variacao > 0 ? '+' : ''}${variacao}% vs. mês passado`
+  if (variacao === 0) return { texto: 'igual ao mês passado', bom: null }
+  const subiu = variacao > 0
+  return {
+    texto: `${subiu ? '+' : ''}${variacao}% vs. mês passado`,
+    bom: tom === 'entrada' ? subiu : !subiu,
+  }
 }
 
 function fraseDoMes(sobrou: number, receitas: number, despesas: number) {
@@ -34,7 +48,7 @@ function fraseDoMes(sobrou: number, receitas: number, despesas: number) {
 type QuadroProps = {
   rotulo: string
   valor: number
-  detalhe: string | null
+  detalhe: ReturnType<typeof comparacao>
   tom: 'entrada' | 'saida'
 }
 
@@ -42,13 +56,15 @@ function Quadro({ rotulo, valor, detalhe, tom }: QuadroProps) {
   const escuro = useTemaEscuro()
   return (
     <View
-      className="flex-1 gap-8 rounded-lg border border-white/60 p-16 dark:border-white/10"
+      className={`flex-1 gap-8 rounded-lg border p-16 ${
+        tom === 'entrada' ? 'border-success/20 dark:border-success-dark/20' : 'border-error/20 dark:border-error-dark/20'
+      }`}
       style={[
         {
           borderCurve: 'continuous',
-          boxShadow: escuro ? '0 12px 32px rgba(10, 108, 176, 0.25)' : '0 6px 20px rgba(11, 36, 64, 0.08)',
+          boxShadow: escuro ? '0 10px 28px rgba(0, 0, 0, 0.35)' : '0 6px 20px rgba(11, 36, 64, 0.06)',
         },
-        fundoDegrade(escuro ? VIDRO_ESCURO : VIDRO_CLARO),
+        fundoDegrade(escuro ? TINGIMENTO[tom].escuro : TINGIMENTO[tom].claro),
       ]}
     >
       <View className="flex-row items-center gap-8">
@@ -64,7 +80,19 @@ function Quadro({ rotulo, valor, detalhe, tom }: QuadroProps) {
         <RotuloPequeno>{rotulo}</RotuloPequeno>
       </View>
       <ValorEmDestaque valor={valor} className="text-xl font-bold text-text-primary dark:text-text-primary-dark" />
-      {detalhe ? <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">{detalhe}</Text> : null}
+      {detalhe ? (
+        <Text
+          className={`text-xs font-semibold ${
+            detalhe.bom === null
+              ? 'text-text-secondary dark:text-text-secondary-dark'
+              : detalhe.bom
+                ? 'text-success dark:text-success-dark'
+                : 'text-error dark:text-error-dark'
+          }`}
+        >
+          {detalhe.texto}
+        </Text>
+      ) : null}
     </View>
   )
 }
@@ -85,8 +113,8 @@ export function CartaoSobrando({ sobrou, receitas, despesas, receitasMesAnterior
       </View>
 
       <View className="flex-row gap-12">
-        <Quadro rotulo="Entrou" valor={receitas} detalhe={comparacao(receitas, receitasMesAnterior)} tom="entrada" />
-        <Quadro rotulo="Saiu" valor={despesas} detalhe={comparacao(despesas, despesasMesAnterior)} tom="saida" />
+        <Quadro rotulo="Entrou" valor={receitas} detalhe={comparacao(receitas, receitasMesAnterior, 'entrada')} tom="entrada" />
+        <Quadro rotulo="Saiu" valor={despesas} detalhe={comparacao(despesas, despesasMesAnterior, 'saida')} tom="saida" />
       </View>
     </View>
   )

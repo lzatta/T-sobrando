@@ -19,7 +19,7 @@ function ItemDoMenu({ item, ativo, onPress }: { item: ItemDeNavegacao; ativo: bo
       accessibilityRole="link"
       accessibilityState={{ selected: ativo }}
       className={`flex-row items-center gap-12 rounded px-12 py-8 active:opacity-70 ${
-        ativo ? 'bg-primary-soft dark:bg-primary-soft-dark' : ''
+        ativo ? 'border-l-2 border-primary bg-primary/5 dark:border-primary-dark dark:bg-white/5' : 'border-l-2 border-transparent'
       }`}
     >
       <Icone

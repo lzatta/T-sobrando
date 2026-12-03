@@ -60,15 +60,15 @@ export function DashboardScreen() {
             {evolucao ? (
               <Link href="/(app)/evolucao" asChild>
                 <Pressable className="flex-row items-center gap-8 active:opacity-60">
-                  <View className="flex-row items-center gap-4 rounded-full bg-game-soft px-8 py-4 dark:bg-game-soft-dark">
+                  <View className="flex-row items-center gap-4 rounded-full border border-border px-8 py-4 dark:border-white/10">
                     <Icone nome="star" tamanho={14} className="text-game dark:text-game-dark" />
-                    <Text className="text-xs font-semibold text-text-primary dark:text-text-primary-dark">
+                    <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
                       Nível {evolucao.nivel}
                     </Text>
                   </View>
-                  <View className="flex-row items-center gap-4 rounded-full bg-game-soft px-8 py-4 dark:bg-game-soft-dark">
+                  <View className="flex-row items-center gap-4 rounded-full border border-border px-8 py-4 dark:border-white/10">
                     <Icone nome="flame" tamanho={14} className="text-game dark:text-game-dark" />
-                    <Text className="text-xs font-semibold text-text-primary dark:text-text-primary-dark">
+                    <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
                       {evolucao.sequenciaAtual === 1 ? '1 dia' : `${evolucao.sequenciaAtual} dias`}
                     </Text>
                   </View>
@@ -140,7 +140,7 @@ export function DashboardScreen() {
                     <Card className="gap-16">
                       {resumo.topCategorias.map((item) => (
                         <View key={item.categoriaId} className="flex-row items-center gap-12">
-                          <IconeRedondo nome={iconeDaCategoria(item.categoriaNome)} />
+                          <IconeRedondo nome={iconeDaCategoria(item.categoriaNome)} tom="neutro" />
                           <View className="flex-1 gap-4">
                             <View className="flex-row justify-between gap-8">
                               <Text className="flex-1 text-text-primary dark:text-text-primary-dark" numberOfLines={1}>
@@ -150,7 +150,7 @@ export function DashboardScreen() {
                                 {formatarMoeda(item.valorTotal)}
                               </Text>
                             </View>
-                            <BarraPercentual percentual={item.percentualDoPeriodo} />
+                            <BarraPercentual percentual={item.percentualDoPeriodo} tom="neutro" />
                             <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
                               {item.percentualDoPeriodo.toFixed(0)}% dos gastos do mês
                             </Text>

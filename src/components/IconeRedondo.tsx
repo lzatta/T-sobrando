@@ -7,6 +7,8 @@ const TONS = {
   error: { fundo: 'bg-error-soft dark:bg-error-soft-dark', cor: 'text-error dark:text-error-dark' },
   warning: { fundo: 'bg-warning-soft dark:bg-warning-soft-dark', cor: 'text-warning' },
   game: { fundo: 'bg-game-soft dark:bg-game-soft-dark', cor: 'text-game dark:text-game-dark' },
+  // sem significado financeiro: não compete com receita, despesa ou alerta
+  neutro: { fundo: 'bg-border/60 dark:bg-white/5', cor: 'text-text-secondary dark:text-text-secondary-dark' },
 } as const
 
 type IconeRedondoProps = {
