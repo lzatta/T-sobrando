@@ -57,7 +57,7 @@ export function MenuLateralFixo() {
   return (
     <View
       style={{ width: LARGURA_DO_MENU_FIXO }}
-      className="border-r border-border bg-surface dark:border-border-dark dark:bg-surface-dark"
+      className="border-r border-border bg-background dark:border-white/5 dark:bg-background-dark"
     >
       <ScrollView contentContainerClassName="grow gap-24 px-16 py-24" showsVerticalScrollIndicator={false}>
         <View className="flex-row items-center gap-8 px-8">

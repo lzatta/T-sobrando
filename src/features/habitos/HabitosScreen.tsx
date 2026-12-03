@@ -106,7 +106,7 @@ export function HabitosScreen() {
   return (
     <ScrollView
       className="flex-1 bg-background dark:bg-background-dark"
-      contentContainerClassName={telaLarga ? 'gap-24 px-32 pt-32 pb-48' : 'gap-24 px-16 pt-64 pb-48'}
+      contentContainerClassName={telaLarga ? 'w-full max-w-[1120px] self-center gap-24 px-32 pt-32 pb-48' : 'gap-24 px-16 pt-64 pb-48'}
     >
       <CabecalhoDaAba titulo="Hábitos" subtitulo="O que pesa no bolso e o que pode entrar no lugar" ajuda="habitos" />
 

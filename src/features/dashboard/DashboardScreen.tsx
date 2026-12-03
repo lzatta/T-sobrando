@@ -45,169 +45,174 @@ export function DashboardScreen() {
   }
 
   return (
-    <ScrollView
-      className="flex-1 bg-background dark:bg-background-dark"
-      contentContainerClassName={telaLarga ? 'gap-24 px-32 pt-32 pb-48' : 'gap-24 px-16 pt-64 pb-48'}
-    >
+    // o degradê fica atrás da tela inteira (largura toda); só o conteúdo é centralizado no PC
+    <View className="flex-1 bg-background dark:bg-background-dark">
       <FundoAurora />
-      <View className="flex-row items-center justify-between">
-        <View className="gap-4">
-          <Text className="text-2xl font-bold text-text-primary dark:text-text-primary-dark">Olá!</Text>
-          {evolucao ? (
-            <Link href="/(app)/evolucao" asChild>
-              <Pressable className="flex-row items-center gap-8 active:opacity-60">
-                <View className="flex-row items-center gap-4 rounded-full bg-game-soft px-8 py-4 dark:bg-game-soft-dark">
-                  <Icone nome="star" tamanho={14} className="text-game dark:text-game-dark" />
-                  <Text className="text-xs font-semibold text-text-primary dark:text-text-primary-dark">
-                    Nível {evolucao.nivel}
-                  </Text>
-                </View>
-                <View className="flex-row items-center gap-4 rounded-full bg-game-soft px-8 py-4 dark:bg-game-soft-dark">
-                  <Icone nome="flame" tamanho={14} className="text-game dark:text-game-dark" />
-                  <Text className="text-xs font-semibold text-text-primary dark:text-text-primary-dark">
-                    {evolucao.sequenciaAtual === 1 ? '1 dia' : `${evolucao.sequenciaAtual} dias`}
-                  </Text>
-                </View>
-              </Pressable>
-            </Link>
-          ) : null}
-        </View>
-        <View className={telaLarga ? '' : 'mr-[56px]'}>
-          <BotaoAjuda tela="dashboard" />
-        </View>
-      </View>
-
-      {error ? <Text className="text-error">{error}</Text> : null}
-
-      {resumo ? (
-        <>
-          <CartaoSobrando
-            sobrou={resumo.sobrouDoMes}
-            receitas={resumo.receitasDoMes}
-            despesas={resumo.despesasDoMes}
-            receitasMesAnterior={resumo.receitasMesAnterior}
-            despesasMesAnterior={resumo.despesasMesAnterior}
-          />
-          <AtalhosRapidos />
-
-          {/* no PC: coluna principal à esquerda e resumo à direita, como no Miro */}
-          <View className={telaLarga ? 'flex-row items-start gap-24' : 'gap-24'}>
-            <View className={telaLarga ? 'flex-[3] gap-24' : 'gap-24'}>
-              {resumo.avisos.length > 0 ? (
-                <Link href="/(app)/cartoes" asChild>
-                  <Pressable className="active:opacity-70">
-                    <AvisosDeVencimento avisos={resumo.avisos} />
-                  </Pressable>
-                </Link>
-              ) : null}
-
-              {insight && simulacao ? (
-                <InsightCard insight={insight} simulacao={simulacao} fracao={fracao} onChangeFracao={setFracao} />
-              ) : null}
-
-              <Link href="/(app)/patrimonio" asChild>
-                <Pressable className="active:opacity-70">
-                  <Card className="flex-row items-center gap-12">
-                    <IconeRedondo nome="wallet-outline" />
-                    <View className="flex-1 gap-4">
-                      <Text className="text-text-secondary dark:text-text-secondary-dark">Patrimônio</Text>
-                      <Text className="text-xl font-bold text-text-primary dark:text-text-primary-dark">
-                        {formatarMoeda(resumo.patrimonioTotal)}
-                      </Text>
-                      {resumo.aindaVaiSair > 0 ? (
-                        <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                          Ainda vai sair {formatarMoeda(resumo.aindaVaiSair)} em faturas e boletos
-                        </Text>
-                      ) : null}
-                    </View>
-                    <Icone
-                      nome="chevron-forward"
-                      tamanho={20}
-                      className="text-text-secondary dark:text-text-secondary-dark"
-                    />
-                  </Card>
+      <ScrollView
+        className="flex-1"
+        contentContainerClassName={
+          telaLarga ? 'w-full max-w-[1120px] self-center gap-24 px-32 pt-32 pb-48' : 'gap-24 px-16 pt-64 pb-48'
+        }
+      >
+        <View className="flex-row items-center justify-between">
+          <View className="gap-4">
+            <Text className="text-2xl font-bold text-text-primary dark:text-text-primary-dark">Olá!</Text>
+            {evolucao ? (
+              <Link href="/(app)/evolucao" asChild>
+                <Pressable className="flex-row items-center gap-8 active:opacity-60">
+                  <View className="flex-row items-center gap-4 rounded-full bg-game-soft px-8 py-4 dark:bg-game-soft-dark">
+                    <Icone nome="star" tamanho={14} className="text-game dark:text-game-dark" />
+                    <Text className="text-xs font-semibold text-text-primary dark:text-text-primary-dark">
+                      Nível {evolucao.nivel}
+                    </Text>
+                  </View>
+                  <View className="flex-row items-center gap-4 rounded-full bg-game-soft px-8 py-4 dark:bg-game-soft-dark">
+                    <Icone nome="flame" tamanho={14} className="text-game dark:text-game-dark" />
+                    <Text className="text-xs font-semibold text-text-primary dark:text-text-primary-dark">
+                      {evolucao.sequenciaAtual === 1 ? '1 dia' : `${evolucao.sequenciaAtual} dias`}
+                    </Text>
+                  </View>
                 </Pressable>
               </Link>
-            </View>
-            <View className={telaLarga ? 'flex-[2] gap-24' : 'gap-24'}>
-              {resumo.topCategorias.length > 0 ? (
-                <View className="gap-12">
-                  <TituloDaSecao>Para onde foi o dinheiro</TituloDaSecao>
-                  <Card className="gap-16">
-                    {resumo.topCategorias.map((item) => (
-                      <View key={item.categoriaId} className="flex-row items-center gap-12">
-                        <IconeRedondo nome={iconeDaCategoria(item.categoriaNome)} />
-                        <View className="flex-1 gap-4">
-                          <View className="flex-row justify-between gap-8">
-                            <Text className="flex-1 text-text-primary dark:text-text-primary-dark" numberOfLines={1}>
-                              {item.categoriaNome}
-                            </Text>
-                            <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
-                              {formatarMoeda(item.valorTotal)}
+            ) : null}
+          </View>
+          <View className={telaLarga ? '' : 'mr-[56px]'}>
+            <BotaoAjuda tela="dashboard" />
+          </View>
+        </View>
+
+        {error ? <Text className="text-error">{error}</Text> : null}
+
+        {resumo ? (
+          <>
+            <CartaoSobrando
+              sobrou={resumo.sobrouDoMes}
+              receitas={resumo.receitasDoMes}
+              despesas={resumo.despesasDoMes}
+              receitasMesAnterior={resumo.receitasMesAnterior}
+              despesasMesAnterior={resumo.despesasMesAnterior}
+            />
+            <AtalhosRapidos />
+
+            {/* no PC: coluna principal à esquerda e resumo à direita, como no Miro */}
+            <View className={telaLarga ? 'flex-row items-start gap-24' : 'gap-24'}>
+              <View className={telaLarga ? 'flex-[3] gap-24' : 'gap-24'}>
+                {resumo.avisos.length > 0 ? (
+                  <Link href="/(app)/cartoes" asChild>
+                    <Pressable className="active:opacity-70">
+                      <AvisosDeVencimento avisos={resumo.avisos} />
+                    </Pressable>
+                  </Link>
+                ) : null}
+
+                {insight && simulacao ? (
+                  <InsightCard insight={insight} simulacao={simulacao} fracao={fracao} onChangeFracao={setFracao} />
+                ) : null}
+
+                <Link href="/(app)/patrimonio" asChild>
+                  <Pressable className="active:opacity-70">
+                    <Card className="flex-row items-center gap-12">
+                      <IconeRedondo nome="wallet-outline" />
+                      <View className="flex-1 gap-4">
+                        <Text className="text-text-secondary dark:text-text-secondary-dark">Patrimônio</Text>
+                        <Text className="text-xl font-bold text-text-primary dark:text-text-primary-dark">
+                          {formatarMoeda(resumo.patrimonioTotal)}
+                        </Text>
+                        {resumo.aindaVaiSair > 0 ? (
+                          <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                            Ainda vai sair {formatarMoeda(resumo.aindaVaiSair)} em faturas e boletos
+                          </Text>
+                        ) : null}
+                      </View>
+                      <Icone
+                        nome="chevron-forward"
+                        tamanho={20}
+                        className="text-text-secondary dark:text-text-secondary-dark"
+                      />
+                    </Card>
+                  </Pressable>
+                </Link>
+              </View>
+              <View className={telaLarga ? 'flex-[2] gap-24' : 'gap-24'}>
+                {resumo.topCategorias.length > 0 ? (
+                  <View className="gap-12">
+                    <TituloDaSecao>Para onde foi o dinheiro</TituloDaSecao>
+                    <Card className="gap-16">
+                      {resumo.topCategorias.map((item) => (
+                        <View key={item.categoriaId} className="flex-row items-center gap-12">
+                          <IconeRedondo nome={iconeDaCategoria(item.categoriaNome)} />
+                          <View className="flex-1 gap-4">
+                            <View className="flex-row justify-between gap-8">
+                              <Text className="flex-1 text-text-primary dark:text-text-primary-dark" numberOfLines={1}>
+                                {item.categoriaNome}
+                              </Text>
+                              <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
+                                {formatarMoeda(item.valorTotal)}
+                              </Text>
+                            </View>
+                            <BarraPercentual percentual={item.percentualDoPeriodo} />
+                            <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                              {item.percentualDoPeriodo.toFixed(0)}% dos gastos do mês
                             </Text>
                           </View>
-                          <BarraPercentual percentual={item.percentualDoPeriodo} />
-                          <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                            {item.percentualDoPeriodo.toFixed(0)}% dos gastos do mês
-                          </Text>
                         </View>
-                      </View>
-                    ))}
-                  </Card>
-                </View>
-              ) : null}
+                      ))}
+                    </Card>
+                  </View>
+                ) : null}
 
-              {resumo.topMovimentacoes.tudo.length > 0 ? (
-                <View className="gap-12">
-                  <TituloDaSecao>Maiores movimentações</TituloDaSecao>
-                  <SegmentedToggle
-                    opcoes={[
-                      { value: 'tudo', label: 'Tudo' },
-                      { value: 'receita', label: 'Receitas' },
-                      { value: 'despesa', label: 'Despesas' },
-                    ]}
-                    valor={tipoDoTop}
-                    onChange={setTipoDoTop}
-                  />
-                  <Card className="gap-16">
-                    {resumo.topMovimentacoes[tipoDoTop].length === 0 ? (
-                      <Text className="text-center text-text-secondary dark:text-text-secondary-dark">
-                        {tipoDoTop === 'receita' ? 'Nenhuma receita neste mês.' : 'Nenhuma despesa neste mês.'}
-                      </Text>
-                    ) : null}
-                    {resumo.topMovimentacoes[tipoDoTop].map((item) => {
-                      const receita = item.tipo === 'receita'
-                      return (
-                        <View key={item.id} className="flex-row items-center gap-12">
-                          <IconeRedondo
-                            nome={iconeDaCategoria(item.categoriaNome)}
-                            tom={receita ? 'primary' : 'error'}
-                          />
-                          <Text className="flex-1 text-text-primary dark:text-text-primary-dark" numberOfLines={1}>
-                            {item.descricao}
-                          </Text>
-                          <Text
-                            className={`font-semibold ${receita ? 'text-success dark:text-success-dark' : 'text-error dark:text-error-dark'}`}
-                          >
-                            {receita ? '+' : '−'} {formatarMoeda(item.valor)}
-                          </Text>
-                        </View>
-                      )
-                    })}
-                  </Card>
-                </View>
-              ) : null}
+                {resumo.topMovimentacoes.tudo.length > 0 ? (
+                  <View className="gap-12">
+                    <TituloDaSecao>Maiores movimentações</TituloDaSecao>
+                    <SegmentedToggle
+                      opcoes={[
+                        { value: 'tudo', label: 'Tudo' },
+                        { value: 'receita', label: 'Receitas' },
+                        { value: 'despesa', label: 'Despesas' },
+                      ]}
+                      valor={tipoDoTop}
+                      onChange={setTipoDoTop}
+                    />
+                    <Card className="gap-16">
+                      {resumo.topMovimentacoes[tipoDoTop].length === 0 ? (
+                        <Text className="text-center text-text-secondary dark:text-text-secondary-dark">
+                          {tipoDoTop === 'receita' ? 'Nenhuma receita neste mês.' : 'Nenhuma despesa neste mês.'}
+                        </Text>
+                      ) : null}
+                      {resumo.topMovimentacoes[tipoDoTop].map((item) => {
+                        const receita = item.tipo === 'receita'
+                        return (
+                          <View key={item.id} className="flex-row items-center gap-12">
+                            <IconeRedondo
+                              nome={iconeDaCategoria(item.categoriaNome)}
+                              tom={receita ? 'primary' : 'error'}
+                            />
+                            <Text className="flex-1 text-text-primary dark:text-text-primary-dark" numberOfLines={1}>
+                              {item.descricao}
+                            </Text>
+                            <Text
+                              className={`font-semibold ${receita ? 'text-success dark:text-success-dark' : 'text-error dark:text-error-dark'}`}
+                            >
+                              {receita ? '+' : '−'} {formatarMoeda(item.valor)}
+                            </Text>
+                          </View>
+                        )
+                      })}
+                    </Card>
+                  </View>
+                ) : null}
+              </View>
             </View>
-          </View>
 
-          <Link href="/(app)/transacoes" asChild>
-            <Pressable className="flex-row items-center justify-center gap-8 py-8 active:opacity-60">
-              <Text className="font-semibold text-primary dark:text-primary-dark">Ver todas as transações</Text>
-              <Icone nome="arrow-forward" tamanho={18} className="text-primary dark:text-primary-dark" />
-            </Pressable>
-          </Link>
-        </>
-      ) : null}
-    </ScrollView>
+            <Link href="/(app)/transacoes" asChild>
+              <Pressable className="flex-row items-center justify-center gap-8 py-8 active:opacity-60">
+                <Text className="font-semibold text-primary dark:text-primary-dark">Ver todas as transações</Text>
+                <Icone nome="arrow-forward" tamanho={18} className="text-primary dark:text-primary-dark" />
+              </Pressable>
+            </Link>
+          </>
+        ) : null}
+      </ScrollView>
+    </View>
   )
 }

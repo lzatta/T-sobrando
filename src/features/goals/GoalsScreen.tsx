@@ -85,7 +85,7 @@ export function GoalsScreen() {
     <>
       <ScrollView
         className="flex-1 bg-background dark:bg-background-dark"
-        contentContainerClassName={telaLarga ? 'gap-16 px-32 pt-32 pb-48' : 'gap-16 px-16 pt-64 pb-48'}
+        contentContainerClassName={telaLarga ? 'w-full max-w-[1120px] self-center gap-16 px-32 pt-32 pb-48' : 'gap-16 px-16 pt-64 pb-48'}
       >
         <View className="gap-16">
           <CabecalhoDaAba titulo="Metas" subtitulo="O motivo para o dinheiro sobrar" ajuda="metas" />

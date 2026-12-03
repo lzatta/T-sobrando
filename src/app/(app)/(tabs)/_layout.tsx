@@ -6,7 +6,7 @@ import { BotaoMenuFlutuante } from '../../../components/BotaoMenuFlutuante'
 import { BotaoTabCentral } from '../../../components/BotaoTabCentral'
 import type { NomeIcone } from '../../../components/Icone'
 import { MenuLateral } from '../../../components/MenuLateral'
-import { LARGURA_MAXIMA_DO_CONTEUDO, useTelaLarga } from '../../../hooks/useTelaLarga'
+import { useTelaLarga } from '../../../hooks/useTelaLarga'
 import { useTemaEscuro } from '../../../hooks/useTemaEscuro'
 import { MenuLateralProvider } from '../../../stores/MenuLateralContext'
 
@@ -39,9 +39,7 @@ export default function TabsLayout() {
           tabBarStyle: telaLarga
             ? { display: 'none' }
             : { backgroundColor: cores.fundo, borderTopColor: cores.borda },
-          sceneStyle: telaLarga
-            ? { width: '100%', maxWidth: LARGURA_MAXIMA_DO_CONTEUDO, alignSelf: 'center', backgroundColor: 'transparent' }
-            : undefined,
+          sceneStyle: { backgroundColor: 'transparent' },
         }}
       >
         <Tabs.Screen name="index" options={{ title: 'Início', tabBarIcon: iconeDaAba('home', 'home-outline') }} />
