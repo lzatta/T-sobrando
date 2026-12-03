@@ -26,7 +26,7 @@ export type Insight = {
   meta: { nome: string; falta: number; percentualDoQueFaltaPorMes: number } | null
 }
 
-export type FracaoTroca = '0.25' | '0.5' | '1'
+export type FracaoTroca = '0.1' | '0.25' | '0.5'
 
 export type Simulacao = {
   economiaMensal: number

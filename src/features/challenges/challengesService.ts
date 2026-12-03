@@ -2,7 +2,7 @@ import { supabase } from '../../services/supabase'
 import type { Checkin, Desafio, OrigemDesafio, TipoCheckin } from './types'
 import { paraDataISO } from '../../utils/data'
 
-const CAMPOS_DESAFIO = 'id, titulo, descricao, status, origem, habito_par_id, ultimo_marco_perguntado, gerado_em, concluido_em'
+const CAMPOS_DESAFIO = 'id, titulo, descricao, status, origem, habito_par_id, categoria_id, ultimo_marco_perguntado, gerado_em, concluido_em'
 const CAMPOS_CHECKIN = 'id, challenge_id, data, tipo, descricao'
 
 export async function getDesafioAtivo(userId: string) {
@@ -77,6 +77,7 @@ export async function gerarDesafio(userId: string) {
     .insert({
       user_id: userId,
       habito_par_id: par.id,
+      categoria_id: par.categoria_id,
       titulo: `Troque: ${habitoRuim.nome} → ${habitoSubstituto.nome}`,
       descricao: habitoSubstituto.beneficio_vida,
       origem,
@@ -85,12 +86,6 @@ export async function gerarDesafio(userId: string) {
     .single()
   if (erroInsert) throw erroInsert
   return desafio as Desafio
-}
-
-export async function getCategoriaIdDoParHabito(habitoParId: string) {
-  const { data, error } = await supabase.from('habit_pairs').select('categoria_id').eq('id', habitoParId).maybeSingle()
-  if (error) throw error
-  return (data?.categoria_id as string | null) ?? null
 }
 
 // datas (só a data, sem hora) com pelo menos um gasto de despesa na categoria

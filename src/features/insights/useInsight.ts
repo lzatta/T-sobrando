@@ -8,7 +8,7 @@ import type { FracaoTroca, Insight } from './types'
 export function useInsight() {
   const { session } = useSession()
   const [insight, setInsight] = useState<Insight | null>(null)
-  const [fracao, setFracao] = useState<FracaoTroca>('0.5')
+  const [fracao, setFracao] = useState<FracaoTroca>('0.25')
 
   useFocusEffect(
     useCallback(() => {

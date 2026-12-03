@@ -127,3 +127,13 @@ Padrão recorrente, não é bug: o ambiente onde o Claude Code roda não tem ace
 **Causa raiz:** `gerarDesafio` sempre pegava o par de hábito de maior prioridade (`order prioridade limit 1`), sem olhar quais pares já tinham um desafio consolidado. O status `consolidado` foi criado na Fase 1, mas a seleção do próximo desafio não foi atualizada junto.
 
 **Lição:** ao criar um status novo que significa "isso terminou", procurar todo lugar que escolhe o "próximo" item e conferir se ele respeita o status novo. Testar o ciclo completo (gerar, consolidar, gerar de novo) e não só cada passo isolado. Para testar ciclos longos sem esperar dias, ajustar `gerado_em` da conta de teste direto no banco.
+
+---
+
+## "Recalcular perfil" deixava o desafio financeiro ativo cego
+
+**Sintoma:** depois de "Recalcular perfil", o desafio financeiro ativo passava a mostrar "Nenhum gasto nessa categoria hoje" para sempre, mesmo com gasto lançado. Nenhum erro aparecia.
+
+**Causa raiz:** o desafio lia a categoria pelo `habit_pair` (`habito_par_id`). O recálculo apaga e recria os pares, o `on delete set null` zerava o vínculo e o hook tratava "sem categoria" como "sem gasto". Junto apareceu um segundo erro: ao gerar um desafio, a tela assumia "sem gasto hoje" em vez de consultar, então quem já tinha gastado no dia via a informação errada até sair e voltar.
+
+**Lição:** um registro que precisa continuar funcionando depois que a fonte dele é regenerada tem que guardar os dados de que depende (aqui, `challenges.categoria_id`), em vez de lê-los por uma referência que pode sumir. E depois de criar um registro, recarregar o estado do banco em vez de montar um estado "presumido" na tela.

@@ -51,8 +51,8 @@ export function calcularInsight(dados: DadosInsight, hoje: Date = new Date()): I
   }
 }
 
-// recomendação simples: quanto sobra por mês trocando parte das vezes do
-// hábito pelo substituto, e em quantos meses isso sozinho fecha a meta
+// recomendação simples: quanto sobra por mês gastando uma fração menor na
+// categoria do hábito, e em quantos meses isso sozinho fecha a meta
 export function simularTroca(insight: Insight, fracao: FracaoTroca): Simulacao {
   const economiaMensal = insight.mediaMensal * Number(fracao)
   const mesesParaMeta = insight.meta ? Math.ceil(insight.meta.falta / economiaMensal) : null

@@ -14,7 +14,6 @@ import {
   atualizarMarcoPerguntado,
   descartarDesafio,
   gerarDesafio,
-  getCategoriaIdDoParHabito,
   getCheckins,
   getDatasComGastoNaCategoria,
   getDesafioAtivo,
@@ -54,9 +53,8 @@ export function useDesafios() {
       setHistoricoConsolidados(consolidados)
       setTemParesDisponiveis(pares.length > 0)
 
-      if (ativo?.origem === 'financeira' && ativo.habito_par_id) {
-        const categoriaId = await getCategoriaIdDoParHabito(ativo.habito_par_id)
-        const datas = categoriaId ? await getDatasComGastoNaCategoria(session.user.id, categoriaId, ativo.gerado_em) : []
+      if (ativo?.origem === 'financeira' && ativo.categoria_id) {
+        const datas = await getDatasComGastoNaCategoria(session.user.id, ativo.categoria_id, ativo.gerado_em)
         const hoje = new Date()
         const hojeISO = paraDataISO(hoje)
         setCheckins(calcularCheckinsFinanceiros(ativo.id, datas, ativo.gerado_em, hoje))
@@ -86,10 +84,8 @@ export function useDesafios() {
     setIsGerando(true)
     setError(null)
     try {
-      const desafio = await gerarDesafio(session.user.id)
-      setDesafioAtivo(desafio)
-      setCheckins([])
-      setGastoHojeNaCategoria(false)
+      await gerarDesafio(session.user.id)
+      await carregar()
     } catch (err) {
       console.error('[useDesafios] falha ao gerar desafio:', err)
       setError('Não foi possível gerar um desafio agora.')

@@ -5,15 +5,15 @@ import { formatarMoeda } from '../../../utils/moeda'
 import type { FracaoTroca, Insight, Simulacao } from '../types'
 
 const OPCOES_TROCA: { value: FracaoTroca; label: string }[] = [
-  { value: '0.25', label: '1 em 4' },
-  { value: '0.5', label: 'Metade' },
-  { value: '1', label: 'Todas' },
+  { value: '0.1', label: '−10%' },
+  { value: '0.25', label: '−25%' },
+  { value: '0.5', label: '−50%' },
 ]
 
 const DESCRICAO_TROCA: Record<FracaoTroca, string> = {
-  '0.25': 'uma em cada quatro vezes',
-  '0.5': 'metade das vezes',
-  '1': 'todas as vezes',
+  '0.1': '10% menos',
+  '0.25': '25% menos',
+  '0.5': 'metade',
 }
 
 function fraseDaMeta(insight: Insight) {
@@ -27,7 +27,7 @@ function fraseDaMeta(insight: Insight) {
 }
 
 function fraseDaSimulacao(insight: Insight, simulacao: Simulacao, fracao: FracaoTroca) {
-  const sobra = `Trocando ${DESCRICAO_TROCA[fracao]}, sobram ${formatarMoeda(simulacao.economiaMensal)} por mês.`
+  const sobra = `Gastando ${DESCRICAO_TROCA[fracao]} com ${insight.categoriaNome}, sobram ${formatarMoeda(simulacao.economiaMensal)} por mês.`
   if (!insight.meta || simulacao.mesesParaMeta === null) {
     return `${sobra} Em um ano, são ${formatarMoeda(simulacao.economiaMensal * 12)}.`
   }
@@ -55,7 +55,7 @@ export function InsightCard({ insight, simulacao, fracao, onChangeFracao }: Insi
 
       <View className="gap-8">
         <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
-          Que tal trocar algumas dessas vezes por {insight.substitutoNome}?
+          E se você colocasse em prática &quot;{insight.substitutoNome}&quot;?
         </Text>
         <SegmentedToggle opcoes={OPCOES_TROCA} valor={fracao} onChange={onChangeFracao} />
         <Text className="text-text-primary dark:text-text-primary-dark">

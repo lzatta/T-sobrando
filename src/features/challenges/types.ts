@@ -8,6 +8,7 @@ export type Desafio = {
   status: StatusDesafio
   origem: OrigemDesafio
   habito_par_id: string | null
+  categoria_id: string | null
   ultimo_marco_perguntado: number | null
   gerado_em: string
   concluido_em: string | null
