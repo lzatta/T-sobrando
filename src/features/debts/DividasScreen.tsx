@@ -3,6 +3,7 @@ import { Alert, Pressable, ScrollView, Text, View } from 'react-native'
 import { BarraPercentual } from '../../components/BarraPercentual'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
+import { Grade } from '../../components/Grade'
 import { Icone } from '../../components/Icone'
 import { IconeRedondo } from '../../components/IconeRedondo'
 import { INSTITUICOES } from '../../constants/instituicoes'
@@ -29,16 +30,23 @@ export function DividasScreen() {
       `A parcela de ${formatarMoeda(divida.valor_parcela)} de "${divida.nome}" sai do seu saldo hoje e entra nas transações. Confirma?`,
       [
         { text: 'Cancelar', style: 'cancel' },
-        { text: 'Paguei', onPress: () => pagar(divida.id).catch((err) => console.error('[DividasScreen] pagar:', err)) },
+        {
+          text: 'Paguei',
+          onPress: () => pagar(divida.id).catch((err) => console.error('[DividasScreen] pagar:', err)),
+        },
       ]
     )
   }
 
   function pedirExclusao(divida: Divida) {
-    Alert.alert('Excluir dívida', `Quer tirar "${divida.nome}" do app? As parcelas já lançadas continuam nas transações.`, [
-      { text: 'Cancelar', style: 'cancel' },
-      { text: 'Excluir', style: 'destructive', onPress: () => remover(divida.id) },
-    ])
+    Alert.alert(
+      'Excluir dívida',
+      `Quer tirar "${divida.nome}" do app? As parcelas já lançadas continuam nas transações.`,
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        { text: 'Excluir', style: 'destructive', onPress: () => remover(divida.id) },
+      ]
+    )
   }
 
   async function salvar(...args: Parameters<typeof adicionar>) {
@@ -63,71 +71,88 @@ export function DividasScreen() {
           <IconeRedondo nome="trending-down" tom="error" tamanho="lg" />
           <View className="flex-1 gap-4">
             <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">Falta pagar no total</Text>
-            <Text className="text-2xl font-bold text-text-primary dark:text-text-primary-dark">{formatarMoeda(totalQueFalta)}</Text>
-            <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">Esse valor já é descontado do seu patrimônio.</Text>
+            <Text className="text-2xl font-bold text-text-primary dark:text-text-primary-dark">
+              {formatarMoeda(totalQueFalta)}
+            </Text>
+            <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
+              Esse valor já é descontado do seu patrimônio.
+            </Text>
           </View>
         </Card>
       ) : null}
 
-      {emAberto.map((divida) => {
-        const resumo = resumirDivida(divida)
-        const tipo = TIPOS_DIVIDA.find((item) => item.value === divida.tipo)
-        return (
-          <Card key={divida.id} className="gap-12">
-            <View className="flex-row items-center gap-12">
-              <IconeRedondo nome={tipo?.icone ?? 'document-text-outline'} />
-              <View className="flex-1 gap-4">
-                <Text className="font-bold text-text-primary dark:text-text-primary-dark">{divida.nome}</Text>
-                <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                  {tipo?.label} · {nomeDoBanco(divida.instituicao)}
-                </Text>
-              </View>
-              <Pressable
-                onPress={() => pedirExclusao(divida)}
-                hitSlop={8}
-                accessibilityRole="button"
-                accessibilityLabel="Excluir dívida"
-                className="active:opacity-60"
-              >
-                <Icone nome="trash-outline" tamanho={18} className="text-text-secondary dark:text-text-secondary-dark" />
-              </Pressable>
-            </View>
-
-            <BarraPercentual percentual={resumo.percentualPago} />
-            <Text className="text-sm text-text-secondary dark:text-text-secondary-dark">
-              {divida.parcelas_pagas} de {divida.total_parcelas} parcelas pagas · faltam {formatarMoeda(resumo.valorQueFalta)}
-            </Text>
-
-            <View className="flex-row gap-12">
-              <View className="flex-1 rounded bg-background p-12 dark:bg-background-dark">
-                <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">Próxima parcela</Text>
-                <Text className="font-bold text-text-primary dark:text-text-primary-dark">{formatarMoeda(divida.valor_parcela)}</Text>
-                {resumo.proximoVencimento ? (
+      <Grade colunas={2}>
+        {emAberto.map((divida) => {
+          const resumo = resumirDivida(divida)
+          const tipo = TIPOS_DIVIDA.find((item) => item.value === divida.tipo)
+          return (
+            <Card key={divida.id} className="gap-12">
+              <View className="flex-row items-center gap-12">
+                <IconeRedondo nome={tipo?.icone ?? 'document-text-outline'} />
+                <View className="flex-1 gap-4">
+                  <Text className="font-bold text-text-primary dark:text-text-primary-dark">{divida.nome}</Text>
                   <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                    vence {formatarDataISO(resumo.proximoVencimento)}
+                    {tipo?.label} · {nomeDoBanco(divida.instituicao)}
                   </Text>
-                ) : null}
+                </View>
+                <Pressable
+                  onPress={() => pedirExclusao(divida)}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  accessibilityLabel="Excluir dívida"
+                  className="active:opacity-60"
+                >
+                  <Icone
+                    nome="trash-outline"
+                    tamanho={18}
+                    className="text-text-secondary dark:text-text-secondary-dark"
+                  />
+                </Pressable>
               </View>
-              <View className="flex-1 rounded bg-background p-12 dark:bg-background-dark">
-                <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">Quitação</Text>
-                <Text className="font-bold text-text-primary dark:text-text-primary-dark">{mesEAno(resumo.quitaEm)}</Text>
-                <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                  {resumo.parcelasQueFaltam === 1 ? 'falta 1 parcela' : `faltam ${resumo.parcelasQueFaltam} parcelas`}
-                </Text>
+
+              <BarraPercentual percentual={resumo.percentualPago} />
+              <Text className="text-sm text-text-secondary dark:text-text-secondary-dark">
+                {divida.parcelas_pagas} de {divida.total_parcelas} parcelas pagas · faltam{' '}
+                {formatarMoeda(resumo.valorQueFalta)}
+              </Text>
+
+              <View className="flex-row gap-12">
+                <View className="flex-1 rounded bg-background p-12 dark:bg-background-dark">
+                  <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">Próxima parcela</Text>
+                  <Text className="font-bold text-text-primary dark:text-text-primary-dark">
+                    {formatarMoeda(divida.valor_parcela)}
+                  </Text>
+                  {resumo.proximoVencimento ? (
+                    <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                      vence {formatarDataISO(resumo.proximoVencimento)}
+                    </Text>
+                  ) : null}
+                </View>
+                <View className="flex-1 rounded bg-background p-12 dark:bg-background-dark">
+                  <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">Quitação</Text>
+                  <Text className="font-bold text-text-primary dark:text-text-primary-dark">
+                    {mesEAno(resumo.quitaEm)}
+                  </Text>
+                  <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                    {resumo.parcelasQueFaltam === 1 ? 'falta 1 parcela' : `faltam ${resumo.parcelasQueFaltam} parcelas`}
+                  </Text>
+                </View>
               </View>
-            </View>
 
-            {simulando === divida.id ? <SimuladorQuitacao divida={divida} parcelasQueFaltam={resumo.parcelasQueFaltam} /> : null}
+              {simulando === divida.id ? (
+                <SimuladorQuitacao divida={divida} parcelasQueFaltam={resumo.parcelasQueFaltam} />
+              ) : null}
 
-            <Button label="Paguei a parcela" onPress={() => pedirPagamento(divida)} />
-            <Button
-              label={simulando === divida.id ? 'Fechar simulação' : 'Simular quitação'}
-              variant="secondary"
-              onPress={() => setSimulando(simulando === divida.id ? null : divida.id)}
-            />
-          </Card>
-        )
-      })}
+              <Button label="Paguei a parcela" onPress={() => pedirPagamento(divida)} />
+              <Button
+                label={simulando === divida.id ? 'Fechar simulação' : 'Simular quitação'}
+                variant="secondary"
+                onPress={() => setSimulando(simulando === divida.id ? null : divida.id)}
+              />
+            </Card>
+          )
+        })}
+      </Grade>
 
       {dividas.length === 0 && !mostrarForm ? (
         <Card className="items-center gap-12 py-24">
@@ -166,7 +191,11 @@ export function DividasScreen() {
                 accessibilityLabel="Excluir dívida"
                 className="active:opacity-60"
               >
-                <Icone nome="trash-outline" tamanho={18} className="text-text-secondary dark:text-text-secondary-dark" />
+                <Icone
+                  nome="trash-outline"
+                  tamanho={18}
+                  className="text-text-secondary dark:text-text-secondary-dark"
+                />
               </Pressable>
             </Card>
           ))}

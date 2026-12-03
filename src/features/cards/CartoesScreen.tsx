@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
+import { Grade } from '../../components/Grade'
 import { Icone } from '../../components/Icone'
 import { IconeRedondo } from '../../components/IconeRedondo'
 import { mesEAno } from '../../utils/data'
@@ -45,7 +46,10 @@ export function CartoesScreen() {
   async function excluirCartao(cartao: Cartao) {
     const resultado = await removerCartao(cartao.id)
     if (!resultado.excluido) {
-      Alert.alert('Cartão com compras', 'Esse cartão tem compras registradas. Exclua as compras antes de excluir o cartão.')
+      Alert.alert(
+        'Cartão com compras',
+        'Esse cartão tem compras registradas. Exclua as compras antes de excluir o cartão.'
+      )
     }
   }
 
@@ -75,61 +79,72 @@ export function CartoesScreen() {
       <View className="gap-12">
         <Titulo>Faturas</Titulo>
         {proximasFaturas.length === 0 ? <TextoSecundario>Nenhuma fatura em aberto.</TextoSecundario> : null}
-        {proximasFaturas.map((fatura) => (
-          <Card key={`${fatura.cartao.id}:${fatura.vencimento}`} className="flex-row items-center gap-12">
-            <IconeRedondo nome="card" />
-            <View className="flex-1 gap-4">
-              <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                {fatura.cartao.nome} · fatura de {mesEAno(fatura.vencimento)}
-              </Text>
-              <Text className="text-lg font-bold text-text-primary dark:text-text-primary-dark">
-                {formatarMoeda(fatura.total)}
-              </Text>
-              <TextoSecundario>Vence em {formatarDataISO(fatura.vencimento)}</TextoSecundario>
-            </View>
-            <Button label="Paguei" variant="secondary" onPress={() => pedirPagamento(fatura)} />
-          </Card>
-        ))}
+        <Grade colunas={2}>
+          {proximasFaturas.map((fatura) => (
+            <Card key={`${fatura.cartao.id}:${fatura.vencimento}`} className="flex-row items-center gap-12">
+              <IconeRedondo nome="card" />
+              <View className="flex-1 gap-4">
+                <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                  {fatura.cartao.nome} · fatura de {mesEAno(fatura.vencimento)}
+                </Text>
+                <Text className="text-lg font-bold text-text-primary dark:text-text-primary-dark">
+                  {formatarMoeda(fatura.total)}
+                </Text>
+                <TextoSecundario>Vence em {formatarDataISO(fatura.vencimento)}</TextoSecundario>
+              </View>
+              <Button label="Paguei" variant="secondary" onPress={() => pedirPagamento(fatura)} />
+            </Card>
+          ))}
+        </Grade>
       </View>
 
       {painel.boletos.length > 0 ? (
         <View className="gap-12">
           <Titulo>Boletos nos próximos 60 dias</Titulo>
-          {painel.boletos.map((boleto) => (
-            <Card key={boleto.id} className="flex-row items-center gap-12">
-              <IconeRedondo nome="barcode-outline" tom="warning" />
-              <View className="flex-1 gap-4">
-                <Text className="font-semibold text-text-primary dark:text-text-primary-dark">{boleto.descricao}</Text>
-                <TextoSecundario>
-                  Vence em {formatarDataISO(boleto.vencimento)}
-                  {boleto.total_parcelas ? ` · parcela ${boleto.parcela} de ${boleto.total_parcelas}` : ''}
-                </TextoSecundario>
-              </View>
-              <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
-                {formatarMoeda(boleto.valor)}
-              </Text>
-            </Card>
-          ))}
+          <Grade colunas={2}>
+            {painel.boletos.map((boleto) => (
+              <Card key={boleto.id} className="flex-row items-center gap-12">
+                <IconeRedondo nome="barcode-outline" tom="warning" />
+                <View className="flex-1 gap-4">
+                  <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
+                    {boleto.descricao}
+                  </Text>
+                  <TextoSecundario>
+                    Vence em {formatarDataISO(boleto.vencimento)}
+                    {boleto.total_parcelas ? ` · parcela ${boleto.parcela} de ${boleto.total_parcelas}` : ''}
+                  </TextoSecundario>
+                </View>
+                <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
+                  {formatarMoeda(boleto.valor)}
+                </Text>
+              </Card>
+            ))}
+          </Grade>
         </View>
       ) : null}
 
       {painel.comprasEmAberto.length > 0 ? (
         <View className="gap-12">
           <Titulo>Compras parceladas</Titulo>
-          {painel.comprasEmAberto.map((compra) => (
-            <Card key={compra.compraId} className="flex-row items-center gap-12">
-              <IconeRedondo nome="layers-outline" />
-              <View className="flex-1 gap-4">
-                <Text className="font-semibold text-text-primary dark:text-text-primary-dark">{compra.descricao}</Text>
-                <TextoSecundario>
-                  {compra.parcelasQueFaltam === 1 ? 'Falta' : 'Faltam'} {compra.parcelasQueFaltam} de {compra.totalParcelas} parcelas
-                </TextoSecundario>
-              </View>
-              <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
-                {formatarMoeda(compra.valorQueFalta)}
-              </Text>
-            </Card>
-          ))}
+          <Grade colunas={2}>
+            {painel.comprasEmAberto.map((compra) => (
+              <Card key={compra.compraId} className="flex-row items-center gap-12">
+                <IconeRedondo nome="layers-outline" />
+                <View className="flex-1 gap-4">
+                  <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
+                    {compra.descricao}
+                  </Text>
+                  <TextoSecundario>
+                    {compra.parcelasQueFaltam === 1 ? 'Falta' : 'Faltam'} {compra.parcelasQueFaltam} de{' '}
+                    {compra.totalParcelas} parcelas
+                  </TextoSecundario>
+                </View>
+                <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
+                  {formatarMoeda(compra.valorQueFalta)}
+                </Text>
+              </Card>
+            ))}
+          </Grade>
         </View>
       ) : null}
 
@@ -143,26 +158,32 @@ export function CartoesScreen() {
             compra.
           </TextoSecundario>
         ) : null}
-        {cartoes.map((cartao) => (
-          <Card key={cartao.id} className="flex-row items-center gap-12">
-            <IconeRedondo nome="card-outline" />
-            <View className="flex-1 gap-4">
-              <Text className="font-semibold text-text-primary dark:text-text-primary-dark">{cartao.nome}</Text>
-              <TextoSecundario>
-                Fecha dia {cartao.dia_fechamento}, vence dia {cartao.dia_vencimento}
-              </TextoSecundario>
-            </View>
-            <Pressable
-              onPress={() => pedirExclusao(cartao)}
-              hitSlop={8}
-              accessibilityRole="button"
-              accessibilityLabel="Excluir cartão"
-              className="active:opacity-60"
-            >
-              <Icone nome="trash-outline" tamanho={18} className="text-text-secondary dark:text-text-secondary-dark" />
-            </Pressable>
-          </Card>
-        ))}
+        <Grade colunas={2}>
+          {cartoes.map((cartao) => (
+            <Card key={cartao.id} className="flex-row items-center gap-12">
+              <IconeRedondo nome="card-outline" />
+              <View className="flex-1 gap-4">
+                <Text className="font-semibold text-text-primary dark:text-text-primary-dark">{cartao.nome}</Text>
+                <TextoSecundario>
+                  Fecha dia {cartao.dia_fechamento}, vence dia {cartao.dia_vencimento}
+                </TextoSecundario>
+              </View>
+              <Pressable
+                onPress={() => pedirExclusao(cartao)}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel="Excluir cartão"
+                className="active:opacity-60"
+              >
+                <Icone
+                  nome="trash-outline"
+                  tamanho={18}
+                  className="text-text-secondary dark:text-text-secondary-dark"
+                />
+              </Pressable>
+            </Card>
+          ))}
+        </Grade>
         {mostrarForm ? (
           <Card>
             <FormCartao onSalvar={salvarCartao} onCancelar={() => setMostrarForm(false)} />

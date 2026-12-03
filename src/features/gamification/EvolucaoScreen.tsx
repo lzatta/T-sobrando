@@ -5,6 +5,7 @@ import { Card } from '../../components/Card'
 import { Icone, type NomeIcone } from '../../components/Icone'
 import { IconeRedondo } from '../../components/IconeRedondo'
 import { DEGRADE_DO_JOGO, fundoDegrade } from '../../utils/degrade'
+import { useTelaLarga } from '../../hooks/useTelaLarga'
 import { useEvolucao } from './useEvolucao'
 
 const ICONES_CONQUISTA: Record<string, NomeIcone> = {
@@ -24,6 +25,7 @@ function dias(quantidade: number) {
 
 export function EvolucaoScreen() {
   const { evolucao, error, carregar } = useEvolucao()
+  const telaLarga = useTelaLarga()
   useFocusEffect(
     useCallback(() => {
       carregar()
@@ -58,7 +60,8 @@ export function EvolucaoScreen() {
           <View className="h-8 rounded-full bg-surface" style={{ width: `${Math.min(progresso, 100)}%` }} />
         </View>
         <Text className="text-surface/90">
-          {evolucao.xp} XP · faltam {evolucao.xpParaProximoNivel - evolucao.xpDoNivelAtual} para o nível {evolucao.nivel + 1}
+          {evolucao.xp} XP · faltam {evolucao.xpParaProximoNivel - evolucao.xpDoNivelAtual} para o nível{' '}
+          {evolucao.nivel + 1}
         </Text>
       </View>
 
@@ -83,14 +86,16 @@ export function EvolucaoScreen() {
           {evolucao.conquistas.map((conquista) => (
             <Card
               key={conquista.id}
-              className={`w-[47%] grow items-center gap-8 ${conquista.desbloqueada ? '' : 'opacity-40'}`}
+              className={`${telaLarga ? 'w-[23%]' : 'w-[47%]'} grow items-center gap-8 ${conquista.desbloqueada ? '' : 'opacity-40'}`}
             >
               <IconeRedondo
                 nome={conquista.desbloqueada ? (ICONES_CONQUISTA[conquista.id] ?? 'ribbon') : 'lock-closed'}
                 tom={conquista.desbloqueada ? 'game' : 'primary'}
                 tamanho="lg"
               />
-              <Text className="text-center font-bold text-text-primary dark:text-text-primary-dark">{conquista.nome}</Text>
+              <Text className="text-center font-bold text-text-primary dark:text-text-primary-dark">
+                {conquista.nome}
+              </Text>
               <Text className="text-center text-xs text-text-secondary dark:text-text-secondary-dark">
                 {conquista.descricao}
               </Text>
@@ -106,7 +111,9 @@ export function EvolucaoScreen() {
             <View key={fonte.descricao} className="flex-row items-center justify-between gap-12">
               <View className="flex-1">
                 <Text className="text-text-primary dark:text-text-primary-dark">{fonte.descricao}</Text>
-                <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">{fonte.xpPorVez} XP cada</Text>
+                <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                  {fonte.xpPorVez} XP cada
+                </Text>
               </View>
               <Text className="font-bold text-game dark:text-game-dark">{fonte.xpPorVez * fonte.vezes} XP</Text>
             </View>

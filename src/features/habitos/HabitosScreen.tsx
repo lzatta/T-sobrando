@@ -4,10 +4,12 @@ import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from 'rea
 import { Button } from '../../components/Button'
 import { CabecalhoDaAba } from '../../components/CabecalhoDaAba'
 import { Card } from '../../components/Card'
+import { Grade } from '../../components/Grade'
 import { Icone, type NomeIcone } from '../../components/Icone'
 import { IconeRedondo } from '../../components/IconeRedondo'
 import { iconeDaCategoria } from '../../constants/iconesCategorias'
 import { formatarMoeda } from '../../utils/moeda'
+import { useTelaLarga } from '../../hooks/useTelaLarga'
 import { useHabitos } from './useHabitos'
 
 const DURACAO_CONFIRMACAO_MS = 6000
@@ -25,7 +27,17 @@ function Detalhe({ rotulo, texto }: { rotulo: string; texto: string }) {
   )
 }
 
-function BotaoSeta({ icone, desativado, onPress, rotulo }: { icone: NomeIcone; desativado: boolean; onPress: () => void; rotulo: string }) {
+function BotaoSeta({
+  icone,
+  desativado,
+  onPress,
+  rotulo,
+}: {
+  icone: NomeIcone
+  desativado: boolean
+  onPress: () => void
+  rotulo: string
+}) {
   return (
     <Pressable
       onPress={onPress}
@@ -60,6 +72,7 @@ export function HabitosScreen() {
   const { triagemConcluida } = useLocalSearchParams<{ triagemConcluida?: string }>()
   const [mostrarConfirmacao, setMostrarConfirmacao] = useState(Boolean(triagemConcluida))
   const [resumoExpandido, setResumoExpandido] = useState(false)
+  const telaLarga = useTelaLarga()
   const {
     perfil,
     perfilCalculadoEm,
@@ -93,7 +106,7 @@ export function HabitosScreen() {
   return (
     <ScrollView
       className="flex-1 bg-background dark:bg-background-dark"
-      contentContainerClassName="gap-24 px-16 pt-64 pb-48"
+      contentContainerClassName={telaLarga ? 'gap-24 px-32 pt-32 pb-48' : 'gap-24 px-16 pt-64 pb-48'}
     >
       <CabecalhoDaAba titulo="Hábitos" subtitulo="O que pesa no bolso e o que pode entrar no lugar" ajuda="habitos" />
 
@@ -119,7 +132,9 @@ export function HabitosScreen() {
             <Card className="flex-row items-center gap-12">
               <IconeRedondo nome={iconeDaCategoria(topCategoria.categoriaNome)} tom="warning" />
               <View className="flex-1 gap-4">
-                <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">Seu maior gasto este mês</Text>
+                <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                  Seu maior gasto este mês
+                </Text>
                 <Text className="font-bold text-text-primary dark:text-text-primary-dark">
                   {topCategoria.categoriaNome}: {formatarMoeda(topCategoria.valorTotal)}
                 </Text>
@@ -134,44 +149,55 @@ export function HabitosScreen() {
             <View className="gap-12">
               <Text className="text-lg font-bold text-text-primary dark:text-text-primary-dark">Seus hábitos</Text>
 
-              {pares.map((par, index) => (
-                <Card key={par.id} className="gap-12">
-                  <View className="flex-row items-center gap-8">
-                    <View className="h-[28px] w-[28px] items-center justify-center rounded-full bg-primary dark:bg-primary-dark">
-                      <Text className="text-xs font-bold text-surface dark:text-background-dark">{index + 1}</Text>
+              <Grade colunas={2}>
+                {pares.map((par, index) => (
+                  <Card key={par.id} className="gap-12">
+                    <View className="flex-row items-center gap-8">
+                      <View className="h-[28px] w-[28px] items-center justify-center rounded-full bg-primary dark:bg-primary-dark">
+                        <Text className="text-xs font-bold text-surface dark:text-background-dark">{index + 1}</Text>
+                      </View>
+                      <Text className="flex-1 text-xs text-text-secondary dark:text-text-secondary-dark">
+                        {index === 0 ? 'Próximo desafio sai daqui' : 'Na fila'}
+                      </Text>
+                      <BotaoSeta
+                        icone="arrow-up"
+                        rotulo="Subir"
+                        desativado={index === 0}
+                        onPress={() => moverPrioridade(index, 'cima')}
+                      />
+                      <BotaoSeta
+                        icone="arrow-down"
+                        rotulo="Descer"
+                        desativado={index === pares.length - 1}
+                        onPress={() => moverPrioridade(index, 'baixo')}
+                      />
                     </View>
-                    <Text className="flex-1 text-xs text-text-secondary dark:text-text-secondary-dark">
-                      {index === 0 ? 'Próximo desafio sai daqui' : 'Na fila'}
-                    </Text>
-                    <BotaoSeta icone="arrow-up" rotulo="Subir" desativado={index === 0} onPress={() => moverPrioridade(index, 'cima')} />
-                    <BotaoSeta
-                      icone="arrow-down"
-                      rotulo="Descer"
-                      desativado={index === pares.length - 1}
-                      onPress={() => moverPrioridade(index, 'baixo')}
-                    />
-                  </View>
 
-                  <View className="gap-4 rounded bg-error-soft p-12 dark:bg-error-soft-dark">
-                    <Text className="text-xs font-bold text-error dark:text-error-dark">HOJE</Text>
-                    <Text className="font-bold text-text-primary dark:text-text-primary-dark">{par.habito_ruim.nome}</Text>
-                    <Detalhe rotulo="Gatilho" texto={par.habito_ruim.gatilho} />
-                    <Detalhe rotulo="O que você ganha" texto={par.habito_ruim.recompensa} />
-                  </View>
+                    <View className="gap-4 rounded bg-error-soft p-12 dark:bg-error-soft-dark">
+                      <Text className="text-xs font-bold text-error dark:text-error-dark">HOJE</Text>
+                      <Text className="font-bold text-text-primary dark:text-text-primary-dark">
+                        {par.habito_ruim.nome}
+                      </Text>
+                      <Detalhe rotulo="Gatilho" texto={par.habito_ruim.gatilho} />
+                      <Detalhe rotulo="O que você ganha" texto={par.habito_ruim.recompensa} />
+                    </View>
 
-                  <View className="items-center">
-                    <Icone nome="arrow-down-circle" tamanho={28} className="text-primary dark:text-primary-dark" />
-                  </View>
+                    <View className="items-center">
+                      <Icone nome="arrow-down-circle" tamanho={28} className="text-primary dark:text-primary-dark" />
+                    </View>
 
-                  <View className="gap-4 rounded bg-success-soft p-12 dark:bg-success-soft-dark">
-                    <Text className="text-xs font-bold text-success dark:text-success-dark">TROQUE POR</Text>
-                    <Text className="font-bold text-text-primary dark:text-text-primary-dark">{par.habito_substituto.nome}</Text>
-                    <Detalhe rotulo="Gatilho" texto={par.habito_substituto.gatilho} />
-                    <Detalhe rotulo="O que você ganha" texto={par.habito_substituto.recompensa} />
-                    <Detalhe rotulo="Te aproxima de" texto={par.habito_substituto.beneficio_vida} />
-                  </View>
-                </Card>
-              ))}
+                    <View className="gap-4 rounded bg-success-soft p-12 dark:bg-success-soft-dark">
+                      <Text className="text-xs font-bold text-success dark:text-success-dark">TROQUE POR</Text>
+                      <Text className="font-bold text-text-primary dark:text-text-primary-dark">
+                        {par.habito_substituto.nome}
+                      </Text>
+                      <Detalhe rotulo="Gatilho" texto={par.habito_substituto.gatilho} />
+                      <Detalhe rotulo="O que você ganha" texto={par.habito_substituto.recompensa} />
+                      <Detalhe rotulo="Te aproxima de" texto={par.habito_substituto.beneficio_vida} />
+                    </View>
+                  </Card>
+                ))}
+              </Grade>
             </View>
           ) : null}
 
@@ -182,7 +208,9 @@ export function HabitosScreen() {
                 className="flex-row items-center gap-12 active:opacity-60"
               >
                 <IconeRedondo nome="person" />
-                <Text className="flex-1 font-bold text-text-primary dark:text-text-primary-dark">Seu perfil financeiro</Text>
+                <Text className="flex-1 font-bold text-text-primary dark:text-text-primary-dark">
+                  Seu perfil financeiro
+                </Text>
                 <Icone
                   nome={resumoExpandido ? 'chevron-up' : 'chevron-down'}
                   tamanho={20}
@@ -197,7 +225,9 @@ export function HabitosScreen() {
                   <ListaDoPerfil titulo="Pontos de atenção" itens={perfil.pontos_atencao} />
                   <View className="gap-4">
                     <Text className="font-bold text-text-primary dark:text-text-primary-dark">Recomendação</Text>
-                    <Text className="text-text-secondary dark:text-text-secondary-dark">{perfil.recomendacao_geral}</Text>
+                    <Text className="text-text-secondary dark:text-text-secondary-dark">
+                      {perfil.recomendacao_geral}
+                    </Text>
                   </View>
                 </View>
               ) : null}

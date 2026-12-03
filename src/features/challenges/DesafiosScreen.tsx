@@ -7,6 +7,7 @@ import { Card } from '../../components/Card'
 import { Icone } from '../../components/Icone'
 import { IconeRedondo } from '../../components/IconeRedondo'
 import { Input } from '../../components/Input'
+import { useTelaLarga } from '../../hooks/useTelaLarga'
 import { useDesafios } from './useDesafios'
 
 function formatarData(data: string) {
@@ -51,6 +52,7 @@ export function DesafiosScreen() {
   } = useDesafios()
 
   const [descricaoCheckin, setDescricaoCheckin] = useState('')
+  const telaLarga = useTelaLarga()
   const ehDesafioFinanceiro = desafioAtivo?.origem === 'financeira'
 
   function pedirDescarte() {
@@ -68,7 +70,7 @@ export function DesafiosScreen() {
   return (
     <ScrollView
       className="flex-1 bg-background dark:bg-background-dark"
-      contentContainerClassName="gap-24 px-16 pt-64 pb-48"
+      contentContainerClassName={telaLarga ? 'gap-24 px-32 pt-32 pb-48' : 'gap-24 px-16 pt-64 pb-48'}
     >
       <CabecalhoDaAba titulo="Desafios" subtitulo="Um hábito novo por vez" ajuda="desafios" />
 
@@ -79,7 +81,10 @@ export function DesafiosScreen() {
       ) : desafioAtivo ? (
         <>
           {mostrarConsolidacao ? (
-            <View className="gap-12 rounded-lg bg-game-soft p-16 dark:bg-game-soft-dark" style={{ borderCurve: 'continuous' }}>
+            <View
+              className="gap-12 rounded-lg bg-game-soft p-16 dark:bg-game-soft-dark"
+              style={{ borderCurve: 'continuous' }}
+            >
               <View className="flex-row items-center gap-12">
                 <IconeRedondo nome="sparkles" tom="game" />
                 <Text className="flex-1 font-bold text-text-primary dark:text-text-primary-dark">
@@ -87,7 +92,11 @@ export function DesafiosScreen() {
                 </Text>
               </View>
               <Button label="Já é automático" onPress={() => confirmarConsolidacao(true)} />
-              <Button label="Ainda preciso de esforço" variant="secondary" onPress={() => confirmarConsolidacao(false)} />
+              <Button
+                label="Ainda preciso de esforço"
+                variant="secondary"
+                onPress={() => confirmarConsolidacao(false)}
+              />
             </View>
           ) : null}
 
@@ -104,12 +113,18 @@ export function DesafiosScreen() {
             </View>
 
             <View className="gap-8">
-              <Text className="text-xl font-bold text-text-primary dark:text-text-primary-dark">{desafioAtivo.titulo}</Text>
+              <Text className="text-xl font-bold text-text-primary dark:text-text-primary-dark">
+                {desafioAtivo.titulo}
+              </Text>
               <Text className="text-text-secondary dark:text-text-secondary-dark">{desafioAtivo.descricao}</Text>
             </View>
 
             <View className="flex-row gap-12">
-              <Indicador icone="flame" rotulo="Sequência" valor={`${streakAtual} ${streakAtual === 1 ? 'dia' : 'dias'}`} />
+              <Indicador
+                icone="flame"
+                rotulo="Sequência"
+                valor={`${streakAtual} ${streakAtual === 1 ? 'dia' : 'dias'}`}
+              />
               <Indicador icone="pulse" rotulo="Consistência" valor={`${Math.round(consistenciaHistorica * 100)}%`} />
             </View>
 
@@ -189,7 +204,9 @@ export function DesafiosScreen() {
               <IconeRedondo nome="ribbon" tom="success" />
               <View className="flex-1 gap-4">
                 <Text className="font-semibold text-text-primary dark:text-text-primary-dark">{desafio.titulo}</Text>
-                <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">Já é automático para você</Text>
+                <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                  Já é automático para você
+                </Text>
               </View>
             </Card>
           ))}
