@@ -1,58 +1,63 @@
-import { Link } from 'expo-router'
 import { Controller } from 'react-hook-form'
-import { Text, View } from 'react-native'
+import { ScrollView, Text } from 'react-native'
 import { Button } from '../../components/Button'
+import { LinkDeTexto } from '../../components/LinkDeTexto'
+import { Card } from '../../components/Card'
+import { IconeRedondo } from '../../components/IconeRedondo'
 import { Input } from '../../components/Input'
+import { MarcaTaSobrando } from '../../components/MarcaTaSobrando'
 import { useForgotPassword } from './useForgotPassword'
 
 export function ForgotPasswordScreen() {
   const { form, authError, emailSent, submit } = useForgotPassword()
   const { control, formState } = form
 
-  if (emailSent) {
-    return (
-      <View className="flex-1 justify-center gap-16 bg-background px-24 dark:bg-background-dark">
-        <Text className="text-2xl font-semibold text-text-primary dark:text-text-primary-dark">
-          Verifique seu e-mail
-        </Text>
-        <Text className="text-text-secondary dark:text-text-secondary-dark">
-          Enviamos um link para redefinir sua senha.
-        </Text>
-        <Link href="/(auth)/login" className="text-primary">
-          Voltar para o login
-        </Link>
-      </View>
-    )
-  }
-
   return (
-    <View className="flex-1 justify-center gap-16 bg-background px-24 dark:bg-background-dark">
-      <Text className="text-2xl font-semibold text-text-primary dark:text-text-primary-dark">
-        Recuperar senha
-      </Text>
+    <ScrollView
+      className="flex-1 bg-background dark:bg-background-dark"
+      contentContainerClassName="grow justify-center gap-24 px-16 py-48"
+      keyboardShouldPersistTaps="handled"
+      automaticallyAdjustKeyboardInsets
+    >
+      <MarcaTaSobrando />
 
-      <Controller
-        control={control}
-        name="email"
-        render={({ field }) => (
-          <Input
-            label="E-mail"
-            autoCapitalize="none"
-            keyboardType="email-address"
-            value={field.value}
-            onChangeText={field.onChange}
-            error={formState.errors.email?.message}
+      {emailSent ? (
+        <Card className="items-center gap-12">
+          <IconeRedondo nome="mail-open-outline" tamanho="lg" />
+          <Text className="text-xl font-bold text-text-primary dark:text-text-primary-dark">Verifique seu e-mail</Text>
+          <Text className="text-center text-text-secondary dark:text-text-secondary-dark">
+            Enviamos um link para você criar uma senha nova.
+          </Text>
+        </Card>
+      ) : (
+        <Card className="gap-16">
+          <Text className="text-xl font-bold text-text-primary dark:text-text-primary-dark">Recuperar senha</Text>
+          <Text className="text-text-secondary dark:text-text-secondary-dark">
+            Digite o e-mail da sua conta e enviamos um link para criar uma senha nova.
+          </Text>
+
+          <Controller
+            control={control}
+            name="email"
+            render={({ field }) => (
+              <Input
+                label="E-mail"
+                autoCapitalize="none"
+                keyboardType="email-address"
+                value={field.value}
+                onChangeText={field.onChange}
+                error={formState.errors.email?.message}
+              />
+            )}
           />
-        )}
-      />
 
-      {authError ? <Text className="text-error">{authError}</Text> : null}
+          {authError ? <Text className="text-error dark:text-error-dark">{authError}</Text> : null}
 
-      <Button label="Enviar link" onPress={() => submit()} loading={formState.isSubmitting} />
+          <Button label="Enviar link" onPress={() => submit()} loading={formState.isSubmitting} />
+        </Card>
+      )}
 
-      <Link href="/(auth)/login" className="text-center text-primary">
-        Voltar para o login
-      </Link>
-    </View>
+      <LinkDeTexto href="/(auth)/login" centralizado>Voltar para o login</LinkDeTexto>
+    </ScrollView>
   )
 }

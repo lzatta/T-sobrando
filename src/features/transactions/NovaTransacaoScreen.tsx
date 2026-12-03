@@ -1,7 +1,8 @@
-import { Link, Stack } from 'expo-router'
+import { Stack } from 'expo-router'
 import { ScrollView, Text, View } from 'react-native'
 import { BotaoAjuda } from '../../components/BotaoAjuda'
 import { Button } from '../../components/Button'
+import { LinkDeTexto } from '../../components/LinkDeTexto'
 import { CampoMonetario } from '../../components/CampoMonetario'
 import { Card } from '../../components/Card'
 import { ChipsDeOpcao } from '../../components/ChipsDeOpcao'
@@ -104,9 +105,7 @@ export function NovaTransacaoScreen() {
               <Text className="text-text-primary dark:text-text-primary-dark">
                 Para lançar no crédito, cadastre o cartão primeiro.
               </Text>
-              <Link href="/(app)/cartoes" className="font-semibold text-primary dark:text-primary-dark">
-                Cadastrar cartão
-              </Link>
+              <LinkDeTexto href="/(app)/cartoes">Cadastrar cartão</LinkDeTexto>
             </View>
           ) : null}
 
@@ -136,9 +135,7 @@ export function NovaTransacaoScreen() {
             <Text className="text-text-secondary dark:text-text-secondary-dark">
               Você ainda não tem nenhuma categoria de {tipo === 'despesa' ? 'despesa' : 'receita'} cadastrada.
             </Text>
-            <Link href="/(app)/categorias" className="font-semibold text-primary dark:text-primary-dark">
-              Criar uma categoria
-            </Link>
+            <LinkDeTexto href="/(app)/categorias">Criar uma categoria</LinkDeTexto>
           </View>
         )}
 
