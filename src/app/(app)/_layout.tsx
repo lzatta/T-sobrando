@@ -12,8 +12,8 @@ import { useTemaEscuro } from '../../hooks/useTemaEscuro'
 
 // o cabeçalho nativo recebe cor por prop, não por className
 const CORES_DO_CABECALHO = {
-  light: { fundo: '#F4F8FB', texto: '#0B2440' },
-  dark: { fundo: '#0B1420', texto: '#EEF4FA' },
+  light: { fundo: '#EEF3F9', texto: '#0B2440' },
+  dark: { fundo: '#060C18', texto: '#F2F6FC' },
 }
 
 function comAjuda(titulo: string, tela: TelaComAjuda) {

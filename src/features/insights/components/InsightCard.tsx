@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native'
-import { Card } from '../../../components/Card'
 import { Icone } from '../../../components/Icone'
+import { fundoDegrade } from '../../../utils/degrade'
 import { SegmentedToggle } from '../../../components/SegmentedToggle'
 import { formatarMoeda } from '../../../utils/moeda'
 import type { FracaoTroca, Insight, Simulacao } from '../types'
@@ -36,6 +36,8 @@ function fraseDaSimulacao(insight: Insight, simulacao: Simulacao, fracao: Fracao
   return `${sobra} Guardando esse valor, ${insight.meta.nome} fica pronta ${prazo}.`
 }
 
+const DEGRADE_DA_DICA = 'linear-gradient(145deg, #0B2440 0%, #0A4F86 100%)'
+
 type InsightCardProps = {
   insight: Insight
   simulacao: Simulacao
@@ -45,31 +47,38 @@ type InsightCardProps = {
 
 export function InsightCard({ insight, simulacao, fracao, onChangeFracao }: InsightCardProps) {
   return (
-    <Card className="gap-16">
+    // bloco escuro com brilho nos dois temas, como o card de "dica" da referência
+    <View
+      className="gap-16 rounded-lg border border-white/10 p-16"
+      style={[
+        { borderCurve: 'continuous', boxShadow: '0 12px 32px rgba(12, 192, 223, 0.18)' },
+        fundoDegrade(DEGRADE_DA_DICA),
+      ]}
+    >
       <View className="gap-8">
         <View className="flex-row items-center gap-8">
           <View className="h-[32px] w-[32px] items-center justify-center rounded-full bg-warning-soft dark:bg-warning-soft-dark">
             <Icone nome="bulb" tamanho={18} className="text-warning" />
           </View>
-          <Text className="flex-1 font-semibold text-text-secondary dark:text-text-secondary-dark">
+          <Text className="flex-1 font-semibold text-white/70">
             Dica sobre {insight.habitoRuimNome.toLowerCase()}
           </Text>
         </View>
-        <Text className="text-text-primary dark:text-text-primary-dark">
+        <Text className="text-white">
           Em média, você gasta {formatarMoeda(insight.mediaMensal)} por mês com {insight.categoriaNome}.{' '}
           {fraseDaMeta(insight)}
         </Text>
       </View>
 
       <View className="gap-8">
-        <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
+        <Text className="font-semibold text-white">
           E se você colocasse em prática &quot;{insight.substitutoNome}&quot;?
         </Text>
         <SegmentedToggle opcoes={OPCOES_TROCA} valor={fracao} onChange={onChangeFracao} />
-        <Text className="text-text-primary dark:text-text-primary-dark">
+        <Text className="text-white">
           {fraseDaSimulacao(insight, simulacao, fracao)}
         </Text>
       </View>
-    </Card>
+    </View>
   )
 }

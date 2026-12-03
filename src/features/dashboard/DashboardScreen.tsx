@@ -4,6 +4,7 @@ import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-nati
 import { BarraPercentual } from '../../components/BarraPercentual'
 import { BotaoAjuda } from '../../components/BotaoAjuda'
 import { Card } from '../../components/Card'
+import { FundoAurora } from '../../components/FundoAurora'
 import { Icone } from '../../components/Icone'
 import { IconeRedondo } from '../../components/IconeRedondo'
 import { SegmentedToggle } from '../../components/SegmentedToggle'
@@ -13,12 +14,13 @@ import { AvisosDeVencimento } from '../cards/components/AvisosDeVencimento'
 import { useEvolucao } from '../gamification/useEvolucao'
 import { InsightCard } from '../insights/components/InsightCard'
 import { useInsight } from '../insights/useInsight'
+import { AtalhosRapidos } from './components/AtalhosRapidos'
 import { CartaoSobrando } from './components/CartaoSobrando'
 import { useTelaLarga } from '../../hooks/useTelaLarga'
 import { useDashboard } from './useDashboard'
 
 function TituloDaSecao({ children }: { children: string }) {
-  return <Text className="text-lg font-bold text-text-primary dark:text-text-primary-dark">{children}</Text>
+  return <Text className="text-base font-bold text-text-primary dark:text-text-primary-dark">{children}</Text>
 }
 
 export function DashboardScreen() {
@@ -47,6 +49,7 @@ export function DashboardScreen() {
       className="flex-1 bg-background dark:bg-background-dark"
       contentContainerClassName={telaLarga ? 'gap-24 px-32 pt-32 pb-48' : 'gap-24 px-16 pt-64 pb-48'}
     >
+      <FundoAurora />
       <View className="flex-row items-center justify-between">
         <View className="gap-4">
           <Text className="text-2xl font-bold text-text-primary dark:text-text-primary-dark">Olá!</Text>
@@ -85,6 +88,7 @@ export function DashboardScreen() {
             receitasMesAnterior={resumo.receitasMesAnterior}
             despesasMesAnterior={resumo.despesasMesAnterior}
           />
+          <AtalhosRapidos />
 
           {/* no PC: coluna principal à esquerda e resumo à direita, como no Miro */}
           <View className={telaLarga ? 'flex-row items-start gap-24' : 'gap-24'}>

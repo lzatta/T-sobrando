@@ -12,8 +12,8 @@ import { MenuLateralProvider } from '../../../stores/MenuLateralContext'
 
 // cores da barra de abas: o tab bar recebe cor por prop, não por className
 const CORES_DA_BARRA = {
-  light: { ativa: '#0A6CB0', inativa: '#5A6B80', fundo: '#FFFFFF', borda: '#E1E9F0' },
-  dark: { ativa: '#5BB8F2', inativa: '#93A4B8', fundo: '#132030', borda: '#22324A' },
+  light: { ativa: '#0A6CB0', inativa: '#5A6B80', fundo: '#FFFFFF', borda: '#DFE7F1' },
+  dark: { ativa: '#4DA8FF', inativa: '#8496B4', fundo: '#0A1324', borda: '#1B2A45' },
 }
 
 function iconeDaAba(ativo: NomeIcone, inativo: NomeIcone) {
