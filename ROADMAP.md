@@ -115,6 +115,12 @@ Pendências combinadas com o Product Owner, ainda não implementadas:
 - ✅ Triagem: opção "outro" com texto livre na pergunta de `gatilho_principal`, implementada (o texto vai para o `calcular-perfil`). Motivada por um caso real: presentes obrigatórios (aniversário, casamento, formatura). Ainda pendente: ditado por voz nesse campo, escopo maior, decidir à parte.
 - ✅ Tom do texto gerado pela IA: prompt do `calcular-perfil` reescrito sem travessões e com regras de escrita (sem "não é X, é Y", sem frases de efeito, sem palavras de autoajuda). O exemplo de "tom esperado" do PRODUCT.md também perdeu o travessão. Títulos e descrições de desafio vêm desse mesmo texto. Perfis já calculados só mudam quando forem recalculados.
 - Limitação conhecida do desafio financeiro: o rastreio automático é por categoria inteira, não pelo hábito específico — um gasto legítimo na mesma categoria do hábito ruim também conta como "falhou" no dia. Não é bug, é trade-off já aceito.
+- ✅ Categorias padrão específicas (56 de despesa, 7 de receita) no lugar das genéricas (Alimentação, Transporte, Moradia, Lazer, Saúde). Aplicado também às contas existentes; genéricas em uso foram mantidas para não deixar lançamento sem categoria. Diminui o efeito da limitação acima, porque cada hábito cai numa categoria mais precisa. Sugestão pendente: campo de busca na escolha de categoria (lista longa).
+
+Ideias aprovadas pelo Product Owner, sprint ainda a decidir:
+
+- Patrimônio no modelo dos bons apps: Pix, débito, boleto e dinheiro reduzem o patrimônio na hora; compra no cartão de crédito conta como gasto do mês, mas só reduz o patrimônio quando a fatura é paga. Precisa de forma de pagamento na transação e de um lançamento de "pagamento de fatura" que não conta como gasto de novo. Investimento entra como transferência para o patrimônio, não como despesa. Hoje o patrimônio é bens + (receitas − despesas), e uma despesa sozinha já deixa o patrimônio negativo.
+- Aba de cartões e boletos: parcelas em aberto, vencimentos, quantas parcelas faltam, boletos a 30/60 dias, simulações e aviso de vencimento. Depende do mesmo modelo de forma de pagamento do item acima, então os dois devem ser feitos juntos.
 
 ---
 
