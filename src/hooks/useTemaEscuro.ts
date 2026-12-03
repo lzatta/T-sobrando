@@ -1,7 +1,6 @@
-import { Platform, useColorScheme } from 'react-native'
+import { useColorScheme } from 'nativewind'
 
-// no PC (web) o tema escuro é o padrão; no celular segue o tema do sistema
+// o tema efetivo (preferência do usuário ou do sistema), o mesmo que os estilos dark: usam
 export function useTemaEscuro() {
-  const esquema = useColorScheme()
-  return Platform.OS === 'web' || esquema === 'dark'
+  return useColorScheme().colorScheme === 'dark'
 }

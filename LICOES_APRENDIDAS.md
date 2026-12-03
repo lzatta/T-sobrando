@@ -156,7 +156,7 @@ Padrão recorrente, não é bug: o ambiente onde o Claude Code roda não tem ace
 
 **Causa raiz:** o `tailwind.config.js` usava `darkMode: 'media'`. Na web, o runtime do NativeWind tenta definir o tema ao carregar o CSS e lança erro quando o modo é `media`.
 
-**Lição:** com NativeWind, usar `darkMode: 'class'`. No celular o tema continua seguindo o sistema; na web fica claro (por isso `useTemaEscuro` força claro na web para as cores passadas por prop). E testar a versão web de vez em quando, porque o celular não mostra esse tipo de erro.
+**Lição:** com NativeWind, usar `darkMode: 'class'` e controlar o tema por um lugar só (`TemaContext`, que chama `colorScheme.set` e, no navegador, liga a classe "dark" na página). As cores passadas por prop (barra de abas, cabeçalho, fundo da navegação) leem o mesmo tema por `useTemaEscuro`, que usa o `useColorScheme` do NativeWind, nunca o do React Native. E testar a versão web de vez em quando, porque o celular não mostra esse tipo de erro.
 
 ---
 
