@@ -6,6 +6,8 @@ type CampoMonetarioProps = {
   value: string
   onChangeValue: (value: string) => void
   error?: string
+  // valor grande e centralizado, para a tela em que o valor é o principal
+  destaque?: boolean
 }
 
 const ACCESSORY_ID = 'campo-monetario-accessory'
@@ -33,7 +35,7 @@ function formatarExibicao(digitos: string) {
 // da direita pra esquerda (padrão de app bancário) — evita cursor pulando
 // no meio de um texto já formatado, que é o problema de mascarar direto
 // a exibição
-export function CampoMonetario({ label, value, onChangeValue, error }: CampoMonetarioProps) {
+export function CampoMonetario({ label, value, onChangeValue, error, destaque = false }: CampoMonetarioProps) {
   const [digitos, setDigitos] = useState(() => numeroParaDigitos(value))
 
   // sincroniza quando o valor é resetado de fora (ex.: modal de aporte limpando
@@ -51,17 +53,21 @@ export function CampoMonetario({ label, value, onChangeValue, error }: CampoMone
   }
 
   return (
-    <View className="gap-4">
-      <Text className="text-text-secondary dark:text-text-secondary-dark">{label}</Text>
+    <View className={destaque ? 'items-center gap-4' : 'gap-8'}>
+      <Text className="text-sm font-semibold text-text-secondary dark:text-text-secondary-dark">{label}</Text>
 
       <TextInput
         value={formatarExibicao(digitos)}
         onChangeText={handleChangeText}
         keyboardType="number-pad"
         inputAccessoryViewID={Platform.OS === 'ios' ? ACCESSORY_ID : undefined}
-        className={`rounded border px-16 py-12 text-text-primary dark:text-text-primary-dark ${
-          error ? 'border-error' : 'border-border dark:border-border-dark'
-        }`}
+        className={
+          destaque
+            ? 'w-full py-8 text-center text-4xl font-bold text-text-primary dark:text-text-primary-dark'
+            : `rounded border bg-surface px-16 py-12 text-base text-text-primary dark:bg-surface-dark dark:text-text-primary-dark ${
+                error ? 'border-error' : 'border-border dark:border-border-dark'
+              }`
+        }
       />
 
       {error ? <Text className="text-error">{error}</Text> : null}

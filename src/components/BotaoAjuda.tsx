@@ -21,7 +21,7 @@ export function BotaoAjuda({ tela }: { tela: TelaComAjuda }) {
 
       <Modal visible={aberto} transparent animationType="slide" onRequestClose={() => setAberto(false)}>
         <Pressable className="flex-1 justify-end bg-black/50" onPress={() => setAberto(false)}>
-          <Pressable className="max-h-[80%] rounded-t-lg bg-surface pb-32 dark:bg-surface-dark">
+          <Pressable className="max-h-[80%] rounded-t-lg bg-surface pb-48 dark:bg-surface-dark">
             <View className="items-center py-12">
               <View className="h-4 w-[40px] rounded-full bg-border dark:bg-border-dark" />
             </View>

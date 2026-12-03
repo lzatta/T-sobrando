@@ -1,6 +1,7 @@
 import DateTimePicker from '@react-native-community/datetimepicker'
 import { useState } from 'react'
 import { Platform, Pressable, Text, View } from 'react-native'
+import { Icone } from './Icone'
 
 type SeletorDataProps = {
   label: string
@@ -14,14 +15,16 @@ export function SeletorData({ label, valor, onChange, minimumDate, maximumDate }
   const [aberto, setAberto] = useState(false)
 
   return (
-    <View className="gap-4">
-      <Text className="text-text-secondary dark:text-text-secondary-dark">{label}</Text>
+    <View className="gap-8">
+      <Text className="text-sm font-semibold text-text-secondary dark:text-text-secondary-dark">{label}</Text>
 
       <Pressable
         onPress={() => setAberto(true)}
-        className="rounded border border-border px-16 py-12 dark:border-border-dark"
+        accessibilityRole="button"
+        className="flex-row items-center gap-12 rounded border border-border bg-surface px-16 py-12 active:opacity-70 dark:border-border-dark dark:bg-surface-dark"
       >
-        <Text className="text-text-primary dark:text-text-primary-dark">{valor.toLocaleDateString('pt-BR')}</Text>
+        <Icone nome="calendar-outline" tamanho={20} className="text-primary dark:text-primary-dark" />
+        <Text className="text-base text-text-primary dark:text-text-primary-dark">{valor.toLocaleDateString('pt-BR')}</Text>
       </Pressable>
 
       {aberto && (

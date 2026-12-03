@@ -2,11 +2,11 @@ import { z } from 'zod'
 import { INSTITUICAO_VALUES } from '../../constants/instituicoes'
 
 export const FORMAS_PAGAMENTO = [
-  { value: 'pix', label: 'Pix' },
-  { value: 'debito', label: 'Débito' },
-  { value: 'credito', label: 'Cartão de crédito' },
-  { value: 'boleto', label: 'Boleto' },
-  { value: 'dinheiro', label: 'Dinheiro' },
+  { value: 'pix', label: 'Pix', icone: 'flash-outline' },
+  { value: 'debito', label: 'Débito', icone: 'card-outline' },
+  { value: 'credito', label: 'Crédito', icone: 'card' },
+  { value: 'boleto', label: 'Boleto', icone: 'barcode-outline' },
+  { value: 'dinheiro', label: 'Dinheiro', icone: 'cash-outline' },
 ] as const
 
 export type FormaPagamento = (typeof FORMAS_PAGAMENTO)[number]['value']
