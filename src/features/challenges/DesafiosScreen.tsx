@@ -1,6 +1,6 @@
 import { Link } from 'expo-router'
 import { useState } from 'react'
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native'
+import { ActivityIndicator, Alert, ScrollView, Text, View } from 'react-native'
 import { BotaoMenu } from '../../components/BotaoMenu'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
@@ -35,6 +35,13 @@ export function DesafiosScreen() {
     registrarCheckinAcao,
     confirmarConsolidacao,
   } = useDesafios()
+
+  function pedirDescarte() {
+    Alert.alert('Descartar desafio', 'O progresso desse desafio não volta depois. Quer descartar mesmo?', [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Descartar', style: 'destructive', onPress: descartar },
+    ])
+  }
 
   const ehDesafioFinanceiro = desafioAtivo?.origem === 'financeira'
 
@@ -142,7 +149,7 @@ export function DesafiosScreen() {
               </View>
             )}
 
-            <Button label="Descartar desafio" variant="secondary" onPress={descartar} />
+            <Button label="Descartar desafio" variant="secondary" onPress={pedirDescarte} />
           </Card>
         </>
       ) : temParesDisponiveis ? (

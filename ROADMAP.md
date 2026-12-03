@@ -117,10 +117,7 @@ Pendências combinadas com o Product Owner, ainda não implementadas:
 - Limitação conhecida do desafio financeiro: o rastreio automático é por categoria inteira, não pelo hábito específico — um gasto legítimo na mesma categoria do hábito ruim também conta como "falhou" no dia. Não é bug, é trade-off já aceito.
 - ✅ Categorias padrão específicas (56 de despesa, 7 de receita) no lugar das genéricas (Alimentação, Transporte, Moradia, Lazer, Saúde). Aplicado também às contas existentes; genéricas em uso foram mantidas para não deixar lançamento sem categoria. Diminui o efeito da limitação acima, porque cada hábito cai numa categoria mais precisa. Sugestão pendente: campo de busca na escolha de categoria (lista longa).
 
-Ideias aprovadas pelo Product Owner, sprint ainda a decidir:
-
-- Patrimônio no modelo dos bons apps: Pix, débito, boleto e dinheiro reduzem o patrimônio na hora; compra no cartão de crédito conta como gasto do mês, mas só reduz o patrimônio quando a fatura é paga. Precisa de forma de pagamento na transação e de um lançamento de "pagamento de fatura" que não conta como gasto de novo. Investimento entra como transferência para o patrimônio, não como despesa. Hoje o patrimônio é bens + (receitas − despesas), e uma despesa sozinha já deixa o patrimônio negativo.
-- Aba de cartões e boletos: parcelas em aberto, vencimentos, quantas parcelas faltam, boletos a 30/60 dias, simulações e aviso de vencimento. Depende do mesmo modelo de forma de pagamento do item acima, então os dois devem ser feitos juntos.
+Patrimônio no modelo dos bons apps e aba de cartões e boletos: aprovados pelo Product Owner, registrados na Sprint 6.
 
 ---
 
@@ -140,6 +137,24 @@ Funcionalidades:
 Status:
 
 ⬜ Não iniciado
+
+---
+
+# Sprint 6 — Cartões, boletos, dívidas e patrimônio
+
+Objetivo:
+
+Mostrar o dinheiro como ele é de verdade: o que já saiu da conta, o que ainda vai ser cobrado e quanto a pessoa tem.
+
+Funcionalidades:
+
+- Forma de pagamento na transação (Pix, débito, dinheiro, boleto, cartão de crédito)
+- Patrimônio no modelo dos bons apps: compra no cartão só reduz o patrimônio quando a fatura é paga; Pix, débito, boleto e dinheiro reduzem na hora; investimento é transferência, não despesa
+- Aba de cartões e boletos: parcelas em aberto, vencimentos, quantas parcelas faltam, boletos a 30/60 dias, simulações e aviso de vencimento
+
+Status:
+
+⬜ Não iniciado (ordem em relação à Sprint 5 a confirmar com o Product Owner)
 
 ---
 

@@ -41,13 +41,25 @@ Para funcionalidade nova, mudança de arquitetura, ou qualquer decisão que alte
 6. Aguardar aprovação.
 7. Somente após aprovação iniciar a implementação.
 
-Nunca iniciar uma funcionalidade nova ou mudança de arquitetura sem que o plano técnico tenha sido aprovado.
+Nunca iniciar uma funcionalidade nova ou mudança de arquitetura sem que o plano técnico tenha sido aprovado, exceto itens que já estão no ROADMAP.md (ver "Autonomia para executar o ROADMAP" abaixo).
 
 ## Autonomia em correções e ajustes de rotina
 
 Correção de bug, ajuste pequeno, ou mudança que não altera o escopo do produto nem a arquitetura: o Claude tem autonomia para investigar, implementar, testar e commitar sem esperar aprovação prévia — sempre validando (tsc + bundle) e reportando o que foi feito ao final, como previsto em "Comunicação".
 
 Na dúvida se algo é ajuste de rotina ou mudança grande, tratar como mudança grande e perguntar antes.
+
+## Autonomia para executar o ROADMAP
+
+Desde 03/12/2026 o Product Owner deu autonomia total para o Claude executar o que já está no ROADMAP.md, na ordem dele: planejar, implementar, testar no emulador e commitar sem esperar aprovação de cada plano técnico. O plano continua sendo escrito, mas como registro, não como pedido de permissão.
+
+Continua sendo obrigatório perguntar antes quando:
+
+- a decisão muda o produto (algo que não está no PRODUCT.md ou no ROADMAP.md, ou que contradiz o que está lá);
+- existe dúvida real sobre como o Product Owner quer que algo funcione;
+- a mudança gasta dinheiro de forma recorrente (modelo de IA mais caro, serviço pago novo).
+
+Sugestões são bem-vindas: se uma função de outro app de finanças (Pierre, Mobills, Organizze e outros) faria sentido no Tá Sobrando, pesquisar como ela funciona no mercado e propor ao Product Owner, sem implementar antes do aceite.
 
 ---
 
