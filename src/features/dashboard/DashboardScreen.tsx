@@ -10,7 +10,7 @@ import { useDashboard } from './useDashboard'
 
 export function DashboardScreen() {
   const { resumo, isLoading, error } = useDashboard()
-  const { insight } = useInsight()
+  const { insight, fracao, setFracao, simulacao } = useInsight()
 
   if (isLoading && !resumo) {
     return (
@@ -43,7 +43,9 @@ export function DashboardScreen() {
             </Text>
           </Card>
 
-          {insight ? <InsightCard insight={insight} /> : null}
+          {insight && simulacao ? (
+            <InsightCard insight={insight} simulacao={simulacao} fracao={fracao} onChangeFracao={setFracao} />
+          ) : null}
 
           <View className="flex-row gap-16">
             <Card className="flex-1">

@@ -5,6 +5,7 @@ import type { Insight, MetaPrioritaria } from './types'
 type ParComCategoria = {
   id: string
   habito_ruim: { nome: string }
+  habito_substituto: { nome: string }
   categoria_id: string
   categories: { nome: string } | null
 }
@@ -21,7 +22,7 @@ async function getParDoInsight(userId: string): Promise<ParComCategoria | null> 
       .in('status', ['ativo', 'consolidado']),
     supabase
       .from('habit_pairs')
-      .select('id, habito_ruim, categoria_id, categories(nome)')
+      .select('id, habito_ruim, habito_substituto, categoria_id, categories(nome)')
       .eq('user_id', userId)
       .not('categoria_id', 'is', null)
       .order('prioridade', { ascending: true }),
@@ -70,6 +71,7 @@ export async function getInsight(userId: string, hoje: Date = new Date()): Promi
   return calcularInsight(
     {
       habitoRuimNome: par.habito_ruim.nome,
+      substitutoNome: par.habito_substituto.nome,
       categoriaNome: par.categories?.nome ?? '',
       gastos: gastos.map((gasto) => ({ valor: Number(gasto.valor), data: gasto.data })),
       primeiraTransacaoEm: primeira[0]?.data ?? null,

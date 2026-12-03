@@ -11,6 +11,7 @@ export type MetaPrioritaria = {
 
 export type DadosInsight = {
   habitoRuimNome: string
+  substitutoNome: string
   categoriaNome: string
   gastos: GastoNaCategoria[]
   primeiraTransacaoEm: string | null
@@ -19,7 +20,15 @@ export type DadosInsight = {
 
 export type Insight = {
   habitoRuimNome: string
+  substitutoNome: string
   categoriaNome: string
   mediaMensal: number
-  meta: { nome: string; percentualDoQueFaltaPorMes: number } | null
+  meta: { nome: string; falta: number; percentualDoQueFaltaPorMes: number } | null
+}
+
+export type FracaoTroca = '0.25' | '0.5' | '1'
+
+export type Simulacao = {
+  economiaMensal: number
+  mesesParaMeta: number | null
 }

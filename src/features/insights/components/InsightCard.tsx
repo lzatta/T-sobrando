@@ -1,7 +1,20 @@
-import { Text } from 'react-native'
+import { Text, View } from 'react-native'
 import { Card } from '../../../components/Card'
+import { SegmentedToggle } from '../../../components/SegmentedToggle'
 import { formatarMoeda } from '../../../utils/moeda'
-import type { Insight } from '../types'
+import type { FracaoTroca, Insight, Simulacao } from '../types'
+
+const OPCOES_TROCA: { value: FracaoTroca; label: string }[] = [
+  { value: '0.25', label: '1 em 4' },
+  { value: '0.5', label: 'Metade' },
+  { value: '1', label: 'Todas' },
+]
+
+const DESCRICAO_TROCA: Record<FracaoTroca, string> = {
+  '0.25': 'uma em cada quatro vezes',
+  '0.5': 'metade das vezes',
+  '1': 'todas as vezes',
+}
 
 function fraseDaMeta(insight: Insight) {
   if (!insight.meta) return `Em um ano, isso dá ${formatarMoeda(insight.mediaMensal * 12)}.`
@@ -13,14 +26,42 @@ function fraseDaMeta(insight: Insight) {
   return `Se esse dinheiro fosse para ${insight.meta.nome}, cada mês cobriria ${texto} do que falta.`
 }
 
-export function InsightCard({ insight }: { insight: Insight }) {
+function fraseDaSimulacao(insight: Insight, simulacao: Simulacao, fracao: FracaoTroca) {
+  const sobra = `Trocando ${DESCRICAO_TROCA[fracao]}, sobram ${formatarMoeda(simulacao.economiaMensal)} por mês.`
+  if (!insight.meta || simulacao.mesesParaMeta === null) {
+    return `${sobra} Em um ano, são ${formatarMoeda(simulacao.economiaMensal * 12)}.`
+  }
+  const prazo = simulacao.mesesParaMeta <= 1 ? 'já no próximo mês' : `em ${simulacao.mesesParaMeta} meses`
+  return `${sobra} Guardando esse valor, ${insight.meta.nome} fica pronta ${prazo}.`
+}
+
+type InsightCardProps = {
+  insight: Insight
+  simulacao: Simulacao
+  fracao: FracaoTroca
+  onChangeFracao: (fracao: FracaoTroca) => void
+}
+
+export function InsightCard({ insight, simulacao, fracao, onChangeFracao }: InsightCardProps) {
   return (
-    <Card className="gap-8">
-      <Text className="text-text-secondary dark:text-text-secondary-dark">Sobre {insight.habitoRuimNome}</Text>
-      <Text className="text-text-primary dark:text-text-primary-dark">
-        Em média, você gasta {formatarMoeda(insight.mediaMensal)} por mês com {insight.categoriaNome}.{' '}
-        {fraseDaMeta(insight)}
-      </Text>
+    <Card className="gap-12">
+      <View className="gap-8">
+        <Text className="text-text-secondary dark:text-text-secondary-dark">Sobre {insight.habitoRuimNome}</Text>
+        <Text className="text-text-primary dark:text-text-primary-dark">
+          Em média, você gasta {formatarMoeda(insight.mediaMensal)} por mês com {insight.categoriaNome}.{' '}
+          {fraseDaMeta(insight)}
+        </Text>
+      </View>
+
+      <View className="gap-8">
+        <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
+          Que tal trocar algumas dessas vezes por {insight.substitutoNome}?
+        </Text>
+        <SegmentedToggle opcoes={OPCOES_TROCA} valor={fracao} onChange={onChangeFracao} />
+        <Text className="text-text-primary dark:text-text-primary-dark">
+          {fraseDaSimulacao(insight, simulacao, fracao)}
+        </Text>
+      </View>
     </Card>
   )
 }

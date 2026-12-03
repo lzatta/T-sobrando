@@ -1,5 +1,5 @@
 import { paraDataISO } from '../../utils/data'
-import type { DadosInsight, Insight } from './types'
+import type { DadosInsight, FracaoTroca, Insight, Simulacao } from './types'
 
 export const JANELA_DIAS = 90
 const MIN_GASTOS_NA_JANELA = 3
@@ -39,8 +39,22 @@ export function calcularInsight(dados: DadosInsight, hoje: Date = new Date()): I
   const faltaParaMeta = dados.meta ? dados.meta.valorAlvo - dados.meta.valorAtual : 0
   const meta =
     dados.meta && faltaParaMeta > 0
-      ? { nome: dados.meta.nome, percentualDoQueFaltaPorMes: (mediaMensal / faltaParaMeta) * 100 }
+      ? { nome: dados.meta.nome, falta: faltaParaMeta, percentualDoQueFaltaPorMes: (mediaMensal / faltaParaMeta) * 100 }
       : null
 
-  return { habitoRuimNome: dados.habitoRuimNome, categoriaNome: dados.categoriaNome, mediaMensal, meta }
+  return {
+    habitoRuimNome: dados.habitoRuimNome,
+    substitutoNome: dados.substitutoNome,
+    categoriaNome: dados.categoriaNome,
+    mediaMensal,
+    meta,
+  }
+}
+
+// recomendação simples: quanto sobra por mês trocando parte das vezes do
+// hábito pelo substituto, e em quantos meses isso sozinho fecha a meta
+export function simularTroca(insight: Insight, fracao: FracaoTroca): Simulacao {
+  const economiaMensal = insight.mediaMensal * Number(fracao)
+  const mesesParaMeta = insight.meta ? Math.ceil(insight.meta.falta / economiaMensal) : null
+  return { economiaMensal, mesesParaMeta }
 }
