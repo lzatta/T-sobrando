@@ -3,14 +3,14 @@ import { ActivityIndicator, ScrollView, Text, View } from 'react-native'
 import { BarraPercentual } from '../../components/BarraPercentual'
 import { BotaoMenu } from '../../components/BotaoMenu'
 import { Card } from '../../components/Card'
+import { InsightCard } from '../insights/components/InsightCard'
+import { useInsight } from '../insights/useInsight'
+import { formatarMoeda } from '../../utils/moeda'
 import { useDashboard } from './useDashboard'
-
-function formatarMoeda(valor: number) {
-  return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-}
 
 export function DashboardScreen() {
   const { resumo, isLoading, error } = useDashboard()
+  const { insight } = useInsight()
 
   if (isLoading && !resumo) {
     return (
@@ -42,6 +42,8 @@ export function DashboardScreen() {
               {formatarMoeda(resumo.sobrouDoMes)}
             </Text>
           </Card>
+
+          {insight ? <InsightCard insight={insight} /> : null}
 
           <View className="flex-row gap-16">
             <Card className="flex-1">
