@@ -10,24 +10,29 @@ type SegmentedToggleProps<T extends string> = {
 
 export function SegmentedToggle<T extends string>({ opcoes, valor, onChange }: SegmentedToggleProps<T>) {
   return (
-    <View className="flex-row gap-12">
-      {opcoes.map((opcao) => (
-        <Pressable
-          key={opcao.value}
-          onPress={() => onChange(opcao.value)}
-          className={`flex-1 items-center rounded border p-12 ${
-            valor === opcao.value ? 'border-primary' : 'border-border dark:border-border-dark'
-          }`}
-        >
-          <Text
-            className={
-              valor === opcao.value ? 'font-semibold text-primary' : 'text-text-primary dark:text-text-primary-dark'
-            }
+    <View className="flex-row gap-4 rounded-full bg-border p-4 dark:bg-border-dark">
+      {opcoes.map((opcao) => {
+        const selecionada = valor === opcao.value
+        return (
+          <Pressable
+            key={opcao.value}
+            onPress={() => onChange(opcao.value)}
+            accessibilityRole="button"
+            accessibilityState={{ selected: selecionada }}
+            className={`flex-1 items-center rounded-full py-8 ${selecionada ? 'bg-surface dark:bg-surface-dark' : ''}`}
           >
-            {opcao.label}
-          </Text>
-        </Pressable>
-      ))}
+            <Text
+              className={
+                selecionada
+                  ? 'font-semibold text-text-primary dark:text-text-primary-dark'
+                  : 'text-text-secondary dark:text-text-secondary-dark'
+              }
+            >
+              {opcao.label}
+            </Text>
+          </Pressable>
+        )
+      })}
     </View>
   )
 }

@@ -1,17 +1,44 @@
-import { Link } from 'expo-router'
+import { Link, useFocusEffect } from 'expo-router'
+import { useCallback } from 'react'
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native'
 import { BarraPercentual } from '../../components/BarraPercentual'
+import { BotaoAjuda } from '../../components/BotaoAjuda'
 import { BotaoMenu } from '../../components/BotaoMenu'
 import { Card } from '../../components/Card'
+import { Icone, type NomeIcone } from '../../components/Icone'
+import { iconeDaCategoria } from '../../constants/iconesCategorias'
+import { formatarMoeda } from '../../utils/moeda'
 import { AvisosDeVencimento } from '../cards/components/AvisosDeVencimento'
+import { useEvolucao } from '../gamification/useEvolucao'
 import { InsightCard } from '../insights/components/InsightCard'
 import { useInsight } from '../insights/useInsight'
-import { formatarMoeda } from '../../utils/moeda'
+import { CartaoSobrando } from './components/CartaoSobrando'
 import { useDashboard } from './useDashboard'
+
+function TituloDaSecao({ children }: { children: string }) {
+  return <Text className="text-lg font-bold text-text-primary dark:text-text-primary-dark">{children}</Text>
+}
+
+function IconeRedondo({ nome, tom = 'primary' }: { nome: NomeIcone; tom?: 'primary' | 'error' }) {
+  const fundo = tom === 'primary' ? 'bg-primary-soft dark:bg-primary-soft-dark' : 'bg-error-soft dark:bg-error-soft-dark'
+  const cor = tom === 'primary' ? 'text-primary dark:text-primary-dark' : 'text-error dark:text-error-dark'
+  return (
+    <View className={`h-[40px] w-[40px] items-center justify-center rounded-full ${fundo}`}>
+      <Icone nome={nome} tamanho={20} className={cor} />
+    </View>
+  )
+}
 
 export function DashboardScreen() {
   const { resumo, isLoading, error } = useDashboard()
   const { insight, fracao, setFracao, simulacao } = useInsight()
+  const { evolucao, carregar: carregarEvolucao } = useEvolucao()
+
+  useFocusEffect(
+    useCallback(() => {
+      carregarEvolucao()
+    }, [carregarEvolucao])
+  )
 
   if (isLoading && !resumo) {
     return (
@@ -24,103 +51,130 @@ export function DashboardScreen() {
   return (
     <ScrollView
       className="flex-1 bg-background dark:bg-background-dark"
-      contentContainerClassName="gap-16 px-24 pt-64 pb-32"
+      contentContainerClassName="gap-24 px-16 pt-64 pb-48"
     >
       <View className="flex-row items-center justify-between">
-        <Text className="text-2xl font-semibold text-text-primary dark:text-text-primary-dark">Dashboard</Text>
-        <BotaoMenu />
+        <View className="gap-4">
+          <Text className="text-2xl font-bold text-text-primary dark:text-text-primary-dark">Olá!</Text>
+          {evolucao ? (
+            <Link href="/(app)/evolucao" asChild>
+              <Pressable className="flex-row items-center gap-8 active:opacity-60">
+                <View className="flex-row items-center gap-4 rounded-full bg-game-soft px-8 py-4 dark:bg-game-soft-dark">
+                  <Icone nome="star" tamanho={14} className="text-game dark:text-game-dark" />
+                  <Text className="text-xs font-semibold text-text-primary dark:text-text-primary-dark">
+                    Nível {evolucao.nivel}
+                  </Text>
+                </View>
+                <View className="flex-row items-center gap-4 rounded-full bg-game-soft px-8 py-4 dark:bg-game-soft-dark">
+                  <Icone nome="flame" tamanho={14} className="text-game dark:text-game-dark" />
+                  <Text className="text-xs font-semibold text-text-primary dark:text-text-primary-dark">
+                    {evolucao.sequenciaAtual === 1 ? '1 dia' : `${evolucao.sequenciaAtual} dias`}
+                  </Text>
+                </View>
+              </Pressable>
+            </Link>
+          ) : null}
+        </View>
+        <View className="flex-row items-center gap-16">
+          <BotaoAjuda tela="dashboard" />
+          <BotaoMenu />
+        </View>
       </View>
 
       {error ? <Text className="text-error">{error}</Text> : null}
 
       {resumo ? (
         <>
+          <CartaoSobrando sobrou={resumo.sobrouDoMes} receitas={resumo.receitasDoMes} despesas={resumo.despesasDoMes} />
+
           {resumo.avisos.length > 0 ? (
             <Link href="/(app)/cartoes" asChild>
-              <Pressable>
+              <Pressable className="active:opacity-70">
                 <AvisosDeVencimento avisos={resumo.avisos} />
               </Pressable>
             </Link>
           ) : null}
 
-          <Card>
-            <Text className="text-text-secondary dark:text-text-secondary-dark">Tá sobrando este mês</Text>
-            <Text
-              className={`text-3xl font-semibold ${resumo.sobrouDoMes >= 0 ? 'text-success' : 'text-error'}`}
-            >
-              {formatarMoeda(resumo.sobrouDoMes)}
-            </Text>
-          </Card>
-
           {insight && simulacao ? (
             <InsightCard insight={insight} simulacao={simulacao} fracao={fracao} onChangeFracao={setFracao} />
           ) : null}
 
-          <View className="flex-row gap-16">
-            <Card className="flex-1">
-              <Text className="text-text-secondary dark:text-text-secondary-dark">Receitas do mês</Text>
-              <Text className="text-lg font-semibold text-success">{formatarMoeda(resumo.receitasDoMes)}</Text>
-            </Card>
-            <Card className="flex-1">
-              <Text className="text-text-secondary dark:text-text-secondary-dark">Despesas do mês</Text>
-              <Text className="text-lg font-semibold text-error">{formatarMoeda(resumo.despesasDoMes)}</Text>
-            </Card>
-          </View>
-
-          <Card>
-            <Text className="text-text-secondary dark:text-text-secondary-dark">Patrimônio total</Text>
-            <Text className="text-lg font-semibold text-text-primary dark:text-text-primary-dark">
-              {formatarMoeda(resumo.patrimonioTotal)}
-            </Text>
-            {resumo.aindaVaiSair > 0 ? (
-              <Text className="text-text-secondary dark:text-text-secondary-dark">
-                Ainda vai sair {formatarMoeda(resumo.aindaVaiSair)} em faturas e boletos
-              </Text>
-            ) : null}
-          </Card>
-
-          {resumo.topMovimentacoes.length > 0 && (
-            <Card className="gap-12">
-              <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
-                Top movimentações do mês
-              </Text>
-              {resumo.topMovimentacoes.map((item) => (
-                <View key={item.id} className="gap-4">
-                  <View className="flex-row justify-between">
-                    <Text className="flex-1 text-text-primary dark:text-text-primary-dark" numberOfLines={1}>
-                      {item.descricao}
+          <Link href="/(app)/patrimonio" asChild>
+            <Pressable className="active:opacity-70">
+              <Card className="flex-row items-center gap-12">
+                <IconeRedondo nome="wallet-outline" />
+                <View className="flex-1 gap-4">
+                  <Text className="text-text-secondary dark:text-text-secondary-dark">Patrimônio</Text>
+                  <Text className="text-xl font-bold text-text-primary dark:text-text-primary-dark">
+                    {formatarMoeda(resumo.patrimonioTotal)}
+                  </Text>
+                  {resumo.aindaVaiSair > 0 ? (
+                    <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                      Ainda vai sair {formatarMoeda(resumo.aindaVaiSair)} em faturas e boletos
                     </Text>
-                    <Text className="text-text-secondary dark:text-text-secondary-dark">
-                      {formatarMoeda(item.valor)} · {item.percentualDoPeriodo.toFixed(0)}%
-                    </Text>
-                  </View>
-                  <BarraPercentual percentual={item.percentualDoPeriodo} />
+                  ) : null}
                 </View>
-              ))}
-            </Card>
-          )}
+                <Icone nome="chevron-forward" tamanho={20} className="text-text-secondary dark:text-text-secondary-dark" />
+              </Card>
+            </Pressable>
+          </Link>
 
-          {resumo.topCategorias.length > 0 && (
-            <Card className="gap-12">
-              <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
-                Top categorias do mês
-              </Text>
-              {resumo.topCategorias.map((item) => (
-                <View key={item.categoriaId} className="gap-4">
-                  <View className="flex-row justify-between">
-                    <Text className="text-text-primary dark:text-text-primary-dark">{item.categoriaNome}</Text>
-                    <Text className="text-text-secondary dark:text-text-secondary-dark">
-                      {formatarMoeda(item.valorTotal)} · {item.percentualDoPeriodo.toFixed(0)}%
-                    </Text>
+          {resumo.topCategorias.length > 0 ? (
+            <View className="gap-12">
+              <TituloDaSecao>Para onde foi o dinheiro</TituloDaSecao>
+              <Card className="gap-16">
+                {resumo.topCategorias.map((item) => (
+                  <View key={item.categoriaId} className="flex-row items-center gap-12">
+                    <IconeRedondo nome={iconeDaCategoria(item.categoriaNome)} />
+                    <View className="flex-1 gap-4">
+                      <View className="flex-row justify-between gap-8">
+                        <Text className="flex-1 text-text-primary dark:text-text-primary-dark" numberOfLines={1}>
+                          {item.categoriaNome}
+                        </Text>
+                        <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
+                          {formatarMoeda(item.valorTotal)}
+                        </Text>
+                      </View>
+                      <BarraPercentual percentual={item.percentualDoPeriodo} />
+                      <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                        {item.percentualDoPeriodo.toFixed(0)}% dos gastos do mês
+                      </Text>
+                    </View>
                   </View>
-                  <BarraPercentual percentual={item.percentualDoPeriodo} />
-                </View>
-              ))}
-            </Card>
-          )}
+                ))}
+              </Card>
+            </View>
+          ) : null}
 
-          <Link href="/(app)/transacoes" className="text-center text-primary">
-            Ver todas as transações
+          {resumo.topMovimentacoes.length > 0 ? (
+            <View className="gap-12">
+              <TituloDaSecao>Maiores movimentações</TituloDaSecao>
+              <Card className="gap-16">
+                {resumo.topMovimentacoes.map((item) => {
+                  const receita = item.tipo === 'receita'
+                  return (
+                    <View key={item.id} className="flex-row items-center gap-12">
+                      <IconeRedondo nome={iconeDaCategoria(item.categoriaNome)} tom={receita ? 'primary' : 'error'} />
+                      <Text className="flex-1 text-text-primary dark:text-text-primary-dark" numberOfLines={1}>
+                        {item.descricao}
+                      </Text>
+                      <Text
+                        className={`font-semibold ${receita ? 'text-success dark:text-success-dark' : 'text-error dark:text-error-dark'}`}
+                      >
+                        {receita ? '+' : '−'} {formatarMoeda(item.valor)}
+                      </Text>
+                    </View>
+                  )
+                })}
+              </Card>
+            </View>
+          ) : null}
+
+          <Link href="/(app)/transacoes" asChild>
+            <Pressable className="flex-row items-center justify-center gap-8 py-8 active:opacity-60">
+              <Text className="font-semibold text-primary dark:text-primary-dark">Ver todas as transações</Text>
+              <Icone nome="arrow-forward" tamanho={18} className="text-primary dark:text-primary-dark" />
+            </Pressable>
           </Link>
         </>
       ) : null}

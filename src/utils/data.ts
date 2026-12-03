@@ -14,6 +14,15 @@ export function formatarDataISO(dataISO: string) {
 
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 
+const MESES_POR_EXTENSO = [
+  'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+  'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro',
+]
+
+export function mesPorExtenso(data: Date) {
+  return MESES_POR_EXTENSO[data.getMonth()]
+}
+
 export function mesEAno(dataISO: string) {
   const [ano, mes] = dataISO.split('-')
   return `${MESES[Number(mes) - 1]}/${ano}`

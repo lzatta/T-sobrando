@@ -13,15 +13,25 @@ export function Button({ label, variant = 'primary', loading = false, disabled, 
   return (
     <Pressable
       disabled={isDisabled}
-      className={`items-center justify-center rounded border py-12 px-16 ${
-        isPrimary ? 'border-primary bg-primary' : 'border-border bg-transparent dark:border-border-dark'
+      accessibilityRole="button"
+      accessibilityState={{ disabled: !!isDisabled, busy: loading }}
+      className={`items-center justify-center rounded px-16 py-12 active:opacity-70 ${
+        isPrimary
+          ? 'bg-primary dark:bg-primary-dark'
+          : 'border border-border bg-surface dark:border-border-dark dark:bg-surface-dark'
       } ${isDisabled ? 'opacity-50' : ''}`}
       {...props}
     >
       {loading ? (
-        <ActivityIndicator color={isPrimary ? '#FFFFFF' : '#2F6F4F'} />
+        <ActivityIndicator color={isPrimary ? '#FFFFFF' : '#0A6CB0'} />
       ) : (
-        <Text className={isPrimary ? 'font-semibold text-background' : 'font-semibold text-primary'}>
+        <Text
+          className={
+            isPrimary
+              ? 'font-semibold text-surface dark:text-background-dark'
+              : 'font-semibold text-primary dark:text-primary-dark'
+          }
+        >
           {label}
         </Text>
       )}

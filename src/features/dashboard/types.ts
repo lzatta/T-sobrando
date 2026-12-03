@@ -2,6 +2,8 @@ import type { AvisoDeVencimento } from '../cards/types'
 
 export type ItemTopMovimentacao = {
   id: string
+  tipo: 'receita' | 'despesa'
+  categoriaNome: string | null
   descricao: string
   valor: number
   percentualDoPeriodo: number

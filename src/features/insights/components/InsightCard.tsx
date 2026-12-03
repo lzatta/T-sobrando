@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native'
 import { Card } from '../../../components/Card'
+import { Icone } from '../../../components/Icone'
 import { SegmentedToggle } from '../../../components/SegmentedToggle'
 import { formatarMoeda } from '../../../utils/moeda'
 import type { FracaoTroca, Insight, Simulacao } from '../types'
@@ -44,9 +45,16 @@ type InsightCardProps = {
 
 export function InsightCard({ insight, simulacao, fracao, onChangeFracao }: InsightCardProps) {
   return (
-    <Card className="gap-12">
+    <Card className="gap-16">
       <View className="gap-8">
-        <Text className="text-text-secondary dark:text-text-secondary-dark">Sobre {insight.habitoRuimNome}</Text>
+        <View className="flex-row items-center gap-8">
+          <View className="h-[32px] w-[32px] items-center justify-center rounded-full bg-warning-soft dark:bg-warning-soft-dark">
+            <Icone nome="bulb" tamanho={18} className="text-warning" />
+          </View>
+          <Text className="flex-1 font-semibold text-text-secondary dark:text-text-secondary-dark">
+            Dica sobre {insight.habitoRuimNome.toLowerCase()}
+          </Text>
+        </View>
         <Text className="text-text-primary dark:text-text-primary-dark">
           Em média, você gasta {formatarMoeda(insight.mediaMensal)} por mês com {insight.categoriaNome}.{' '}
           {fraseDaMeta(insight)}

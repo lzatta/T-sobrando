@@ -52,6 +52,8 @@ export async function getResumoFinanceiro(userId: string): Promise<ResumoFinance
     .slice(0, 5)
     .map((t) => ({
       id: t.id,
+      tipo: t.tipo,
+      categoriaNome: t.categories?.nome ?? null,
       descricao: t.descricao || t.categories?.nome || (t.tipo === 'receita' ? 'Receita' : 'Despesa'),
       valor: Number(t.valor),
       percentualDoPeriodo: percentualDoPeriodo(Number(t.valor)),
