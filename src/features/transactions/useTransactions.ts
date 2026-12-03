@@ -1,12 +1,17 @@
 import { useFocusEffect } from 'expo-router'
 import { useCallback, useState } from 'react'
 import { useSession } from '../../stores/AuthContext'
+import { listCategorias } from '../categories/categoriesService'
+import type { Categoria } from '../categories/types'
+import { FILTROS_PADRAO, filtrarTransacoes, totaisDoFiltro, type FiltrosTransacao } from './filtrarTransacoes'
 import { deleteTransacao, listTransacoes } from './transactionsService'
 import type { Transacao } from './types'
 
 export function useTransactions() {
   const { session } = useSession()
   const [transacoes, setTransacoes] = useState<Transacao[]>([])
+  const [categorias, setCategorias] = useState<Categoria[]>([])
+  const [filtros, setFiltros] = useState<FiltrosTransacao>(FILTROS_PADRAO)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -14,8 +19,9 @@ export function useTransactions() {
     if (!session) return
     setIsLoading(true)
     try {
-      const data = await listTransacoes(session.user.id)
-      setTransacoes(data)
+      const [dados, dadosCategorias] = await Promise.all([listTransacoes(session.user.id), listCategorias(session.user.id)])
+      setTransacoes(dados)
+      setCategorias(dadosCategorias)
       setError(null)
     } catch (err) {
       console.error('[useTransactions] falha ao carregar transações:', err)
@@ -36,5 +42,18 @@ export function useTransactions() {
     await carregar()
   }
 
-  return { transacoes, isLoading, error, remover }
+  const filtradas = filtrarTransacoes(transacoes, filtros)
+
+  return {
+    transacoes: filtradas,
+    totalSemFiltro: transacoes.length,
+    totais: totaisDoFiltro(filtradas),
+    categorias,
+    filtros,
+    setFiltros,
+    limparFiltros: () => setFiltros(FILTROS_PADRAO),
+    isLoading,
+    error,
+    remover,
+  }
 }

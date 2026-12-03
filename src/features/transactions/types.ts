@@ -50,6 +50,7 @@ export type Transacao = {
   data: string
   instituicao: string
   instituicao_outro: string | null
+  category_id: string | null
   forma_pagamento: FormaPagamento | null
   vencimento: string | null
   compra_id: string | null

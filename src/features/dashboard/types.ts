@@ -24,6 +24,9 @@ export type ResumoFinanceiro = {
   patrimonioTotal: number
   aindaVaiSair: number
   avisos: AvisoDeVencimento[]
-  topMovimentacoes: ItemTopMovimentacao[]
+  // "tudo" mistura receita e despesa (decisão antiga); receita/despesa vêm do filtro do Miro
+  topMovimentacoes: Record<'tudo' | 'receita' | 'despesa', ItemTopMovimentacao[]>
+  receitasMesAnterior: number
+  despesasMesAnterior: number
   topCategorias: ItemTopCategoria[]
 }

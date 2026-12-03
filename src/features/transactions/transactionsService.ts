@@ -6,7 +6,7 @@ import { dividirEmParcelas, vencimentoDaFatura, vencimentosMensais } from '../ca
 import { transacaoSchema, type Transacao, type TransacaoInput } from './types'
 
 const CAMPOS_TRANSACAO =
-  'id, tipo, valor, descricao, data, instituicao, instituicao_outro, forma_pagamento, vencimento, compra_id, parcela, total_parcelas, categories(nome)'
+  'id, tipo, valor, descricao, data, instituicao, instituicao_outro, category_id, forma_pagamento, vencimento, compra_id, parcela, total_parcelas, categories(nome)'
 
 export async function listTransacoes(userId: string): Promise<Transacao[]> {
   const { data, error } = await supabase

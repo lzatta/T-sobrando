@@ -152,10 +152,10 @@ O Product Owner quer tudo o que está no Miro dentro do app. O wireframe foi fei
 | Tela do Miro | Situação no app |
 |---|---|
 | Login e cadastro (pág. 15, 16) | Feito |
-| Dashboard, Top movimentações, Top categorias (pág. 1, 14, 17) | Feito. Falta: alternar receitas/despesas no Top e comparar com o período anterior ("% em relação ao período anterior") |
+| Dashboard, Top movimentações, Top categorias (pág. 1, 14, 17) | Feito, com chave Tudo/Receitas/Despesas e comparação com o mês anterior |
 | Metas com aporte e "reduz X dias" (pág. 12) | Feito |
 | Recomendação com simulação (pág. 7, 12) | Feito no card de dica do Início |
-| Barra de filtros: categoria, período (mês, 3, 6, 12 meses, 2 anos, personalizado com duas datas), tipo, "limpar filtros" (pág. 13, 14) | **Falta.** Proposta: botão "Filtros" na tela de Transações e no Início, abrindo uma folha com as opções |
+| Barra de filtros: categoria, período (mês, 3, 6, 12 meses, 2 anos, personalizado com duas datas), tipo, "limpar filtros" (pág. 13, 14) | Feito na tela de Transações: botão "Filtros" (folha com período, tipo e categoria), filtros ativos com X, "Limpar filtros" e totais do resultado |
 | Dívidas: lista e detalhe com parcelas pagas e restantes, valor pago e restante (pág. 14) | **Em parte.** Parcelas de cartão e boleto já aparecem em "Cartões e boletos". Falta cadastro de dívida própria (empréstimo, financiamento) e entrar no patrimônio como valor negativo |
 | Simulador de quitação de dívida (Price/SAC) (pág. 14) | **Falta.** Sprint própria |
 | Família: criar e entrar por tag, tema, metas e desafios compartilhados (pág. 3 a 6) | **Falta.** Hoje no Pós V1 |

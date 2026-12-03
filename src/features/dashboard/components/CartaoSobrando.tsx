@@ -8,15 +8,34 @@ type CartaoSobrandoProps = {
   sobrou: number
   receitas: number
   despesas: number
+  receitasMesAnterior: number
+  despesasMesAnterior: number
+}
+
+// "% em relação ao período anterior" do wireframe; sem mês anterior não compara
+function comparacao(atual: number, anterior: number) {
+  if (anterior <= 0) return null
+  const variacao = Math.round(((atual - anterior) / anterior) * 100)
+  if (variacao === 0) return 'igual ao mês passado'
+  return `${variacao > 0 ? '+' : ''}${variacao}% que o mês passado`
 }
 
 function fraseDoMes(sobrou: number, receitas: number, despesas: number) {
   if (receitas === 0 && despesas === 0) return 'Lance sua primeira receita ou despesa no botão + lá embaixo.'
-  if (sobrou >= 0 && receitas > 0) return `Você guardou ${Math.round((sobrou / receitas) * 100)}% do que entrou neste mês.`
+  if (sobrou >= 0 && receitas > 0)
+    return `Você guardou ${Math.round((sobrou / receitas) * 100)}% do que entrou neste mês.`
   return 'Saiu mais do que entrou até agora. Veja abaixo para onde foi o dinheiro.'
 }
 
-export function CartaoSobrando({ sobrou, receitas, despesas }: CartaoSobrandoProps) {
+export function CartaoSobrando({
+  sobrou,
+  receitas,
+  despesas,
+  receitasMesAnterior,
+  despesasMesAnterior,
+}: CartaoSobrandoProps) {
+  const comparacaoReceitas = comparacao(receitas, receitasMesAnterior)
+  const comparacaoDespesas = comparacao(despesas, despesasMesAnterior)
   const positivo = sobrou >= 0
 
   return (
@@ -42,6 +61,7 @@ export function CartaoSobrando({ sobrou, receitas, despesas }: CartaoSobrandoPro
             <Text className="font-semibold text-surface" numberOfLines={1} adjustsFontSizeToFit>
               {formatarMoeda(receitas)}
             </Text>
+            {comparacaoReceitas ? <Text className="text-xs text-surface/80">{comparacaoReceitas}</Text> : null}
           </View>
         </View>
         <View className="flex-1 flex-row items-center gap-8 rounded bg-surface/15 p-12">
@@ -51,6 +71,7 @@ export function CartaoSobrando({ sobrou, receitas, despesas }: CartaoSobrandoPro
             <Text className="font-semibold text-surface" numberOfLines={1} adjustsFontSizeToFit>
               {formatarMoeda(despesas)}
             </Text>
+            {comparacaoDespesas ? <Text className="text-xs text-surface/80">{comparacaoDespesas}</Text> : null}
           </View>
         </View>
       </View>

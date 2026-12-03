@@ -1,5 +1,5 @@
 import { Link, useFocusEffect } from 'expo-router'
-import { useCallback } from 'react'
+import { useCallback, useState } from 'react'
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native'
 import { BarraPercentual } from '../../components/BarraPercentual'
 import { BotaoAjuda } from '../../components/BotaoAjuda'
@@ -7,6 +7,7 @@ import { BotaoMenu } from '../../components/BotaoMenu'
 import { Card } from '../../components/Card'
 import { Icone } from '../../components/Icone'
 import { IconeRedondo } from '../../components/IconeRedondo'
+import { SegmentedToggle } from '../../components/SegmentedToggle'
 import { iconeDaCategoria } from '../../constants/iconesCategorias'
 import { formatarMoeda } from '../../utils/moeda'
 import { AvisosDeVencimento } from '../cards/components/AvisosDeVencimento'
@@ -24,6 +25,7 @@ export function DashboardScreen() {
   const { resumo, isLoading, error } = useDashboard()
   const { insight, fracao, setFracao, simulacao } = useInsight()
   const { evolucao, carregar: carregarEvolucao } = useEvolucao()
+  const [tipoDoTop, setTipoDoTop] = useState<'tudo' | 'receita' | 'despesa'>('tudo')
 
   useFocusEffect(
     useCallback(() => {
@@ -76,7 +78,13 @@ export function DashboardScreen() {
 
       {resumo ? (
         <>
-          <CartaoSobrando sobrou={resumo.sobrouDoMes} receitas={resumo.receitasDoMes} despesas={resumo.despesasDoMes} />
+          <CartaoSobrando
+            sobrou={resumo.sobrouDoMes}
+            receitas={resumo.receitasDoMes}
+            despesas={resumo.despesasDoMes}
+            receitasMesAnterior={resumo.receitasMesAnterior}
+            despesasMesAnterior={resumo.despesasMesAnterior}
+          />
 
           {resumo.avisos.length > 0 ? (
             <Link href="/(app)/cartoes" asChild>
@@ -105,7 +113,11 @@ export function DashboardScreen() {
                     </Text>
                   ) : null}
                 </View>
-                <Icone nome="chevron-forward" tamanho={20} className="text-text-secondary dark:text-text-secondary-dark" />
+                <Icone
+                  nome="chevron-forward"
+                  tamanho={20}
+                  className="text-text-secondary dark:text-text-secondary-dark"
+                />
               </Card>
             </Pressable>
           </Link>
@@ -137,11 +149,25 @@ export function DashboardScreen() {
             </View>
           ) : null}
 
-          {resumo.topMovimentacoes.length > 0 ? (
+          {resumo.topMovimentacoes.tudo.length > 0 ? (
             <View className="gap-12">
               <TituloDaSecao>Maiores movimentações</TituloDaSecao>
+              <SegmentedToggle
+                opcoes={[
+                  { value: 'tudo', label: 'Tudo' },
+                  { value: 'receita', label: 'Receitas' },
+                  { value: 'despesa', label: 'Despesas' },
+                ]}
+                valor={tipoDoTop}
+                onChange={setTipoDoTop}
+              />
               <Card className="gap-16">
-                {resumo.topMovimentacoes.map((item) => {
+                {resumo.topMovimentacoes[tipoDoTop].length === 0 ? (
+                  <Text className="text-center text-text-secondary dark:text-text-secondary-dark">
+                    {tipoDoTop === 'receita' ? 'Nenhuma receita neste mês.' : 'Nenhuma despesa neste mês.'}
+                  </Text>
+                ) : null}
+                {resumo.topMovimentacoes[tipoDoTop].map((item) => {
                   const receita = item.tipo === 'receita'
                   return (
                     <View key={item.id} className="flex-row items-center gap-12">
