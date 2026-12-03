@@ -35,9 +35,10 @@ export default function TabsLayout() {
           headerShown: false,
           tabBarActiveTintColor: cores.ativa,
           tabBarInactiveTintColor: cores.inativa,
-          tabBarStyle: { backgroundColor: cores.fundo, borderTopColor: cores.borda, borderRightColor: cores.borda },
-          tabBarPosition: telaLarga ? 'left' : 'bottom',
-          tabBarVariant: telaLarga ? 'material' : 'uikit',
+          // no PC o menu lateral fixo (no layout de fora) faz o papel das abas
+          tabBarStyle: telaLarga
+            ? { display: 'none' }
+            : { backgroundColor: cores.fundo, borderTopColor: cores.borda },
           sceneStyle: telaLarga
             ? { width: '100%', maxWidth: LARGURA_MAXIMA_DO_CONTEUDO, alignSelf: 'center', backgroundColor: 'transparent' }
             : undefined,

@@ -45,7 +45,7 @@ export function DashboardScreen() {
   return (
     <ScrollView
       className="flex-1 bg-background dark:bg-background-dark"
-      contentContainerClassName="gap-24 px-16 pt-64 pb-48"
+      contentContainerClassName={telaLarga ? 'gap-24 px-32 pt-32 pb-48' : 'gap-24 px-16 pt-64 pb-48'}
     >
       <View className="flex-row items-center justify-between">
         <View className="gap-4">
@@ -86,106 +86,115 @@ export function DashboardScreen() {
             despesasMesAnterior={resumo.despesasMesAnterior}
           />
 
-          {resumo.avisos.length > 0 ? (
-            <Link href="/(app)/cartoes" asChild>
-              <Pressable className="active:opacity-70">
-                <AvisosDeVencimento avisos={resumo.avisos} />
-              </Pressable>
-            </Link>
-          ) : null}
+          {/* no PC: coluna principal à esquerda e resumo à direita, como no Miro */}
+          <View className={telaLarga ? 'flex-row items-start gap-24' : 'gap-24'}>
+            <View className={telaLarga ? 'flex-[3] gap-24' : 'gap-24'}>
+              {resumo.avisos.length > 0 ? (
+                <Link href="/(app)/cartoes" asChild>
+                  <Pressable className="active:opacity-70">
+                    <AvisosDeVencimento avisos={resumo.avisos} />
+                  </Pressable>
+                </Link>
+              ) : null}
 
-          {insight && simulacao ? (
-            <InsightCard insight={insight} simulacao={simulacao} fracao={fracao} onChangeFracao={setFracao} />
-          ) : null}
+              {insight && simulacao ? (
+                <InsightCard insight={insight} simulacao={simulacao} fracao={fracao} onChangeFracao={setFracao} />
+              ) : null}
 
-          <Link href="/(app)/patrimonio" asChild>
-            <Pressable className="active:opacity-70">
-              <Card className="flex-row items-center gap-12">
-                <IconeRedondo nome="wallet-outline" />
-                <View className="flex-1 gap-4">
-                  <Text className="text-text-secondary dark:text-text-secondary-dark">Patrimônio</Text>
-                  <Text className="text-xl font-bold text-text-primary dark:text-text-primary-dark">
-                    {formatarMoeda(resumo.patrimonioTotal)}
-                  </Text>
-                  {resumo.aindaVaiSair > 0 ? (
-                    <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                      Ainda vai sair {formatarMoeda(resumo.aindaVaiSair)} em faturas e boletos
-                    </Text>
-                  ) : null}
-                </View>
-                <Icone
-                  nome="chevron-forward"
-                  tamanho={20}
-                  className="text-text-secondary dark:text-text-secondary-dark"
-                />
-              </Card>
-            </Pressable>
-          </Link>
-
-          {resumo.topCategorias.length > 0 ? (
-            <View className="gap-12">
-              <TituloDaSecao>Para onde foi o dinheiro</TituloDaSecao>
-              <Card className="gap-16">
-                {resumo.topCategorias.map((item) => (
-                  <View key={item.categoriaId} className="flex-row items-center gap-12">
-                    <IconeRedondo nome={iconeDaCategoria(item.categoriaNome)} />
+              <Link href="/(app)/patrimonio" asChild>
+                <Pressable className="active:opacity-70">
+                  <Card className="flex-row items-center gap-12">
+                    <IconeRedondo nome="wallet-outline" />
                     <View className="flex-1 gap-4">
-                      <View className="flex-row justify-between gap-8">
-                        <Text className="flex-1 text-text-primary dark:text-text-primary-dark" numberOfLines={1}>
-                          {item.categoriaNome}
+                      <Text className="text-text-secondary dark:text-text-secondary-dark">Patrimônio</Text>
+                      <Text className="text-xl font-bold text-text-primary dark:text-text-primary-dark">
+                        {formatarMoeda(resumo.patrimonioTotal)}
+                      </Text>
+                      {resumo.aindaVaiSair > 0 ? (
+                        <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                          Ainda vai sair {formatarMoeda(resumo.aindaVaiSair)} em faturas e boletos
                         </Text>
-                        <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
-                          {formatarMoeda(item.valorTotal)}
-                        </Text>
+                      ) : null}
+                    </View>
+                    <Icone
+                      nome="chevron-forward"
+                      tamanho={20}
+                      className="text-text-secondary dark:text-text-secondary-dark"
+                    />
+                  </Card>
+                </Pressable>
+              </Link>
+            </View>
+            <View className={telaLarga ? 'flex-[2] gap-24' : 'gap-24'}>
+              {resumo.topCategorias.length > 0 ? (
+                <View className="gap-12">
+                  <TituloDaSecao>Para onde foi o dinheiro</TituloDaSecao>
+                  <Card className="gap-16">
+                    {resumo.topCategorias.map((item) => (
+                      <View key={item.categoriaId} className="flex-row items-center gap-12">
+                        <IconeRedondo nome={iconeDaCategoria(item.categoriaNome)} />
+                        <View className="flex-1 gap-4">
+                          <View className="flex-row justify-between gap-8">
+                            <Text className="flex-1 text-text-primary dark:text-text-primary-dark" numberOfLines={1}>
+                              {item.categoriaNome}
+                            </Text>
+                            <Text className="font-semibold text-text-primary dark:text-text-primary-dark">
+                              {formatarMoeda(item.valorTotal)}
+                            </Text>
+                          </View>
+                          <BarraPercentual percentual={item.percentualDoPeriodo} />
+                          <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                            {item.percentualDoPeriodo.toFixed(0)}% dos gastos do mês
+                          </Text>
+                        </View>
                       </View>
-                      <BarraPercentual percentual={item.percentualDoPeriodo} />
-                      <Text className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                        {item.percentualDoPeriodo.toFixed(0)}% dos gastos do mês
-                      </Text>
-                    </View>
-                  </View>
-                ))}
-              </Card>
-            </View>
-          ) : null}
+                    ))}
+                  </Card>
+                </View>
+              ) : null}
 
-          {resumo.topMovimentacoes.tudo.length > 0 ? (
-            <View className="gap-12">
-              <TituloDaSecao>Maiores movimentações</TituloDaSecao>
-              <SegmentedToggle
-                opcoes={[
-                  { value: 'tudo', label: 'Tudo' },
-                  { value: 'receita', label: 'Receitas' },
-                  { value: 'despesa', label: 'Despesas' },
-                ]}
-                valor={tipoDoTop}
-                onChange={setTipoDoTop}
-              />
-              <Card className="gap-16">
-                {resumo.topMovimentacoes[tipoDoTop].length === 0 ? (
-                  <Text className="text-center text-text-secondary dark:text-text-secondary-dark">
-                    {tipoDoTop === 'receita' ? 'Nenhuma receita neste mês.' : 'Nenhuma despesa neste mês.'}
-                  </Text>
-                ) : null}
-                {resumo.topMovimentacoes[tipoDoTop].map((item) => {
-                  const receita = item.tipo === 'receita'
-                  return (
-                    <View key={item.id} className="flex-row items-center gap-12">
-                      <IconeRedondo nome={iconeDaCategoria(item.categoriaNome)} tom={receita ? 'primary' : 'error'} />
-                      <Text className="flex-1 text-text-primary dark:text-text-primary-dark" numberOfLines={1}>
-                        {item.descricao}
+              {resumo.topMovimentacoes.tudo.length > 0 ? (
+                <View className="gap-12">
+                  <TituloDaSecao>Maiores movimentações</TituloDaSecao>
+                  <SegmentedToggle
+                    opcoes={[
+                      { value: 'tudo', label: 'Tudo' },
+                      { value: 'receita', label: 'Receitas' },
+                      { value: 'despesa', label: 'Despesas' },
+                    ]}
+                    valor={tipoDoTop}
+                    onChange={setTipoDoTop}
+                  />
+                  <Card className="gap-16">
+                    {resumo.topMovimentacoes[tipoDoTop].length === 0 ? (
+                      <Text className="text-center text-text-secondary dark:text-text-secondary-dark">
+                        {tipoDoTop === 'receita' ? 'Nenhuma receita neste mês.' : 'Nenhuma despesa neste mês.'}
                       </Text>
-                      <Text
-                        className={`font-semibold ${receita ? 'text-success dark:text-success-dark' : 'text-error dark:text-error-dark'}`}
-                      >
-                        {receita ? '+' : '−'} {formatarMoeda(item.valor)}
-                      </Text>
-                    </View>
-                  )
-                })}
-              </Card>
+                    ) : null}
+                    {resumo.topMovimentacoes[tipoDoTop].map((item) => {
+                      const receita = item.tipo === 'receita'
+                      return (
+                        <View key={item.id} className="flex-row items-center gap-12">
+                          <IconeRedondo
+                            nome={iconeDaCategoria(item.categoriaNome)}
+                            tom={receita ? 'primary' : 'error'}
+                          />
+                          <Text className="flex-1 text-text-primary dark:text-text-primary-dark" numberOfLines={1}>
+                            {item.descricao}
+                          </Text>
+                          <Text
+                            className={`font-semibold ${receita ? 'text-success dark:text-success-dark' : 'text-error dark:text-error-dark'}`}
+                          >
+                            {receita ? '+' : '−'} {formatarMoeda(item.valor)}
+                          </Text>
+                        </View>
+                      )
+                    })}
+                  </Card>
+                </View>
+              ) : null}
             </View>
-          ) : null}
+          </View>
 
           <Link href="/(app)/transacoes" asChild>
             <Pressable className="flex-row items-center justify-center gap-8 py-8 active:opacity-60">
